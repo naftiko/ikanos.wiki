@@ -11,11 +11,11 @@ Incremental steps to understand core features of the framework
 
 ## 1. My first capability
 
-## 2. Forwarding resource
+## 2. Forwarding API resource
 
-## 3. Encapsulating resource
+## 3. Encapsulating HTTP source
 
-## 4. Structured resource
+## 4. Structured API resource
 
 ## 5. Multi-steps implementation
 
