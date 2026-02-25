@@ -7,6 +7,6 @@ With welcome ALL contributions to Naftiko Framework, from the smallest to the la
     - :beginner: _Please make sure that your code pass all the build validation and rebase on "main" branch before asking for a review_
 
  - **All contributions** are accepted under the [Apache 2.0 License](/naftiko/framework/blob/main/LICENSE)
-    - ⚠️ : _You need to ensure you have full rights on the code you are submitting, for example authorization from your employer_
+    - ⚠️ : _You need to ensure you have full rights on the code you are submitting, for example from your employer_
    
 
