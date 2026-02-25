@@ -2,7 +2,7 @@ Welcome to this wiki! It contains documentation for Naftiko Framework, the first
 
 - :rowboat: [Installation](wiki/1-‐-Installation)
 - :sailboat: [Tutorial](wiki/2-‐-Tutorial)
-- :ship:[Use cases](wiki/3-‐-Use-Cases)
+- :ship: [Use cases](wiki/3-‐-Use-Cases)
 - :anchor: [Specifications](wiki/4-‐-Specifications)
 - :mega: [Releases](wiki/5-‐-Releases)
 - :telescope: [Roadmap](wiki/6-‐-Roadmap)
