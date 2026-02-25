@@ -1,2 +1,76 @@
-TODO
- - Next releases, V1 Alpha, V1 Beta, etc. timeframe
+## Version 1.0 - Pre-Release - March 2nd, 2026 ⚓ 
+
+The goal of this version is to start building in the open and collect early feedback to shape version 1 alpha, mostly from friends & family.
+
+### Elevate existing APIs
+- [x] Pass thru source capability
+  - [x] One source HTTP adapter per capability
+  - [x] Multiple source HTTP adapters per capability
+- [x] Declarative source HTTP adapter and target API adapter
+  - [x] Focus on source APIs with JSON payloads
+  - [x] Change HTTP methods to expose proper semantics
+    - E.g. Adapt read-only POST queries into cacheable GET queries
+  - [x] Convert XML, Avro, CSV payloads to JSON
+                
+### Rightsize sets of microservices
+- [ ] Declarative source HTTP adapter and target API adapter
+  - [x] Finish support for source APIs with JSON payloads
+    - [x] Convert YAML, Protobuf, payloads to JSON
+    - [ ] Support sequence of steps with calls
+
+### Core Developer Experience
+- [x] Publish Java code base (Apache 2 license)
+- [x] Provide Maven build and publish artifacts in GitHub Packages
+- [x] Provide Docker file and publish image in GitHub Packages
+- [x] Provide CLI and support help
+- [ ] Provide GitHub Action based on [Super Linter](https://github.com/super-linter/super-linter)
+- [ ] Publish Naftiko JSON Schema and JSON Structure
+- [ ] Publish Wiki
+- [ ] Publish Javadocs
+- [ ] Provide Capability Control API
+
+## Version 1.0 - First Alpha - March 30th, 2026 🚣 
+
+The goal of this version is to deliver a MVP to enable common AI integration use cases and grow our community.
+                
+### Rightsize Monolith APIs
+- [ ] Support for lookups as part of API call steps
+- [ ] Reusable source HTTP adapter declaration across capabilities
+  - [ ] Declarative applied capabilities with reused source capabilities
+                
+### Rightsize AI context
+- [ ] Declarative applied capability exposing Agent Skills
+- [ ] Declarative applied capability exposing MCP              
+  - [ ] Declarative applied capabilities with reused source capabilities
+
+### Core Developer Experience
+- [ ] Provide Control webapp (per Capability)
+- [ ] Publish Docker Image to Docker Hub
+- [ ] Publish Maven Artifacts to Maven Central
+- [ ] Publish Docker Desktop Extension to Docker Hub
+
+## Version 1.0 - Second Alpha - April 27th 🚤 
+
+The goal of this version is to deliver a MVP to enable common AI integration use cases and grow our community.
+
+- [ ] Help orchestrate agents
+  - [ ] Declarative applied capability exposing A2A
+- [ ] Authenticate API Server consumers and manage permissions
+  - [ ] Reinforce security with Keycloak integration
+- [ ] Fabric discovery of published capabilities for consumers
+
+## Version 1.0 - First Beta - June ⛵ 
+
+The goal of this version is to deliver a stable MVP, including a stable Naftiko Specification
+
+- [ ] Incorporate community feedback
+- [ ] Solidify the existing alpha version scope
+- [ ] Increase test coverage and overall quality
+
+## Version 1.0 - General Availability - September 🚢 
+
+The goal of this version is to release our first version ready for production.
+
+- [ ] Incorporate community feedback
+- [ ] Solidify the existing beta version scope
+- [ ] Increase test coverage and overall quality
