@@ -1,4 +1,4 @@
-Welcome to this wiki! Those pages document Naftiko Framework, the first Open Source project for **Spec-Driven Integration** based on capabilities.
+Welcome to this wiki! It contains documentation for Naftiko Framework, the first Open Source project for **Spec-Driven Integration** based on capabilities.
 
 - :hammer: [Installation](wiki/1-‐-Installation)
 - :sailboat: [Tutorial](wiki/2-‐-Tutorial)
