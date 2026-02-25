@@ -19,18 +19,10 @@ Incremental steps to understand core features of the framework
 
 ## 5. Multi-steps implementation
 
-## 6. Contract-first capability
+## 6. Raw data conversion
 
-## 6. Advanced lookup
+## 7. Passing environment variables
 
-## 7. Elevate an existing API
+## 8. Contract-first capability
 
-## 8. Rightsize a set of microservices
-
-## 9. Rightsize a monolith API
-
-## 10. Rightsize AI context
-
-## 11. End-to-end AI integration
-
-
+## 9. Advanced lookup
