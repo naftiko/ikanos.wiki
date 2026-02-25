@@ -22,4 +22,14 @@ Incremental steps to understand core features of the framework
 
 6. Advanced lookup
 
-7. ...
+7. Elevate an existing API
+
+8. Rightsize a set of microservices
+
+9. Rightsize a monolith API
+
+10. Rightsize AI context
+
+11. End-to-end AI integration
+
+
