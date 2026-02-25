@@ -1,4 +1,4 @@
-With welcome ALL contributions to Naftiko Framework, from the smallest to the largest, they all make a positive impact in the end.
+With welcome ALL contributions to Naftiko Framework, from the smallest to the largest, they all make a positive impact.
 
  - **Bugs** and **Enhancements** should be entered in the [issue tracker](/naftiko/framework/issues) and discussed there directly
     - :beginner: _Please search existing issues to limit the creation of duplicates_
