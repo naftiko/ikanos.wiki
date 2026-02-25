@@ -1,9 +1,9 @@
 Welcome to this wiki! It contains documentation for Naftiko Framework, the first Open Source project for **Spec-Driven Integration** based on capabilities.
 
-- :hammer: [Installation](wiki/1-‐-Installation)
+- :rowboat: [Installation](wiki/1-‐-Installation)
 - :sailboat: [Tutorial](wiki/2-‐-Tutorial)
-- [Use cases](wiki/3---Use-Cases)
-- :book: [Specifications](wiki/4-‐-Specifications)
+- :ship:[Use cases](wiki/3-‐-Use-Cases)
+- :anchor: [Specifications](wiki/4-‐-Specifications)
 - :mega: [Releases](wiki/5-‐-Releases)
 - :telescope: [Roadmap](wiki/6-‐-Roadmap)
 - :nut_and_bolt: [Contributors](wiki/7-‐-Contributors)
