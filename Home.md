@@ -12,4 +12,4 @@ This is the documentation of Naftiko Framework, the  first Open Source project f
 
 Please join the community of users and contributors in [this GitHub Discussion forum!](https://github.com/orgs/naftiko/discussions).
 
-<img src="https://naftiko.github.io/docs/images/navi/navi_hello.svg" width="50">\
+<img src="https://naftiko.github.io/docs/images/navi/navi_hello.svg" width="50">
