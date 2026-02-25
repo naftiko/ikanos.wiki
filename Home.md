@@ -10,6 +10,6 @@ This is the documentation of Naftiko Framework, the  first Open Source project f
 * [Contribute](wiki/6-‐-Contributors)
 
 
-Whether your are using or contributing to this Open Source project, please [join our community in this GitHub Discussion forum!](https://github.com/orgs/naftiko/discussions)!
+Whether your are using or contributing to this Open Source project, please join our community in [this GitHub Discussion forum!](https://github.com/orgs/naftiko/discussions)!
 
 <img src="https://naftiko.github.io/docs/images/navi/navi_hello.svg" width="50">
