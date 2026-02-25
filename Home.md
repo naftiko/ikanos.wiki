@@ -1,4 +1,4 @@
-Welcome to the Naftiko Framework wiki!
+Welcome to the **Naftiko Framework** wiki!
 
 **TODO**: Quick overview of the framework
 
