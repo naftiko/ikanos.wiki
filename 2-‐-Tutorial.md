@@ -8,28 +8,29 @@ Capabilities are declared using simple YAML files, which is then used to configu
 
 **TODO**
 Incremental steps to understand core features of the framework
-1. My first capability
 
-2. Forwarding resource
+## 1. My first capability
 
-3. Encapsulating resource
+## 2. Forwarding resource
 
-4. Structured resource
+## 3. Encapsulating resource
 
-5. Multi-steps implementation
+## 4. Structured resource
 
-6. Contract-first capability
+## 5. Multi-steps implementation
 
-6. Advanced lookup
+## 6. Contract-first capability
 
-7. Elevate an existing API
+## 6. Advanced lookup
 
-8. Rightsize a set of microservices
+## 7. Elevate an existing API
 
-9. Rightsize a monolith API
+## 8. Rightsize a set of microservices
 
-10. Rightsize AI context
+## 9. Rightsize a monolith API
 
-11. End-to-end AI integration
+## 10. Rightsize AI context
+
+## 11. End-to-end AI integration
 
 
