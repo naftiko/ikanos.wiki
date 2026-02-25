@@ -7,4 +7,4 @@ Welcome to the Naftiko Framework wiki!
 * [Specifications](wiki/3-‐-Specifications)
 * [Releases](wiki/4-‐-Releases)
 * [Roadmap](wiki/5-‐-Roadmap)
-* [Contribute](wiki/6-‐-Contribute)
+* [Contribute](wiki/6-‐-Contributors)
