@@ -1,11 +1,11 @@
-Welcome to this wiki! Those pages document Naftiko Framework, the first Open Source project for **Spec-Driven Integration** based on capabilities 🌊.
+Welcome to this wiki! Those pages document Naftiko Framework, the first Open Source project for **Spec-Driven Integration** based on capabilities.
 
-* [Installation](wiki/1-‐-Installation)
-* [Tutorial](wiki/2-‐-Tutorial)
-* [Specifications](wiki/3-‐-Specifications)
-* [Releases](wiki/4-‐-Releases)
-* [Roadmap](wiki/5-‐-Roadmap)
-* [Contribute](wiki/6-‐-Contributors)
+- :hammer: [Installation](wiki/1-‐-Installation)
+- :sailboat: [Tutorial](wiki/2-‐-Tutorial)
+- :book: [Specifications](wiki/3-‐-Specifications)
+- :mega: [Releases](wiki/4-‐-Releases)
+- :telescope: [Roadmap](wiki/5-‐-Roadmap)
+- :nut_and_bolt: [Contribute](wiki/6-‐-Contributors)
 
 
 Please join the community of users and contributors in [this GitHub Discussion forum!](https://github.com/orgs/naftiko/discussions).
