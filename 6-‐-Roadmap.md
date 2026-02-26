@@ -23,7 +23,7 @@ The goal of this version is to start building in the open and collect early feed
   - [x] Allow API server adapter with no source HTTP adapter
   - [x] Reuse "const" values of output parameters as sample
 
-### Coredeveloper experience
+### Core developer experience
 - [x] Publish Java code base (Apache 2 license)
 - [x] Provide Maven build and publish artifacts in GitHub Packages
 - [x] Provide Docker file and publish image in GitHub Packages
