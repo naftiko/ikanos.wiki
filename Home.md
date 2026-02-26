@@ -1,5 +1,9 @@
 Welcome to this wiki! It contains documentation for Naftiko Framework, the first Open Source project for **Spec-Driven Integration** based on capabilities.
 
+In Naftiko, each capability is a coarse grained piece of domain that empowers developers to reuse existing HTTP-based APIs, using data formats like JSON, YAML, Protocol Buffer, XML, CSV and Avro, compose multiple capabilities for specific consumption use cases such as context engineering for AI applications.
+
+The framework itself is easy to install, designed using an hexagonal architecture, with port & adapters, making it extensible and polyglot. Then, capabilities are declared using simple YAML files, which configure the Naftiko engine packaged as a lightweight Docker container. While the framework itself is developed in Java and can be extended to support new protocols, developers just need to know YAML, JSONPath and Mustache templates to take full advantage of it.
+
 - :rowboat: [Installation](wiki/1-‐-Installation)
 - :sailboat: [Tutorial](wiki/2-‐-Tutorial)
 - :ship: [Use cases](wiki/3-‐-Use-Cases)
