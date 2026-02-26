@@ -1,14 +1,5 @@
 # Naftiko Specification
 
-Version: 0.4
-Created by: Thomas Eskenazi
-Category: Sepcification
-Last updated time: 25 février 2026 11:51
-Reviewers: Kin Lane, Jerome Louvel, Jérémie Tarnaud, Antoine Buhl
-Status: To Review
-
-# Naftiko Specification
-
 **Version 0.4**
 
 **Publication Date:** February 2026
