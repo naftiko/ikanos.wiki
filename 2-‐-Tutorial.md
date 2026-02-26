@@ -11,18 +11,36 @@ Incremental steps to understand core features of the framework
 
 ## 1. My first capability
 
+IDEA: Edit a capability returning "Hello, World!" as constant via its API Server adapter to show basic spec, running and invoking a capability via Docker or CLI.
+
 ## 2. Forwarding API resource
+
+IDEA: Use a mocked Notion API and access it via a forward resource of the API server
 
 ## 3. Encapsulating HTTP source
 
+IDEA: Remove the need to forward the Notion-Version header and the authentication credential via the API server adapter, encapsulating those in the HTTP client adapter.
+
 ## 4. Structured API resource
 
-## 5. Multi-steps implementation
+IDEA: Define a capability that turns a generic Notion API data source into a proper domain API
 
-## 6. Raw data conversion
+## 5. Passing environment variables
 
-## 7. Passing environment variables
+IDEA: Instead of setting up the Notion API key manually in the YAML, pass it via an environment variable with proper "in" value ("environment")
+
+## 6. Multi-steps implementation
+
+IDEA: ?
+
+## 7. Raw data conversion
+
+IDEA: ?
 
 ## 8. Contract-first capability
 
+IDEA: ?
+
 ## 9. Advanced lookup
+
+IDEA: ?
