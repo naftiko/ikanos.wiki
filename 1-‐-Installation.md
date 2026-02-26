@@ -1,5 +1,5 @@
 ## Framework Engine
-To use the framework, you must run it using its engine.
+To use Naftiko Framework, you must install and then run its engine.
 
 ### Docker usage
 #### Prerequisites
