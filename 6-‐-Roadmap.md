@@ -29,7 +29,8 @@ The goal of this version is to start building in the open and collect early feed
 - [x] Provide Docker file and publish image in GitHub Packages
 - [x] Provide CLI and support help
 - [ ] Provide GitHub Action based on [Super Linter](https://github.com/super-linter/super-linter)
-- [ ] Publish Naftiko JSON Schema and JSON Structure
+- [ ] Publish Naftiko JSON Schema
+- [ ] Publish Naftiko JSON Structure
 - [ ] Publish Wiki
 - [ ] Publish Javadocs
 - [ ] Provide Capability Control API
