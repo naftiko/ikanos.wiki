@@ -1,4 +1,4 @@
-**Introduction**
+## Introduction
 
 In Naftiko, each capability is a coarse grained piece of domain that empowers developers to reuse existing APIs and data, compose multiple capabilities for specific consumption use cases such as context engineering for AI applications.
 
