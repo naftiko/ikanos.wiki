@@ -13,10 +13,15 @@ The goal of this version is to start building in the open and collect early feed
   - [x] Convert XML, Avro, CSV payloads to JSON
                 
 ### Rightsize sets of microservices
-- [ ] Declarative source HTTP adapter and target API adapter
+- [x] Declarative source HTTP adapter and target API adapter
   - [x] Finish support for source APIs with JSON payloads
     - [x] Convert YAML, Protobuf, payloads to JSON
-    - [ ] Support sequence of steps with calls
+    - [x] Support sequence of steps with calls
+
+### Capability-first integration
+- [x] Declarative target API contract with mocking mode
+  - [x] Allow API server adapter with no source HTTP adapter
+  - [x] Reuse "const" values of output parameters as sample
 
 ### Core Developer Experience
 - [x] Publish Java code base (Apache 2 license)
