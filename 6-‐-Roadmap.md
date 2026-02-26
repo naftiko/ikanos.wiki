@@ -18,7 +18,7 @@ The goal of this version is to start building in the open and collect early feed
     - [x] Convert YAML, Protobuf, payloads to JSON
     - [x] Support sequence of steps with calls
 
-### Capability-first integration
+### Capability-first approach
 - [x] Declarative target API contract with mocking mode
   - [x] Allow API server adapter with no source HTTP adapter
   - [x] Reuse "const" values of output parameters as sample
