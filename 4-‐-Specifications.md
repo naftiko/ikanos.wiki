@@ -1410,7 +1410,7 @@ Variables are injected by the execution environment at startup (default). The ca
 | Field Name | Type | Description |
 | --- | --- | --- |
 | **name** | `string` | **REQUIRED**. Unique identifier (kebab-case). MUST match pattern `^[a-zA-Z0-9-]+$`. |
-| **type** | `string` | **REQUIRED**. MUST be `"variables"`. |
+| **type** | `string` | **REQUIRED**. MUST be `"environment"`. |
 | **resolution** | `string` | **REQUIRED.** MUST be `"runtime"`. |
 | **keys** | `ExternalRefKeys` | **REQUIRED**. Map of variable names to keys in the runtime context. |
 
@@ -1484,7 +1484,7 @@ externalRefs:
 ```yaml
 externalRefs:
   - name: "secrets"
-    type: "variables"
+    type: "environment"
     resolution: runtime
     keys:
       notion_token: "NOTION_INTEGRATION_TOKEN"
@@ -1496,7 +1496,7 @@ externalRefs:
 ```yaml
 externalRefs:
   - name: "env"
-    type: "variables"
+    type: "environment"
     keys:
       api_key: "API_KEY"
 ```
@@ -1550,7 +1550,7 @@ inputParameters:
 # Corresponding externalRefs declaration
 externalRefs:
   - name: "env"
-    type: "variables"
+    type: "environment"
     keys:
       notion_token: "NOTION_TOKEN"
       api_key: "API_KEY"
@@ -1614,7 +1614,7 @@ A single exposed operation that directly calls a consumed operation, maps parame
 naftiko: "0.4"
 externalRefs:
   - name: "env"
-    type: "variables"
+    type: "environment"
     keys:
       github_token: "GITHUB_TOKEN"
 info:
@@ -1694,7 +1694,7 @@ An exposed operation that chains two consumed operations using named steps and `
 naftiko: "0.4"
 externalRefs:
   - name: "env"
-    type: "variables"
+    type: "environment"
     keys:
       notion_token: "NOTION_TOKEN"
 info:
@@ -1804,7 +1804,7 @@ Demonstrates a `lookup` step that cross-references the output of a previous call
 naftiko: "0.4"
 externalRefs:
   - name: "env"
-    type: "variables"
+    type: "environment"
     keys:
       hr_api_key: "HR_API_KEY"
 info:
@@ -1904,7 +1904,7 @@ Combines forward proxy, simple-mode operations, orchestrated multi-step with loo
 naftiko: "0.4"
 externalRefs:
   - name: "env"
-    type: "variables"
+    type: "environment"
     keys:
       notion_token: "NOTION_TOKEN"
       github_token: "GITHUB_TOKEN"
