@@ -1,15 +1,23 @@
 
-## 1. Elevate an existing API
+## 1. Capability-first approach
+
+![Capability-first approach](https://naftiko.github.io/docs/images/technology/use_case_api_reusability_capability_first.png)
+
+## 2. Elevate an existing API
 
 ![Elevate existing APIs](https://naftiko.github.io/docs/images/technology/use_case_api_reusability_elevate_existing_apis.png)
 
-## 2. Rightsize a set of microservices
+## 3. Rightsize a set of microservices
 
 ![Rightsize microservices](https://naftiko.github.io/docs/images/technology/use_case_api_reusability_rightsize_microservices.png)
 
-## 3. Rightsize a monolith API
+## 4. Rightsize a monolith API
 
 ![Rightsize monolith APIs](https://naftiko.github.io/docs/images/technology/use_case_api_reusability_rightsize_monolith_apis.png)
+
+## 5. Capability-first approach
+
+![Capability-first approach](https://naftiko.github.io/docs/images/technology/use_case_context_engineering_capability_first.png)
 
 ## 4. Rightsize AI context
 
