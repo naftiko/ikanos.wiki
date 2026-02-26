@@ -1,4 +1,4 @@
-## Version 1.0 - Pre-Release - March 2nd, 2026 ⚓ 
+## Version 1.0 - Pre-Release - March 2nd, 2026 :chestnut:
 
 The goal of this version is to start building in the open and collect early feedback to shape version 1 alpha, mostly from friends & family.
 
@@ -34,7 +34,7 @@ The goal of this version is to start building in the open and collect early feed
 - [ ] Publish Javadocs
 - [ ] Provide Capability Control API
 
-## Version 1.0 - First Alpha - March 30th, 2026 🚣 
+## Version 1.0 - First Alpha - March 30th, 2026 :seedling:
 
 The goal of this version is to deliver a MVP to enable common AI integration use cases and grow our community.
                 
@@ -54,7 +54,7 @@ The goal of this version is to deliver a MVP to enable common AI integration use
 - [ ] Publish Maven Artifacts to Maven Central
 - [ ] Publish Docker Desktop Extension to Docker Hub
 
-## Version 1.0 - Second Alpha - April 27th 🚤 
+## Version 1.0 - Second Alpha - April 27th :blossom:
 
 The goal of this version is to deliver a MVP to enable common AI integration use cases and grow our community.
 
@@ -64,7 +64,7 @@ The goal of this version is to deliver a MVP to enable common AI integration use
   - [ ] Reinforce security with Keycloak integration
 - [ ] Fabric discovery of published capabilities for consumers
 
-## Version 1.0 - First Beta - June ⛵ 
+## Version 1.0 - First Beta - June :deciduous_tree:
 
 The goal of this version is to deliver a stable MVP, including a stable Naftiko Specification
 
@@ -72,7 +72,7 @@ The goal of this version is to deliver a stable MVP, including a stable Naftiko 
 - [ ] Solidify the existing alpha version scope
 - [ ] Increase test coverage and overall quality
 
-## Version 1.0 - General Availability - September 🚢 
+## Version 1.0 - General Availability - September :apple:
 
 The goal of this version is to release our first version ready for production.
 
