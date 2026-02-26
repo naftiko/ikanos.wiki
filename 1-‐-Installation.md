@@ -1,8 +1,7 @@
-## Framework Engine
 To use Naftiko Framework, you must install and then run its engine.
 
-### Docker usage
-#### Prerequisites
+## Docker usage
+### Prerequisites
 * You need Docker or, if you are on macOS or Windows their Docker Desktop version. To do so, follow the official documentation:
   * [For Mac](https://docs.docker.com/desktop/setup/install/mac-install/)
   * [For Linux](https://docs.docker.com/desktop/setup/install/linux/)
@@ -10,7 +9,7 @@ To use Naftiko Framework, you must install and then run its engine.
 
 * Be sure that Docker (or Docker Desktop) is running
 
-#### Pull the Naftiko Framework Engine docker image
+### Pull the Naftiko Framework Engine docker image
 * Naftiko provides a docker image hosted in GitHub packages plateform. It is public, so you can easily pull it locally.
   ```bash
   docker pull ghcr.io/naftiko/framework:latest
@@ -20,7 +19,7 @@ To use Naftiko Framework, you must install and then run its engine.
   docker image ls
   ```
 
-#### Configure your own capability
+### Configure your own capability
 * Create your capability configuration file.\
   The Framework Engine runs capabilities. For that, it uses a capability configuration file. You first have to create this file locally according to the [specification](https://github.com/naftiko/framework/wiki/4-%E2%80%90-Specifications). This file must be a yaml or json file (yaml, yml, and json extensions are supported).
 
@@ -31,7 +30,7 @@ To use Naftiko Framework, you must install and then run its engine.
   baseUri: "http://host.docker.internal:8080/api/"
   ```
 
-#### Run the Framework Engine as a docker container
+### Run the Framework Engine as a docker container
 * Use a docker volume.\
   As you have to provide your local capability configuration file to the docker container, you must use a volume. This will be done using the '-v' option of the docker run command.
 
