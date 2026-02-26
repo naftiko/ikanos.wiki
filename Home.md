@@ -7,7 +7,7 @@ The framework itself is easy to install, designed using an hexagonal architectur
 - :rowboat: [Installation](wiki/1-‐-Installation)
 - :sailboat: [Tutorial](wiki/2-‐-Tutorial)
 - :ship: [Use cases](wiki/3-‐-Use-Cases)
-- :anchor: [Specifications](wiki/4-‐-Specifications)
+- :anchor: [Specification](wiki/4-‐-Specification)
 - :mega: [Releases](wiki/5-‐-Releases)
 - :telescope: [Roadmap](wiki/6-‐-Roadmap)
 - :nut_and_bolt: [Contribute](wiki/7-‐-Contribute)
