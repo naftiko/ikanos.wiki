@@ -54,7 +54,7 @@ The goal of this version is to deliver a MVP to enable common AI integration use
 - [ ] Publish Maven Artifacts to Maven Central
 - [ ] Publish Docker Desktop Extension to Docker Hub
 
-## Version 1.0 - Second Alpha - April 27th :blossom:
+## Version 1.0 - Second Alpha - April 27th :deciduous_tree:
 
 The goal of this version is to deliver a MVP to enable common AI integration use cases and grow our community.
 
@@ -64,7 +64,7 @@ The goal of this version is to deliver a MVP to enable common AI integration use
   - [ ] Reinforce security with Keycloak integration
 - [ ] Fabric discovery of published capabilities for consumers
 
-## Version 1.0 - First Beta - June :deciduous_tree:
+## Version 1.0 - First Beta - June :blossom:
 
 The goal of this version is to deliver a stable MVP, including a stable Naftiko Specification
 
