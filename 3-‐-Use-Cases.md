@@ -19,14 +19,14 @@
 
 ![Capability-first approach](https://naftiko.github.io/docs/images/technology/use_case_context_engineering_capability_first.png)
 
-## 4. Rightsize AI context
+## 6. Rightsize AI context
 
 ![Rightsize AI context](https://naftiko.github.io/docs/images/technology/use_case_context_engineering_rightsize_ai_context.png)
 
-## 5. Compose AI context
+## 7. Compose AI context
 
 ![Rightsize AI context](https://naftiko.github.io/docs/images/technology/use_case_context_engineering_compose_ai_context.png)
 
-## 6. End-to-end AI integration
+## 8. End-to-end AI integration
 
 ![Integrate AI](https://naftiko.github.io/docs/images/technology/use_case_AI_integration.png)
