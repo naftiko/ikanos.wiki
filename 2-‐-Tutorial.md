@@ -20,6 +20,7 @@ IDEA: Remove the need to forward the Notion-Version header and the authenticatio
 ## 4. Structured API resource
 
 IDEA: Define a capability that turns a generic Notion API data source into a proper domain API
+IDEA: Adapt a read-only POST query into a cacheable GET query, a pretty powerful mini use case 
 
 ## 5. Passing environment variables
 
