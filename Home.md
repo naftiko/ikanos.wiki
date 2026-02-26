@@ -2,7 +2,7 @@ Welcome to this wiki! It contains documentation for Naftiko Framework, the first
 
 In Naftiko, each capability is a coarse grained piece of domain that empowers developers to reuse existing HTTP-based APIs, using data formats like JSON, YAML, Protocol Buffer, XML, CSV and Avro, compose multiple capabilities for specific consumption use cases such as context engineering for AI applications.
 
-The framework itself is easy to install, extensible and polyglot thanks to an hexagonal architecture with port & adapters. Capabilities are declared using simple YAML files, which configure the Naftiko engine packaged as a lightweight Docker container. While the framework itself is developed in Java and can be extended to support new protocols, developers just need to know YAML, JSONPath and Mustache templates to take full advantage of it.
+The framework itself is easy to install, extensible and polyglot thanks to an hexagonal architecture with port & adapters. Capabilities are declared using YAML files, configuring the engine packaged as a lightweight Docker container. While the framework itself is developed in Java and can be extended to support new protocols, developers just need to know YAML, JSONPath and Mustache templates to take full advantage of it.
 
 - :rowboat: [Installation](wiki/1-‐-Installation)
 - :sailboat: [Tutorial](wiki/2-‐-Tutorial)
