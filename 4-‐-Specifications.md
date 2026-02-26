@@ -40,7 +40,7 @@ The JSON Schema for the Naftiko Specification is available in two forms:
 
 **Namespace**: A unique identifier for consumed sources, used for routing and mapping with the expose layer.
 
-**ExternalRef**: A declaration of an external reference (variables, capabilities) resolved at runtime or from a file.
+**ExternalRef**: A declaration of an external reference providing variables to the capability. Two variants: file-resolved (for development) and runtime-resolved (for production). Variables are explicitly declared via a `keys` map.
 
 ### 1.3 Related Specifications.
 
@@ -57,31 +57,17 @@ Three specifications that work better together.
 | --- | --- | --- | --- | --- |
 | **Focus** | Defines *what* your API is — the contract, the schema, the structure. | Defines *how* API calls are sequenced — the workflows between endpoints. | Defines *how* to use your API — the scenarios, the runnable collections. | Defines *what* a capability consumes and exposes — the integration intent. |
 | **Scope** | Single API surface | Workflows across one or more APIs | Runnable collections of API calls | Modular capability spanning multiple APIs |
-| **Key strengths** | ✓ Endpoints & HTTP methods
-✓ Request/response schemas
-✓ Authentication requirements
-✓ Data types & validation
-✓ SDK & docs generation | ✓ Multi-step sequences
-✓ Step dependencies & data flow
-✓ Success/failure criteria
-✓ Reusable workflow definitions | ✓ Runnable, shareable collections
-✓ Pre-request scripts & tests
-✓ Environment variables
-✓ Living, executable docs | ✓ Consume/expose duality
-✓ Namespace-based routing
-✓ Orchestration & forwarding
-✓ AI-driven discovery
-✓ Composable capabilities |
+| **Key strengths** | ✓ Endpoints & HTTP methods<br />✓ Request/response schemas<br />✓ Authentication requirements<br />✓ Data types & validation<br />✓ SDK & docs generation | ✓ Multi-step sequences<br />✓ Step dependencies & data flow<br />✓ Success/failure criteria<br />✓ Reusable workflow definitions | ✓ Runnable, shareable collections<br />✓ Pre-request scripts & tests<br />✓ Environment variables<br />✓ Living, executable docs | ✓ Consume/expose duality<br />✓ Namespace-based routing<br />✓ Orchestration & forwarding<br />✓ AI-driven discovery<br />✓ Composable capabilities |
 | **Analogy** | The *parts list* and dimensions | The *assembly sequence* between parts | The *step-by-step assembly guide* you can run | The *product blueprint* — what goes in, what comes out |
 | **Best used when you need to…** | Define & document an API contract, generate SDKs, validate payloads | Describe multi-step API workflows with dependencies | Share runnable API examples, test workflows, onboard developers | Declare a composable capability that consumes sources and exposes unified interfaces |
 
-**OpenAPI** tells you the shape of the door. **Arazzo** describes the sequence of doors to walk through. **OpenCollections** lets you actually walk through them. **Naftiko** builds the room — connecting what comes in to what goes out.
+**OpenAPI** tells you the shape of the door. **Arazzo** describes the sequence of doors to walk through. **OpenCollections** lets you actually walk through them. **Naftiko** combines the features of those 3 specs into a single, coherent spec, reducing complexity and offering consistent tooling out of the box
 
 ---
 
 ## 2. Format
 
-Naftiko specifications can be represented either in JSON or YAML format, complying with the provided Naftiko schema which is made available in both JSON Schema and JSON Structure formats.
+Naftiko specifications can be represented in YAML format, complying with the provided Naftiko schema which is made available in both JSON Schema and [JSON Structure](https://json-structure.org/) formats.
 
 All field names in the specification are **case-sensitive**.
 
@@ -105,7 +91,7 @@ This is the root object of the Naftiko document.
 | **naftiko** | `string` | **REQUIRED**. Version of the Naftiko schema. MUST be `"0.4"` for this version. |
 | **info** | `Info` | **REQUIRED**. Metadata about the capability. |
 | **capability** | `Capability` | **REQUIRED**. Technical configuration of the capability including sources and adapters. |
-| **externalRefs** | `ExternalRef[]` | List of external references for variable injection and resource linking. |
+| **externalRefs** | `ExternalRef[]` | List of external references for variable injection. Each entry declares injected variables via a `keys` map. |
 
 #### 3.1.2 Rules
 
@@ -362,7 +348,7 @@ resources:
 
 Describes a client adapter for consuming external APIs.
 
-> Update (schema v0.4): `targetUri` is now `baseUri`.
+> Update (schema v0.4): `targetUri` is now `baseUri`. The `headers` field has been removed — use `inputParameters` with `in: "header"` instead.
 > 
 
 #### 3.6.1 Fixed Fields
@@ -375,7 +361,6 @@ Describes a client adapter for consuming external APIs.
 | **authentication** | Authentication Object | Authentication configuration. Defaults to `"inherit"`. |
 | **description** | `string` | **REQUIRED**. A description of the consumed API. The more meaningful it is, the easier for agent discovery. |
 | **inputParameters** | `ConsumedInputParameter[]` | Input parameters applied to all operations in this consumed API. |
-| **headers** | [`string`] | Headers to include in requests (format: 'Name: Value'). |
 | **resources** | [ConsumedHttpResource Object] | **REQUIRED**. List of API resources. |
 
 #### 3.6.2 Rules
@@ -385,7 +370,6 @@ Describes a client adapter for consuming external APIs.
 - The `namespace` field is required and MUST be unique across all consumes entries.
 - The `namespace` value MUST match the pattern `^[a-zA-Z0-9-]+$` (alphanumeric and hyphens only).
 - The `description` field is required.
-- Each header string in the `headers` array MUST follow the format `HeaderName: HeaderValue`.
 - The `resources` array is required and MUST contain at least one entry.
 
 #### 3.6.3 Base URI Format
@@ -402,13 +386,11 @@ namespace: github
 baseUri: https://api.github.com
 authentication:
   type: bearer
-  token: "env.GITHUB_TOKEN"
+  token: "{{github_token}}"
 inputParameters:
   - name: Accept
     in: header
     value: "application/vnd.github.v3+json"
-headers:
-  - "Accept: application/vnd.github.v3+json"
 resources:
   - name: users
     label: Users API
@@ -772,7 +754,7 @@ Used in consumed resources and operations.
   in: query
 - name: Authorization
   in: header
-  value: "Bearer env.TOKEN"
+  value: "Bearer token"
 ```
 
 #### 3.11.2 ExposedInputParameter Object
@@ -1249,7 +1231,7 @@ HTTP Basic Authentication.
 authentication:
   type: basic
   username: admin
-  password: "env.SECRET_PASSWORD"
+  password: "secret_password"
 ```
 
 #### 3.16.2 API Key Authentication
@@ -1271,7 +1253,7 @@ API Key authentication via header or query parameter.
 authentication:
   type: apikey
   key: X-API-Key
-  value: "env.API_KEY"
+  value: "{{api_key}}"
   placement: header
 ```
 
@@ -1291,7 +1273,7 @@ Bearer token authentication.
 ```yaml
 authentication:
   type: bearer
-  token: "env.BEARER_TOKEN"
+  token: "bearer_token"
 ```
 
 #### 3.16.4 Digest Authentication
@@ -1312,7 +1294,7 @@ HTTP Digest Authentication.
 authentication:
   type: digest
   username: admin
-  password: "env.SECRET_PASSWORD"
+  password: "secret_password"
 ```
 
 #### 3.16.5 Rules
@@ -1392,34 +1374,86 @@ with:
 
 ### 3.19 ExternalRef Object
 
-> New in schema v0.4.
+> **Updated**: ExternalRef is now a discriminated union (`oneOf`) with two variants — **file-resolved** (for local development) and **runtime-resolved** (for production). Variables are explicitly declared via a `keys` map.
 > 
 
-Declares an external reference that provides values or resources to the capability. External references are declared at the root level of the Naftiko document via the `externalRefs` array.
+Declares an external reference that provides variables to the capability. External references are declared at the root level of the Naftiko document via the `externalRefs` array.
 
-#### 3.19.1 Fixed Fields
+`ExternalRef` is a `oneOf` — exactly one of the two variants must be used.
+
+#### 3.19.1 File-Resolved ExternalRef
+
+Loads variables from a local file. Intended for **local development only**.
+
+**Fixed Fields:**
 
 | Field Name | Type | Description |
 | --- | --- | --- |
-| **name** | `string` | **REQUIRED**. Unique identifier for this external reference. MUST match pattern `^[a-zA-Z0-9-]+$`. Used as prefix in mustache expressions. |
-| **type** | `string` | **REQUIRED**. Type of external reference. Valid values: `"variables"`. |
-| **description** | `string` | **REQUIRED**. Human-readable description of this external reference. Essential for agent discovery. |
-| **resolution** | `string` | **REQUIRED.** Resolution strategy. Valid values: `"file"`, `"runtime"`. Default: `"runtime"`. |
-| **uri** | `string` | URI or path to the external resource. **REQUIRED** when `resolution` is `"file"`. MUST NOT be present when `resolution` is `"runtime"`. |
+| **name** | `string` | **REQUIRED**. Unique identifier (kebab-case). MUST match pattern `^[a-zA-Z0-9-]+$`. |
+| **description** | `string` | **REQUIRED**. Used to provide *meaningful* information about the external reference. In a world of agents, context is king. |
+| **type** | `string` | **REQUIRED**. MUST be `"environment"`. |
+| **resolution** | `string` | **REQUIRED**. MUST be `"file"`. |
+| **uri** | `string` | **REQUIRED**. URI pointing to the file (e.g. `file:///path/to/env.json`). |
+| **keys** | `ExternalRefKeys` | **REQUIRED**. Map of variable names to keys in the resolved file content. |
 
-#### 3.19.2 Resolution Strategies
+**Rules:**
 
-The `resolution` field determines how values are resolved at runtime:
+- All fields (`name`, `description`, `type`, `resolution`, `uri`, `keys`) are mandatory.
+- No additional properties are allowed.
 
-- **`"file"`** — Values are loaded from a local file specified by `uri`. The file format depends on the `type` (e.g. `.env` for variables). This mode is intended for **local development only**, where secrets and configuration can be stored in files excluded from version control (e.g. via `.gitignore`).
-- **`"runtime"`** (default) — Values are injected by the execution environment at startup. The capability document does **not** specify where the values come from — this is delegated to the deployment platform. Typical production providers include:
-    - **HashiCorp Vault** — centralized secrets management
-    - **Kubernetes Secrets** / **ConfigMaps** — native K8s secret injection
-    - **AWS Secrets Manager** / **AWS SSM Parameter Store**
-    - **Azure Key Vault**
-    - **GCP Secret Manager**
-    - **Docker Secrets** — for containerized deployments
-    - **CI/CD pipeline variables** (GitHub Actions secrets, GitLab CI variables, etc.)
+#### 3.19.2 Runtime-Resolved ExternalRef
+
+Variables are injected by the execution environment at startup (default). The capability document does **not** specify where the values come from — this is delegated to the deployment platform.
+
+**Fixed Fields:**
+
+| Field Name | Type | Description |
+| --- | --- | --- |
+| **name** | `string` | **REQUIRED**. Unique identifier (kebab-case). MUST match pattern `^[a-zA-Z0-9-]+$`. |
+| **type** | `string` | **REQUIRED**. MUST be `"variables"`. |
+| **resolution** | `string` | **REQUIRED.** MUST be `"runtime"`. |
+| **keys** | `ExternalRefKeys` | **REQUIRED**. Map of variable names to keys in the runtime context. |
+
+**Rules:**
+
+- `name`, `type`, and `keys` are mandatory.
+- `resolution` is optional; when present MUST be `"runtime"`.
+- No additional properties are allowed.
+
+Typical production providers include:
+
+- **HashiCorp Vault** — centralized secrets management
+- **Kubernetes Secrets** / **ConfigMaps** — native K8s secret injection
+- **AWS Secrets Manager** / **AWS SSM Parameter Store**
+- **Azure Key Vault**
+- **GCP Secret Manager**
+- **Docker Secrets** — for containerized deployments
+- **CI/CD pipeline variables** (GitHub Actions secrets, GitLab CI variables, etc.)
+
+#### 3.19.3 ExternalRefKeys Object
+
+A map of key-value pairs that define the variables to be injected from the external reference.
+
+- Each **key** is the variable name used for injection (available as `\{\{key\}\}` in the capability definition)
+- Each **value** is the corresponding key in the resolved file content or runtime context
+
+Example: `{"notion_token": "NOTION_INTEGRATION_TOKEN"}` means the value of `NOTION_INTEGRATION_TOKEN` in the source will be injected as `{{notion_token}}` in the capability definition.
+
+**Schema:**
+
+```json
+{
+  "type": "object",
+  "additionalProperties": { "type": "string" }
+}
+```
+
+#### 3.19.4 Rules
+
+- Each `name` value MUST be unique across all `externalRefs` entries.
+- The `name` value MUST NOT collide with any `consumes` namespace to avoid ambiguity.
+- The `keys` map MUST contain at least one entry.
+- No additional properties are allowed on either variant.
 
 <aside>
 ⚠️
@@ -1428,51 +1462,54 @@ The `resolution` field determines how values are resolved at runtime:
 
 </aside>
 
-#### 3.19.3 Rules
-
-- The `name`, `type`, and `description` fields are mandatory.
-- The `name` value MUST be unique across all `externalRefs` entries.
-- The `name` value MUST NOT collide with any `consumes` namespace to avoid ambiguity.
-- When `resolution` is `"file"`, the `uri` field is **REQUIRED**.
-- When `resolution` is `"runtime"` (or omitted), the `uri` field MUST NOT be present. The runtime environment is responsible for resolving the values.
-- The default value for `resolution` is `"runtime"`.
-- No additional properties are allowed.
-
-#### 3.19.3 ExternalRef Object Examples
-
-**Runtime resolution (production):**
-
-```yaml
-externalRefs:
-  - name: env
-    type: variables
-    description: "Environment variables for secrets and configuration"
-    resolution: runtime
-```
+#### 3.19.5 ExternalRef Object Examples
 
 **File resolution (development):**
 
 ```yaml
 externalRefs:
-  - name: env
-    type: variables
-    description: "Environment variables loaded from local file"
+  - name: "notion-env"
+    type: "environment"
+    description: "External reference to Notion API for accessing project data stored in Notion."
     resolution: file
-    uri: "./env/dev.env"
+    uri: "file:///path/to/notion_env.json"
+    keys:
+      notion_token: "NOTION_INTEGRATION_TOKEN"
+      notion_projects_db_id: "PROJECTS_DATABASE_ID"
+      notion_time_tracker_db_id: "TIME_TRACKER_DATABASE_ID"
+```
+
+**Runtime resolution (production):**
+
+```yaml
+externalRefs:
+  - name: "secrets"
+    type: "variables"
+    resolution: runtime
+    keys:
+      notion_token: "NOTION_INTEGRATION_TOKEN"
+      github_token: "GITHUB_TOKEN"
+```
+
+**Minimal runtime (resolution omitted — defaults to runtime):**
+
+```yaml
+externalRefs:
+  - name: "env"
+    type: "variables"
+    keys:
+      api_key: "API_KEY"
 ```
 
 ---
 
 ### 3.20 Expression Syntax
 
-Values from external references are injected into the capability document using mustache-style expressions.
+Variables declared in `externalRefs` via the `keys` map are injected into the capability document using mustache-style `\{\{variable\}\}` expressions.
 
 #### 3.20.1 Format
 
-The expression format is `name.key`, where:
-
-- `name` corresponds to the `name` of a declared `externalRefs` entry
-- `key` is the identifier of the value to resolve within that external reference
+The expression format is `\{\{key\}\}`, where `key` is a variable name declared in the `keys` map of an `externalRefs` entry.
 
 Expressions can appear in any `string` value within the document, including authentication tokens, header values, and input parameter values.
 
@@ -1480,17 +1517,18 @@ Expressions can appear in any `string` value within the document, including auth
 
 At runtime, expressions are resolved as follows:
 
-1. Find the `externalRefs` entry with matching `name`
-2. Resolve `key` using the strategy defined by `resolution` (`file` lookup or `runtime` injection)
-3. Replace the expression with the resolved value
+1. Find the `externalRefs` entry whose `keys` map contains the referenced variable name
+2. Look up the corresponding source key in the `keys` map
+3. Resolve the source key value using the strategy defined by `resolution` (`file` lookup or `runtime` injection)
+4. Replace the `\{\{variable\}\}` expression with the resolved value
 
-If a referenced `name` is not declared in `externalRefs`, the document MUST be considered invalid.
+If a referenced variable is not declared in any `externalRefs` entry's `keys`, the document MUST be considered invalid.
 
 #### 3.20.3 Relationship with `$this`
 
-Mustache expressions and `$this` references serve different purposes:
+`\{\{variable\}\}` expressions and `$this` references serve different purposes:
 
-- `name.key` resolves **static configuration** from external references (secrets, environment variables)
+- `\{\{variable\}\}` resolves **static configuration** from external references (secrets, environment variables) declared via `keys`
 - `$this.{exposeNamespace}.{paramName}` resolves **runtime orchestration** values from the expose layer's input parameters
 
 The two expression systems are independent and MUST NOT be mixed.
@@ -1501,11 +1539,21 @@ The two expression systems are independent and MUST NOT be mixed.
 # Authentication token from external ref
 authentication:
   type: bearer
-  token: "env.NOTION_TOKEN"
+  token: "{{notion_token}}"
 
-# Header value from external ref
-headers:
-  - "Authorization: Bearer env.API_KEY"
+# Input parameter with header value from external ref
+inputParameters:
+  - name: Authorization
+    in: header
+    value: "Bearer {{api_key}}"
+
+# Corresponding externalRefs declaration
+externalRefs:
+  - name: "env"
+    type: "variables"
+    keys:
+      notion_token: "NOTION_TOKEN"
+      api_key: "API_KEY"
 ```
 
 ---
@@ -1567,8 +1615,8 @@ naftiko: "0.4"
 externalRefs:
   - name: "env"
     type: "variables"
-    description: "Environment variables for secrets and configuration"
-    resolution: "runtime"
+    keys:
+      github_token: "GITHUB_TOKEN"
 info:
   label: "GitHub User Lookup"
   description: "Exposes a simplified endpoint to retrieve GitHub user profiles"
@@ -1613,7 +1661,7 @@ capability:
       baseUri: "https://api.github.com"
       authentication:
         type: "bearer"
-        token: "env.GITHUB_TOKEN"
+        token: "{{github_token}}"
       resources:
         - name: "users"
           path: "/users/{username}"
@@ -1647,8 +1695,8 @@ naftiko: "0.4"
 externalRefs:
   - name: "env"
     type: "variables"
-    description: "Environment variables for secrets and configuration"
-    resolution: "runtime"
+    keys:
+      notion_token: "NOTION_TOKEN"
 info:
   label: "Database Inspector"
   description: "Retrieves a Notion database then queries its contents in a single exposed operation"
@@ -1705,7 +1753,7 @@ capability:
       baseUri: "https://api.notion.com/v1"
       authentication:
         type: "bearer"
-        token: "env.NOTION_TOKEN"
+        token: "{{notion_token}}"
       inputParameters:
         - name: "Notion-Version"
           in: "header"
@@ -1757,8 +1805,8 @@ naftiko: "0.4"
 externalRefs:
   - name: "env"
     type: "variables"
-    description: "Environment variables for secrets and configuration"
-    resolution: "runtime"
+    keys:
+      hr_api_key: "HR_API_KEY"
 info:
   label: "Team Member Resolver"
   description: "Resolves team member details by matching email addresses from a project tracker"
@@ -1822,7 +1870,7 @@ capability:
       authentication:
         type: "apikey"
         key: "X-Api-Key"
-        value: "env.HR_API_KEY"
+        value: "{{hr_api_key}}"
         placement: "header"
       resources:
         - name: "employees"
@@ -1857,8 +1905,9 @@ naftiko: "0.4"
 externalRefs:
   - name: "env"
     type: "variables"
-    description: "Environment variables for secrets and configuration"
-    resolution: "runtime"
+    keys:
+      notion_token: "NOTION_TOKEN"
+      github_token: "GITHUB_TOKEN"
 info:
   label: "Project Dashboard"
   description: "Aggregates project data from Notion and GitHub into a unified API, with a pass-through proxy for direct access"
@@ -1974,7 +2023,7 @@ capability:
       baseUri: "https://api.notion.com/v1"
       authentication:
         type: "bearer"
-        token: "env.NOTION_TOKEN"
+        token: "{{notion_token}}"
       inputParameters:
         - name: "Notion-Version"
           in: "header"
@@ -2004,7 +2053,7 @@ capability:
       baseUri: "https://api.github.com"
       authentication:
         type: "bearer"
-        token: "env.GITHUB_TOKEN"
+        token: "{{github_token}}"
       resources:
         - name: "repos"
           path: "/repos/{owner}/{repo}"
