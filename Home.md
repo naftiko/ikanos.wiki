@@ -6,7 +6,7 @@ Welcome to this wiki! It contains documentation for Naftiko Framework, the first
 - :anchor: [Specifications](wiki/4-‐-Specifications)
 - :mega: [Releases](wiki/5-‐-Releases)
 - :telescope: [Roadmap](wiki/6-‐-Roadmap)
-- :nut_and_bolt: [Contributors](wiki/7-‐-Contributors)
+- :nut_and_bolt: [Contribute](wiki/7-‐-Contribute)
 
 
 Please join the community of users and contributors in [this GitHub Discussion forum!](https://github.com/orgs/naftiko/discussions).
