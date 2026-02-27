@@ -63,8 +63,8 @@ The goal of this version is to deliver a MVP to enable common AI integration use
 
 - [ ] Enable agent orchestration use cases
   - [ ] Declarative applied capability exposing A2A
-- [ ] Authenticate API Server consumers and manage permissions
-  - [ ] Reinforce security with Keycloak integration
+- [ ] Authenticate API and MCP Server consumers and manage permissions
+  - [ ] Consider integration with Keycloak
 - [ ] Fabric discovery of published capabilities for consumers
 
 ## Version 1.0 - First Beta - June :blossom:
