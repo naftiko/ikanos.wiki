@@ -1,4 +1,4 @@
-## Version 1.0 - Pre-Release - March 2nd, 2026 :chestnut:
+## Version 1.0 - Pre-Release - March 3rd, 2026 :chestnut:
 
 The goal of this version is to start building in the open and collect early feedback to shape version 1 alpha, mostly from friends & family.
            
