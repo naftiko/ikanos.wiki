@@ -3,8 +3,8 @@
 The goal of this version is to start building in the open and collect early feedback to shape version 1 alpha, mostly from friends & family.
            
 ### Rightsize AI context
-- [ ] Declarative applied capability exposing MCP              
-  - [ ] Declarative applied capabilities with reused source capabilities
+- [x] Declarative applied capability exposing MCP              
+  - [x] Declarative applied capabilities with reused source capabilities
 
 ### Elevate existing APIs
 - [x] Pass thru source capability
