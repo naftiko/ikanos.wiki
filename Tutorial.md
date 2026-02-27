@@ -35,6 +35,10 @@ IDEA: ?
 
 IDEA: ?
 
-## 7. Advanced lookup
+## 7. Multi-sources capability
+
+IDEA: ?
+
+## 8. Advanced lookup
 
 IDEA: ?
