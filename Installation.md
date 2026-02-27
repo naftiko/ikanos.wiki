@@ -21,7 +21,7 @@ To use Naftiko Framework, you must install and then run its engine.
 
 ### Configure your own capability
 * Create your capability configuration file.\
-  The Framework Engine runs capabilities. For that, it uses a capability configuration file. You first have to create this file locally according to the [specification](https://github.com/naftiko/framework/wiki/4-%E2%80%90-Specifications). This file must be a yaml or json file (yaml, yml, and json extensions are supported).
+  The Naftiko Engine runs capabilities. For that, it uses a capability configuration file. You first have to create this file locally according to the [specification](https://github.com/naftiko/framework/wiki/4-%E2%80%90-Specifications). This file must be a YAML or JSON file (yaml, yml, and json extensions are supported).
 
 * Local hosts in your capability configuration file.\
   If your capability reffers to some local hosts, be carefull to not use 'localhost', but 'host.docker.internal' instead. This is because your capability will run into an isolated docker container, so 'localhost' will reffer to the container and not your local machine.
@@ -31,7 +31,7 @@ To use Naftiko Framework, you must install and then run its engine.
   ```
 
 ### Run Naftiko Engine as a Docker container
-* Use a docker volume.\
+* Use a Docker volume.\
   As you have to provide your local capability configuration file to the docker container, you must use a volume. This will be done using the '-v' option of the docker run command.
 
 * Use port formwarding.\
@@ -99,4 +99,3 @@ After installation, you may have to restart your terminal. Then run this command
 naftiko --help
 ```
 You should see the help of the command.
-
