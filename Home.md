@@ -6,7 +6,7 @@ The framework itself is easy to install, extensible and polyglot thanks to an he
 
 While the framework itself is developed in Java and can be extended to support new protocols, developers just need to know YAML, JSONPath and Mustache templates to take full advantage of it.
 
-- :rowboat: [Installation](https://github.com/naftiko/framework/wiki/1-‐-Installation)
+- :rowboat: [Installation](https://github.com/naftiko/framework/wiki/1_Installation)
 - :sailboat: [Tutorial](https://github.com/naftiko/framework/wiki/2-‐-Tutorial)
 - :ship: [Use cases](https://github.com/naftiko/framework/wiki/3-‐-Use-Cases)
 - :anchor: [Specification](https://github.com/naftiko/framework/wiki/4-‐-Specification)
