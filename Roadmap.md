@@ -33,16 +33,16 @@ The goal of this version is to start building in the open and collect early feed
 - [x] Provide Docker file and publish image in GitHub Packages
 - [x] Provide CLI and support help
 - [x] Publish Naftiko JSON Schema
-- [ ] Publish Wiki
+- [ ] Publish Wiki (installation, tutorial, specification, etc.)
 
 ## Version 1.0 - First Alpha - March 30th, 2026 :seedling:
 
 The goal of this version is to deliver a MVP to enable common AI integration use cases and grow our community.
                 
 ### Rightsize Monolith APIs
-- [ ] Support for lookups as part of API call steps
 - [ ] Reusable source HTTP adapter declaration across capabilities
   - [ ] Declarative applied capabilities with reused source capabilities
+- [ ] Support for lookups as part of API call steps
                 
 ### Rightsize AI context
 - [ ] Declarative applied capability exposing Agent Skills
@@ -53,7 +53,7 @@ The goal of this version is to deliver a MVP to enable common AI integration use
 - [ ] Publish Naftiko JSON Structure
 - [ ] Publish Docker Image to Docker Hub
 - [ ] Publish Maven Artifacts to Maven Central
-- [ ] Provide GitHub Action based on [Super Linter](https://github.com/super-linter/super-linter)
+- [ ] Enable GitHub Action based on [Super Linter](https://github.com/super-linter/super-linter)
 - [ ] Provide Control webapp (per Capability)
 - [ ] Publish Docker Desktop Extension to Docker Hub
 
