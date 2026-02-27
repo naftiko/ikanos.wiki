@@ -1,6 +1,10 @@
 ## Version 1.0 - Pre-Release - March 2nd, 2026 :chestnut:
 
 The goal of this version is to start building in the open and collect early feedback to shape version 1 alpha, mostly from friends & family.
+           
+### Rightsize AI context
+- [ ] Declarative applied capability exposing MCP              
+  - [ ] Declarative applied capabilities with reused source capabilities
 
 ### Elevate existing APIs
 - [x] Pass thru source capability
@@ -46,8 +50,6 @@ The goal of this version is to deliver a MVP to enable common AI integration use
                 
 ### Rightsize AI context
 - [ ] Declarative applied capability exposing Agent Skills
-- [ ] Declarative applied capability exposing MCP              
-  - [ ] Declarative applied capabilities with reused source capabilities
 
 ### Core developer experience
 - [ ] Provide Control webapp (per Capability)
