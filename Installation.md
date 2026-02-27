@@ -34,7 +34,7 @@ To use Naftiko Framework, you must install and then run its engine.
 * Use a Docker volume.\
   As you have to provide your local capability configuration file to the docker container, you must use a volume. This will be done using the '-v' option of the docker run command.
 
-* Use port formwarding.\
+* Use port forwarding.\
   According to your configuration file, your capability will be exposed on a given port. Keep in mind that the framework engine runs in a container context, so this port won't be accessible from your local machine. You must use the port forwarding. This will be done using the '-p' option of the docker run command.
 
 * Run your capability with Naftiko Engine.\
