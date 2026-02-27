@@ -61,7 +61,7 @@ The goal of this version is to deliver a MVP to enable common AI integration use
 
 The goal of this version is to deliver a MVP to enable common AI integration use cases and grow our community.
 
-- [ ] Help orchestrate agents
+- [ ] Enable agent orchestration use cases
   - [ ] Declarative applied capability exposing A2A
 - [ ] Authenticate API Server consumers and manage permissions
   - [ ] Reinforce security with Keycloak integration
