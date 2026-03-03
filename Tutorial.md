@@ -85,7 +85,23 @@ Execute a GET request on http://localhost:8081/notion/users/me. You must add a "
 It should display a JSON response similar to:
 ```
 {
-  "value": "Hello, World!"
+  "object": "user",
+  "id": "9c1061dc-0350-4aa0-afb0-xxxxxxxxxxxx",
+  "name": "Capability",
+  "avatar_url": null,
+  "type": "bot",
+  "bot": {
+    "owner": {
+      "type": "workspace",
+      "workspace": true
+    },
+    "workspace_name": "Naftiko",
+    "workspace_id": "39d4adce-3d02-81a1-afeb-xxxxxxxxxxxx",
+    "workspace_limits": {
+      "max_file_upload_size_in_bytes": 5368709120
+    }
+  },
+  "request_id": "a3d33d51-d51f-4f3b-a616-xxxxxxxxxxxx"
 }
 ```
 
