@@ -109,8 +109,6 @@ It should display a JSON response similar to:
 ## 3. Encapsulating HTTP source
 Let's say you don't want to add headers when requesting the capability. For that you can define these headers as input parameters in the "consumes" section.
 ```
-
----
 naftiko: "0.4"
 info:
   label: "Tutorial - Step 3b - Forwarding API Resource"
