@@ -37,7 +37,8 @@ capability:
                 - type: "string"
                   const: "Hello, World!"
 ```
-Then run the Naftiko Engine with this capability, and execute a GET request on http://localhost:8081/hello. It should display the following JSON response
+Then run the Naftiko Engine with this capability, and execute a GET request on http://localhost:8081/hello. \
+It should display the following JSON response
 ```
 {
   "value": "Hello, World!"
@@ -81,7 +82,7 @@ capability:
       namespace: "notion"
       baseUri: "https://api.notion.com/v1/"
 ```
-Execute a GET request on http://localhost:8081/notion/users/me. You must add a "Authorization: Bearer your_notion_api_key" and a "Notion-Version: 2022-06-28" header. Note the {{path}} keyword that allows you to access all API resources (and not only the /users/me of this example). The value of the keyword will be paste after https://api.notion.com/v1/ \
+Execute a GET request on http://localhost:8081/notion/users/me. You must add a "Authorization: Bearer your_notion_api_key" and a "Notion-Version: 2025-09-03" header. Note the {{path}} keyword that allows you to access all API resources (and not only the /users/me of this example). The value of the keyword will be paste after https://api.notion.com/v1/ \
 It should display a JSON response similar to:
 ```
 {
@@ -106,7 +107,52 @@ It should display a JSON response similar to:
 ```
 
 ## 3. Encapsulating HTTP source
+Let's say you don't want to add headers when requesting the capability. For that you can define these headers as input parameters in the "consumes" section.
+```
 
+---
+naftiko: "0.4"
+info:
+  label: "Tutorial - Step 3b - Forwarding API Resource"
+  description: "This is a sample capability specification to demonstrate the features of Naftiko"
+  tags:
+    - Naftiko
+    - Tutorial
+  created: "2026-02-26"
+  modified: "2026-03-03"
+  stakeholders:
+    - role: "editor"
+      fullName: "Navi"
+      email: "navi@naftiko.io"
+
+capability:
+  exposes:
+    - type: "api"
+      port: 8081
+      namespace: "sample"
+      resources:
+        - path: "/notion/{{path}}"
+          description: "This resource forwards requests to the Notion API, allowing access to any Notion endpoint by specifying the path parameter. For example, a request to /notion/pages would be forwarded to https://api.notion.com/v1/pages."
+          forward:
+            targetNamespace: notion
+            trustedHeaders:
+            - Notion-Version
+
+  consumes:
+    - type: "http"
+      description: "Forwarded requests from the /notion/{path} resource, to be sent to the Notion API"
+      namespace: "notion"
+      baseUri: "https://api.notion.com/v1/"
+      authentication:
+        type: "bearer"
+        token: "{{notion_api_key}}"
+      inputParameters:
+        - name: "notion_api_key"
+          in: "environment"
+        - name: "Notion-Version"
+          in: "header"
+          const: "2025-09-03"
+```
 IDEA: Remove the need to forward the Notion-Version header and the authentication credential via the API server adapter, encapsulating those in the HTTP client adapter.
 
 IDEA: Instead of setting up the Notion API key manually in the YAML, pass it via an environment variable with proper "in" value ("environment")
