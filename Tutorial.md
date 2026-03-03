@@ -81,7 +81,8 @@ capability:
       namespace: "notion"
       baseUri: "https://api.notion.com/v1/"
 ```
-Execute a GET request on http://localhost:8081/notion/users/me. Note that you can access all API It should display the following JSON response
+Execute a GET request on http://localhost:8081/notion/users/me. You must add a "Authorization: Bearer your_notion_api_key" and a "Notion-Version: 2022-06-28" header. Note the {{path}} keyword that allows you to access all API resources (and not only the /users/me of this example). The value of the keyword will be paste after https://api.notion.com/v1/\
+It should display a JSON response similar to:
 ```
 {
   "value": "Hello, World!"
