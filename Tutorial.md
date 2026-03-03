@@ -161,18 +161,23 @@ IDEA: Define a capability that turns a generic Notion API data source into a pro
 
 IDEA: Adapt a read-only POST query into a cacheable GET query, a pretty powerful mini use case 
 
-## 5. Multi-steps implementation
+## 5. Declarative MCP tools
+
+IDEA: Expand the tutorial to expose an MCP server adapter, first using default "Stdio" transport
+IDEA: As step 5b, expose via Streaming HTTP transport
+
+## 6. Multi-steps implementation
 
 IDEA: ?
 
-## 6. Raw data conversion
+## 7. Raw data conversion
 
 IDEA: ?
 
-## 7. Multi-sources capability
+## 8. Multi-sources capability
 
 IDEA: ?
 
-## 8. Advanced lookup
+## 9. Advanced lookup
 
 IDEA: ?
