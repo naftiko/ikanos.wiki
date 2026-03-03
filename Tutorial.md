@@ -16,7 +16,7 @@ info:
     - Naftiko
     - Tutorial
   created: "2026-02-26"
-  modified: "2026-02-26"
+  modified: "2026-03-03"
   stakeholders:
     - role: "editor"
       fullName: "Navi"
@@ -38,9 +38,14 @@ capability:
                 - type: "string"
                   const: "Hello, World!"
 ```
-Then run the Naftiko Engine with this capability, and execute a GET request on http://localhost:8081/hello.
+Then run the Naftiko Engine with this capability, and execute a GET request on http://localhost:8081/hello. It should display the following JSON response
+```
 
-IDEA: Explain that this can be enriched to follow a capability-first, consumer-driven approach
+{
+  "value": "Hello, World!"
+}
+```
+Congrats, you ran your first capability!
 
 ## 2. Forwarding API resource
 
