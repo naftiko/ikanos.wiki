@@ -6,9 +6,8 @@ Please read the [installation instructions](https://github.com/naftiko/framework
 
 ## 1. My first capability
 
-IDEA: Edit a capability returning "Hello, World!" using only an API server adapter with constants to show basic spec, running and invoking a capability via Docker or CLI.
+Start with a very basic capability returning "Hello, World!", using only an API server adapter with constants.
 ```
-
 naftiko: "0.4"
 info:
   label: "Tutorial - Step 1 - Hello, World!"
@@ -26,7 +25,7 @@ info:
 capability:
   exposes:
     - type: "api"
-      port: 9090
+      port: 8081
       namespace: "tutorial"
       resources:
         - path: "/hello"
@@ -39,6 +38,8 @@ capability:
                 - type: "string"
                   const: "Hello, World!"
 ```
+Then run the Naftiko Engine with this capability, and execute a GET request on http://localhost:8081/hello.
+
 IDEA: Explain that this can be enriched to follow a capability-first, consumer-driven approach
 
 ## 2. Forwarding API resource
