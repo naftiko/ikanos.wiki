@@ -2,13 +2,43 @@
 
 Welcome to the tutorial for Naftiko Framework. Starting with the simplest "Hello World!" capability, it offers a hands-on, progressive journey to learn some on the key features offered to do Spec-Driven Integration.
 
-**TODO**
-Incremental steps to understand core features of the framework
+Please read the [installation instructions](https://github.com/naftiko/framework/wiki/Installation) to know how to run the Naftiko Engine with your capability file.
 
 ## 1. My first capability
 
 IDEA: Edit a capability returning "Hello, World!" using only an API server adapter with constants to show basic spec, running and invoking a capability via Docker or CLI.
+```
 
+naftiko: "0.4"
+info:
+  label: "Tutorial - Step 1 - Hello, World!"
+  description: "This is a sample capability specification to demonstrate the features of Naftiko"
+  tags:
+    - Naftiko
+    - Tutorial
+  created: "2026-02-26"
+  modified: "2026-02-26"
+  stakeholders:
+    - role: "editor"
+      fullName: "Navi"
+      email: "navi@naftiko.io"
+
+capability:
+  exposes:
+    - type: "api"
+      port: 9090
+      namespace: "tutorial"
+      resources:
+        - path: "/hello"
+          name: "hello"
+          label: "My first resource"
+          description: "This is a resource to demonstrate a simple Hello, World! API endpoint"
+          operations:
+            - method: "GET"
+              outputParameters:
+                - type: "string"
+                  const: "Hello, World!"
+```
 IDEA: Explain that this can be enriched to follow a capability-first, consumer-driven approach
 
 ## 2. Forwarding API resource
