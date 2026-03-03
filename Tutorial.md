@@ -163,8 +163,8 @@ IDEA: Adapt a read-only POST query into a cacheable GET query, a pretty powerful
 
 ## 5. Declarative MCP tools
 
-IDEA: Expand the tutorial to expose an MCP server adapter, first using default "Stdio" transport
-IDEA: As step 5b, expose via Streaming HTTP transport
+IDEA: Expand the tutorial to expose an MCP server adapter, first using default "Stdio" transport and VS Code as an example local MCP client
+IDEA: As step 5b, expose via Streaming HTTP transport as an example of remote MCP client use case
 
 ## 6. Multi-steps implementation
 
