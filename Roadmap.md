@@ -39,7 +39,7 @@ The goal of this version is to start building in the open and collect early feed
 
 The goal of this version is to deliver a MVP to enable common AI integration use cases and grow our community.
                 
-### Enable Context engineering
+### Rightsize AI context
 - [ ] Declarative applied capability exposing Agent Skills
 - [ ] Declarative MCP exposing Resources and Prompts
      
