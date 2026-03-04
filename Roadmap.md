@@ -28,7 +28,7 @@ The goal of this version is to deliver a MVP to enable common AI integration use
 - [ ] Enable agent orchestration use cases
   - [ ] Declarative applied capability exposing A2A
 - [ ] Provide enterprise grade security
-  - [] Consider integration with Keycloak
+  - [ ] Consider integration with Keycloak
 - [ ] Provide Control webapp (per Capability)
 - [ ] Publish Docker Desktop Extension to Docker Hub
 - [ ] Fabric discovery of published capabilities for consumers
