@@ -1,5 +1,5 @@
 
-## 1. Capability-first approach
+## 1. API-first design
 
 ![Capability-first approach](https://naftiko.github.io/docs/images/technology/use_case_api_reusability_capability_first.png)
 
@@ -15,7 +15,7 @@
 
 ![Rightsize monolith APIs](https://naftiko.github.io/docs/images/technology/use_case_api_reusability_rightsize_monolith_apis.png)
 
-## 5. Capability-first approach
+## 5. MCP-first design
 
 ![Capability-first approach](https://naftiko.github.io/docs/images/technology/use_case_context_engineering_capability_first.png)
 
