@@ -1,4 +1,4 @@
-Welcome to this wiki! Naftiko Framework is the first Open Source project for **Spec-Driven Integration** based on capabilities. It reinvents API integration for the AI era with a governed and versatile platform based on capabilities that streamlines API sprawl created by the massive SaaS growth and microservices.
+Welcome to this wiki! Naftiko Framework is the first Open Source project for **Spec-Driven Integration**. It reinvents API integration for the AI era with a governed and versatile platform based on capabilities that streamlines API sprawl created by the massive SaaS growth and microservices.
 
 Each capability is a coarse piece of domain that consumes existing HTTP-based APIs, converts data formats like JSON, YAML, Protocol Buffer, XML, CSV and Avro, enabling better Context Engineering and API reusability use cases critical to AI integration.
 
