@@ -1,47 +1,10 @@
-## Version 1.0 - Pre-Release - March 3rd, 2026 :chestnut:
-
-The goal of this version is to start building in the open and collect early feedback to shape version 1 alpha, mostly from friends & family.
-           
-### Rightsize AI context
-- [x] Declarative applied capability exposing MCP              
-  - [x] Declarative applied capabilities with reused source capabilities
-
-### Elevate existing APIs
-- [x] Pass thru source capability
-  - [x] One source HTTP adapter per capability
-  - [x] Multiple source HTTP adapters per capability
-- [x] Declarative source HTTP adapter and target API adapter
-  - [x] Focus on source APIs with JSON payloads
-  - [x] Change HTTP methods to expose proper semantics
-    - E.g. Adapt read-only POST queries into cacheable GET queries
-  - [x] Convert XML, Avro, CSV payloads to JSON
-                
-### Rightsize sets of microservices
-- [x] Declarative source HTTP adapter and target API adapter
-  - [x] Finish support for source APIs with JSON payloads
-    - [x] Convert YAML, Protobuf, payloads to JSON
-    - [x] Support sequence of steps with calls
-
-### Capability-first approach
-- [x] Declarative target API contract with mocking mode
-  - [x] Allow API server adapter with no source HTTP adapter
-  - [x] Reuse "const" values of output parameters as sample
-
-### Core developer experience
-- [x] Publish Java code base (Apache 2 license)
-- [x] Provide Maven build and publish artifacts in GitHub Packages
-- [x] Provide Docker file and publish image in GitHub Packages
-- [x] Provide CLI and support help
-- [x] Publish Naftiko JSON Schema
-- [ ] Publish Wiki (installation, tutorial, specification, etc.)
-
 ## Version 1.0 - First Alpha - March 30th, 2026 :seedling:
 
 The goal of this version is to deliver a MVP to enable common AI integration use cases and grow our community.
                 
 ### Rightsize AI context
 - [ ] Declarative applied capability exposing Agent Skills
-- [ ] Declarative MCP exposing Resources and Prompts
+- [ ] Declarative MCP exposing Resources and Prompts (Tools only so far)
      
 ### Enable API reuse
 - [ ] Reusable source HTTP adapter declaration across capabilities
