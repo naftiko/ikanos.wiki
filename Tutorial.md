@@ -106,7 +106,7 @@ It should display a JSON response similar to:
 }
 ```
 
-## 3. Encapsulating HTTP source
+## 3. Encapsulating Headers
 Let's say you don't want to add headers when requesting the capability. For that you can define these headers as input parameters in the "consumes" section.
 ```
 naftiko: "0.4"
@@ -133,8 +133,6 @@ capability:
           description: "This resource forwards requests to the Notion API, allowing access to any Notion endpoint by specifying the path parameter. For example, a request to /notion/pages would be forwarded to https://api.notion.com/v1/pages."
           forward:
             targetNamespace: notion
-            trustedHeaders:
-            - Notion-Version
 
   consumes:
     - type: "http"
@@ -154,29 +152,60 @@ capability:
 Note that the "Notion-Version" value is a constant, whereas the "notion_api_key" value comes from an environment variable. So you have to pass this environment variable to your Framework Engine. If you use Docker with the docker run command, you can do it with the option --env notion_api_key="your_notion_api_key"\
 Even now you can request your capability without any header.
 
-## 4. Structured API resource
+## 4. Filter response
+If you want to get a more concise response with only the following fields: id, name, and type. You can define the output parameters.
+```
+naftiko: "0.4"
+info:
+  label: "Tutorial - Step 3b - Forwarding API Resource"
+  description: "This is a sample capability specification to demonstrate the features of Naftiko"
+  tags:
+    - Naftiko
+    - Tutorial
+  created: "2026-02-26"
+  modified: "2026-03-03"
+  stakeholders:
+    - role: "editor"
+      fullName: "Navi"
+      email: "navi@naftiko.io"
 
-IDEA: Define a capability that turns a generic Notion API data source into a proper domain API
+capability:
+  exposes:
+    - type: "api"
+      port: 8081
+      namespace: "sample"
+      resources:
+        - path: "/notion/{{path}}"
+          description: "This resource forwards requests to the Notion API, allowing access to any Notion endpoint by specifying the path parameter. For example, a request to /notion/pages would be forwarded to https://api.notion.com/v1/pages."
+          forward:
+            targetNamespace: notion
+          operations:
+            - method: "GET"
+              outputParameters:
+                - type: "object"
+                  properties:
+                    id:
+                      type: "string"
+                      mapping: "$.id"
+                    name:
+                      type: "string"
+                      mapping: "$.name"
+                    type:
+                      type: "string"
+                      mapping: "$.type"
 
-IDEA: Adapt a read-only POST query into a cacheable GET query, a pretty powerful mini use case 
-
-## 5. Declarative MCP tools
-
-IDEA: Expand the tutorial to expose an MCP server adapter, first using default "Stdio" transport and VS Code as an example local MCP client
-IDEA: As step 5b, expose via Streaming HTTP transport as an example of remote MCP client use case
-
-## 6. Multi-steps implementation
-
-IDEA: ?
-
-## 7. Raw data conversion
-
-IDEA: ?
-
-## 8. Multi-sources capability
-
-IDEA: ?
-
-## 9. Advanced lookup
-
-IDEA: ?
+  consumes:
+    - type: "http"
+      description: "Forwarded requests from the /notion/{path} resource, to be sent to the Notion API"
+      namespace: "notion"
+      baseUri: "https://api.notion.com/v1/"
+      authentication:
+        type: "bearer"
+        token: "{{notion_api_key}}"
+      inputParameters:
+        - name: "notion_api_key"
+          in: "environment"
+        - name: "Notion-Version"
+          in: "header"
+          const: "2025-09-03"
+```
