@@ -39,23 +39,24 @@ The goal of this version is to start building in the open and collect early feed
 
 The goal of this version is to deliver a MVP to enable common AI integration use cases and grow our community.
                 
-### Rightsize Monolith APIs
+### Enable Context engineering
+- [ ] Declarative applied capability exposing Agent Skills
+- [ ] Declarative MCP exposing Resources and Prompts
+     
+### Enable API reuse
 - [ ] Reusable source HTTP adapter declaration across capabilities
   - [ ] Declarative applied capabilities with reused source capabilities
 - [ ] Support for lookups as part of API call steps
-                
-### Rightsize AI context
-- [ ] Declarative applied capability exposing Agent Skills
+- [ ] Authenticate API and MCP Server consumers and manage permissions
 
 ### Core developer experience
-- [ ] Provide Capability Control API
-- [ ] Publish Javadocs
-- [ ] Publish Naftiko JSON Structure
-- [ ] Publish Docker Image to Docker Hub
 - [ ] Publish Maven Artifacts to Maven Central
-- [ ] Enable GitHub Action based on [Super Linter](https://github.com/super-linter/super-linter)
-- [ ] Provide Control webapp (per Capability)
-- [ ] Publish Docker Desktop Extension to Docker Hub
+- [ ] Publish Javadocs to Javadoc.io
+- [ ] Publish Docker Image to Docker Hub
+- [ ] Publish JSON Schema to [JSON Schema Store](https://www.schemastore.org/)
+- [ ] Publish Naftiko JSON Structure
+- [ ] Provide per-capability Control API and MCP adapters
+- [ ] Provide GitHub Action template based on [Super Linter](https://github.com/super-linter/super-linter)
 
 ## Version 1.0 - Second Alpha - April 27th :deciduous_tree:
 
@@ -63,8 +64,10 @@ The goal of this version is to deliver a MVP to enable common AI integration use
 
 - [ ] Enable agent orchestration use cases
   - [ ] Declarative applied capability exposing A2A
-- [ ] Authenticate API and MCP Server consumers and manage permissions
-  - [ ] Consider integration with Keycloak
+- [ ] Provide enterprise grade security
+  - [] Consider integration with Keycloak
+- [ ] Provide Control webapp (per Capability)
+- [ ] Publish Docker Desktop Extension to Docker Hub
 - [ ] Fabric discovery of published capabilities for consumers
 
 ## Version 1.0 - First Beta - June :blossom:
