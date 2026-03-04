@@ -1,6 +1,6 @@
 Welcome to this wiki! It contains documentation for Naftiko Framework, the first Open Source project for **Spec-Driven Integration** based on capabilities.
 
-<img src="https://naftiko.github.io/docs/images/technology/architecture_capability.png" width="500">
+<img src="https://naftiko.github.io/docs/images/technology/architecture_capability.png" width="600">
 
 The framework itself is easy to install and extensible thanks to an hexagonal architecture with port & adapters. Capabilities are declared using **YAML** files, configuring the engine packaged as a **Docker** container. Clients can then consume the capability the **MCP** or **API** server exposed by the capability.
 
