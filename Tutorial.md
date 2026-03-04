@@ -151,7 +151,8 @@ capability:
           in: "header"
           const: "2025-09-03"
 ```
-IDEA: Remove the need to forward the Notion-Version header and the authentication credential via the API server adapter, encapsulating those in the HTTP client adapter.
+Note that the "Notion-Version" value is a constant, whereas the "notion_api_key" value comes from an environment variable. If you use Docker
+ IDEA: Remove the need to forward the Notion-Version header and the authentication credential via the API server adapter, encapsulating those in the HTTP client adapter.
 
 IDEA: Instead of setting up the Notion API key manually in the YAML, pass it via an environment variable with proper "in" value ("environment")
 
