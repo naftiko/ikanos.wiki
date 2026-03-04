@@ -153,7 +153,7 @@ Note that the "Notion-Version" value is a constant, whereas the "notion_api_key"
 Even now you can request your capability without any header.
 
 ## 4. Filter response
-If you want to get a more concise response with only the following fields: id, name, and type. You can define the output parameters.
+If you want to get a more concise response with only the fields you need. for example: id, name, and type. You can define the output parameters for a specific operation.
 ```
 naftiko: "0.4"
 info:
@@ -175,12 +175,13 @@ capability:
       port: 8081
       namespace: "sample"
       resources:
-        - path: "/notion/{{path}}"
+        - path: "/notion/users/me"
           description: "This resource forwards requests to the Notion API, allowing access to any Notion endpoint by specifying the path parameter. For example, a request to /notion/pages would be forwarded to https://api.notion.com/v1/pages."
           forward:
             targetNamespace: notion
           operations:
             - method: "GET"
+              call: "notion.get-me"
               outputParameters:
                 - type: "object"
                   properties:
@@ -208,4 +209,18 @@ capability:
         - name: "Notion-Version"
           in: "header"
           const: "2025-09-03"
+      resources:
+        - path: "users/me"
+          operations:
+            - method: "GET"
+              name: "get-me"
+```
+In this case, if execute the previous GET request on http://localhost:8081/notion/users/me. \
+It should display a smaller JSON response similar to:
+```
+{
+  "id": "9c1061dc-0350-4aa0-afb0-xxxxxxxxxxxx",
+  "name": "Capability",
+  "type": "bot"
+}
 ```
