@@ -50,13 +50,13 @@ The goal of this version is to deliver a MVP to enable common AI integration use
 - [ ] Authenticate API and MCP Server consumers and manage permissions
 
 ### Core developer experience
-- [ ] Publish Maven Artifacts to Maven Central
-- [ ] Publish Javadocs to Javadoc.io
-- [ ] Publish Docker Image to Docker Hub
-- [ ] Publish JSON Schema to [JSON Schema Store](https://www.schemastore.org/)
-- [ ] Publish Naftiko JSON Structure
 - [ ] Provide per-capability Control API and MCP adapters
 - [ ] Provide GitHub Action template based on [Super Linter](https://github.com/super-linter/super-linter)
+- [ ] Publish Maven Artifacts to [Maven Central](https://central.sonatype.com/)
+- [ ] Publish Javadocs to [Javadoc.io](https://javadoc.io)
+- [ ] Publish Docker Image to [Docker Hub](https://hub.docker.com/)
+- [ ] Publish JSON Schema to [JSON Schema Store](https://www.schemastore.org/)
+- [ ] Publish Naftiko JSON Structure
 
 ## Version 1.0 - Second Alpha - April 27th :deciduous_tree:
 
