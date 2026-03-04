@@ -50,7 +50,7 @@ The goal of this version is to deliver a MVP to enable common AI integration use
 - [ ] Authenticate API and MCP Server consumers and manage permissions
 
 ### Core developer experience
-- [ ] Provide per-capability Control API and MCP adapters
+- [ ] Provide per-capability Control API and MCP adapters, aligned with CLI
 - [ ] Provide GitHub Action template based on [Super Linter](https://github.com/super-linter/super-linter)
 - [ ] Publish Maven Artifacts to [Maven Central](https://central.sonatype.com/)
 - [ ] Publish Javadocs to [Javadoc.io](https://javadoc.io)
