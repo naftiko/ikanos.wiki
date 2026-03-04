@@ -215,8 +215,7 @@ capability:
             - method: "GET"
               name: "get-me"
 ```
-In this case, if execute the previous GET request on http://localhost:8081/notion/users/me. \
-It should display a smaller JSON response similar to:
+In this case, if you execute the previous GET request on http://localhost:8081/notion/users/me, it should display a smaller JSON response similar to:
 ```
 {
   "id": "9c1061dc-0350-4aa0-afb0-xxxxxxxxxxxx",
