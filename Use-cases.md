@@ -1,3 +1,5 @@
+Here is an overview of typical use cases where Naftiko Framework can help developers and supporting features available. Additional features are being added as described in the [roadmap](https://github.com/naftiko/framework/wiki/Roadmap).
+
 ## 1. AI integration
 
 Connect AI assistants to your systems through capabilities, so they can access trusted business data and actions without custom glue code.
@@ -20,6 +22,13 @@ How Naftiko achieves this technically:
 
 ![Rightsize AI context](https://naftiko.github.io/docs/images/technology/use_case_context_engineering_rightsize_ai_context.png)
 
+#### Key features
+- [x] Declarative applied capability exposing MCP              
+  - [x] Declarative applied capabilities with reused source capabilities
+- [x] Support for key MCP transport protocols
+  - [x] MCP for Streaming HTTP (for remote MCP clients)
+  - [x] MCP for Standard IO (for local MCP clients)
+
 ## 3. Elevate an existing API
 
 Wrap a current API as a capability to make it easier to discover, reuse, and consume across teams and channels.
@@ -30,6 +39,16 @@ How Naftiko achieves this technically:
 - Enforce schema-based validation (`capability-schema.json`) so the elevated contract remains consistent and machine-checkable.
 
 ![Elevate existing APIs](https://naftiko.github.io/docs/images/technology/use_case_api_reusability_elevate_existing_apis.png)
+
+#### Key features
+- [x] Pass thru source capability
+  - [x] One source HTTP adapter per capability
+  - [x] Multiple source HTTP adapters per capability
+- [x] Declarative source HTTP adapter and target API adapter
+  - [x] Focus on source APIs with JSON payloads
+  - [x] Change HTTP methods to expose proper semantics
+    - E.g. Adapt read-only POST queries into cacheable GET queries
+  - [x] Convert XML, Avro, CSV payloads to JSON
 
 ## 4. Compose AI context
 
@@ -42,6 +61,11 @@ How Naftiko achieves this technically:
 
 ![Rightsize AI context](https://naftiko.github.io/docs/images/technology/use_case_context_engineering_compose_ai_context.png)
 
+#### Key features
+- [x] Declarative source HTTP adapter and target MCP adapter
+- [x] Support for source capabilities
+  - [x] Reuse consistent APIs and JSON payloads
+
 ## 5. Rightsize a set of microservices
 
 Create a simpler capability layer over many microservices to reduce client complexity and improve consistency.
@@ -52,6 +76,12 @@ How Naftiko achieves this technically:
 - Use orchestration and output shaping to hide service fragmentation and return consistent contracts.
 
 ![Rightsize microservices](https://naftiko.github.io/docs/images/technology/use_case_api_reusability_rightsize_microservices.png)
+
+#### Key features
+- [x] Declarative source HTTP adapter and target API adapter
+  - [x] Finish support for source APIs with JSON payloads
+    - [x] Convert YAML, Protobuf, payloads to JSON
+    - [x] Support sequence of steps with calls
 
 ## 6. Rightsize a monolith API
 
@@ -74,6 +104,11 @@ How Naftiko achieves this technically:
 - Wire tools to one or many consumed operations via `call` or orchestrated `steps`, without changing upstream APIs.
 
 ![Capability-first approach](https://naftiko.github.io/docs/images/technology/use_case_context_engineering_capability_first.png)
+
+#### Key features
+- [x] Declarative target API contract with mocking mode
+  - [x] Allow API server adapter with no source HTTP adapter
+  - [x] Use static value of output parameters as sample
 
 ## 8. API-first design
 
