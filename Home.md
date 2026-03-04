@@ -1,12 +1,12 @@
 Welcome to this wiki! It contains documentation for Naftiko Framework, the first Open Source project for **Spec-Driven Integration** based on capabilities.
 
+Capabilities are declared using **YAML** files, configuring the Naftiko Engine provided as a **Docker** container. Clients can then consume the capability via the **MCP** or **API** servers exposed. 
+
 <img src="https://naftiko.github.io/docs/images/technology/architecture_capability.png" width="600">
 
-The framework itself is easy to install and extensible thanks to an hexagonal architecture with port & adapters. Capabilities are declared using **YAML** files, configuring the engine packaged as a **Docker** container. Clients can then consume the capability the **MCP** or **API** server exposed by the capability.
+Each capability is an integration, a coarse piece of domain that consumes existing HTTP-based APIs, converts data formats like JSON, YAML, Protocol Buffer, XML, CSV and Avro, and composes multiple capabilities to enable better API reusability and efficient context engineering for AI applications.
 
-Each integration is a capability, a coarse grained piece of domain that consumes existing HTTP-based APIs, converts data formats like JSON, YAML, Protocol Buffer, XML, CSV and Avro, and composes multiple capabilities to enable better API reusability and efficient context engineering for AI applications.
-
-While the framework itself is developed in Java and can be extended to support new protocols, developers just need to know YAML, JSONPath and Mustache templates to take full advantage of it.
+While the framework itself is developed in Java and can be extended to support new protocols, developers just need to know YAML, JSONPath and Mustache templates to take full advantage of it. 
 
 - :ship: [Use cases](https://github.com/naftiko/framework/wiki/Use-Cases)
 - :rowboat: [Installation](https://github.com/naftiko/framework/wiki/Installation)
