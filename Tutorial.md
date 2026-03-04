@@ -176,7 +176,7 @@ capability:
       namespace: "sample"
       resources:
         - path: "/notion/users/me"
-          description: "This resource forwards requests to the Notion API, allowing access to any Notion endpoint by specifying the path parameter. For example, a request to /notion/pages would be forwarded to https://api.notion.com/v1/pages."
+          description: "This resource is for the specific path /notion/users/me and restricted to nested operations."
           forward:
             targetNamespace: notion
           operations:
