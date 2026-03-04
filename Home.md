@@ -2,7 +2,7 @@ Welcome to this wiki! It contains documentation for Naftiko Framework, the first
 
 Each integration is a capability, a coarse grained piece of domain that empowers developers to reuse existing HTTP-based APIs, using data formats like JSON, YAML, Protocol Buffer, XML, CSV and Avro, and compose multiple capabilities to enable better API reusability and efficient context engineering for AI applications.
 
-The framework itself is easy to install, extensible and polyglot thanks to an hexagonal architecture with port & adapters. Capabilities are declared using YAML files, configuring the engine packaged as a Docker container. Clients can then consume the capability the MCP or API server exposed by the capability.
+The framework itself is easy to install, extensible and polyglot thanks to an hexagonal architecture with port & adapters. Capabilities are declared using **YAML** files, configuring the engine packaged as a **Docker** container. Clients can then consume the capability the **MCP** or **API** server exposed by the capability.
 
 While the framework itself is developed in Java and can be extended to support new protocols, developers just need to know YAML, JSONPath and Mustache templates to take full advantage of it.
 
