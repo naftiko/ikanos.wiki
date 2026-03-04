@@ -1,7 +1,6 @@
+## 1. AI integration
 
-## 1. API-first design
-
-![Capability-first approach](https://naftiko.github.io/docs/images/technology/use_case_api_reusability_capability_first.png)
+![Integrate AI](https://naftiko.github.io/docs/images/technology/use_case_AI_integration.png)
 
 ## 2. Elevate an existing API
 
@@ -15,9 +14,9 @@
 
 ![Rightsize monolith APIs](https://naftiko.github.io/docs/images/technology/use_case_api_reusability_rightsize_monolith_apis.png)
 
-## 5. MCP-first design
+## 5. API-first design
 
-![Capability-first approach](https://naftiko.github.io/docs/images/technology/use_case_context_engineering_capability_first.png)
+![Capability-first approach](https://naftiko.github.io/docs/images/technology/use_case_api_reusability_capability_first.png)
 
 ## 6. Rightsize AI context
 
@@ -27,6 +26,6 @@
 
 ![Rightsize AI context](https://naftiko.github.io/docs/images/technology/use_case_context_engineering_compose_ai_context.png)
 
-## 8. End-to-end AI integration
+## 8. MCP-first design
 
-![Integrate AI](https://naftiko.github.io/docs/images/technology/use_case_AI_integration.png)
+![Capability-first approach](https://naftiko.github.io/docs/images/technology/use_case_context_engineering_capability_first.png)
