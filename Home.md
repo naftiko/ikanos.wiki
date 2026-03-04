@@ -1,6 +1,6 @@
 Welcome to this wiki! It contains documentation for Naftiko Framework, the first Open Source project for **Spec-Driven Integration** based on capabilities.
 
-Each capability is an integration, a coarse piece of domain that consumes existing HTTP-based APIs, converts data formats like JSON, YAML, Protocol Buffer, XML, CSV and Avro, and composes multiple capabilities to enable better API reusability and efficient context engineering for AI applications.
+Each capability is an integration, a coarse piece of domain that consumes existing HTTP-based APIs, converts data formats like JSON, YAML, Protocol Buffer, XML, CSV and Avro, enabling better Context Engineering and API reusability use cases critical to AI applications.
 
 <img src="https://naftiko.github.io/docs/images/technology/architecture_capability.png" width="600">
 
