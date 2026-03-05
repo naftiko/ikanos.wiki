@@ -230,3 +230,96 @@ You can define a specific capability that calls several endpoints to provide a c
 @todo
 ```
 You can execute a GET request on http://localhost:8081/notion/my-full-user and you'll get your user infos.
+
+## 6. MCP
+If you want to expose your capability as MCP tool, this is possible.
+```
+naftiko: "0.4"
+info:
+  label: "Tutorial - Step 6 - MCP"
+  description: "This is a sample capability specification to demonstrate the MCP exposition feature"
+  tags:
+    - Naftiko
+    - Tutorial
+  created: "2026-03-05"
+  modified: "2026-03-05"
+  stakeholders:
+    - role: "editor"
+      fullName: "Navi"
+      email: "navi@naftiko.io"
+
+capability:
+  exposes:
+    - type: "mcp"
+      address: "localhost"
+      port: 9091
+      namespace: "notion-mcp"
+      description: "MCP server exposing Notion database query capabilities for pre-release participant management."
+
+      tools:
+        - name: "query-database"
+          description: "Query the Notion pre-release participants database to retrieve committed participants with their name, company, title, location, owner, participation status and comments."
+          call: "notion.query-db"
+          with:
+            datasource_id: "2fe4adce-3d02-8028-bec8-000bfb5cafa2"
+          outputParameters:
+            - type: "array"
+              mapping: "$.results"
+              items:
+                - type: "object"
+                  properties:
+                    name:
+                      type: "string"
+                      mapping: "$.properties.Name.title[0].text.content"
+                    company:
+                      type: "string"
+                      mapping: "$.properties.Company.rich_text[0].text.content"
+                    title:
+                      type: "string"
+                      mapping: "$.properties.Title.rich_text[0].text.content"
+                    location:
+                      type: "string"
+                      mapping: "$.properties.Location.rich_text[0].text.content"
+                    owner:
+                      type: "string"
+                      mapping: "$.properties.Owner.people[0].name"
+                    participation_status:
+                      type: "string"
+                      mapping: "$.properties.Participation Status.select.name"
+                    comments:
+                      type: "string"
+                      mapping: "$.properties.Comments.rich_text[0].text.content"
+
+  consumes:
+    - type: "http"
+      description: "Notion API integration for accessing pre-release participant data stored in Notion."
+      namespace: "notion"
+      baseUri: "https://api.notion.com/v1/"
+      authentication:
+        type: "bearer"
+        token: "{{notion_api_key}}"
+      inputParameters:
+        - name: "notion_api_key"
+          in: "environment"
+        - name: "Notion-Version"
+          in: "header"
+          const: "2025-09-03"
+      resources:
+        - path: "data_sources/{{datasource_id}}/query"
+          name: "query"
+          label: "Query database resource"
+          operations:
+            - method: "POST"
+              name: "query-db"
+              label: "Query Database"
+              body: |
+                {
+                  "filter": {
+                    "property": "Participation Status",
+                    "select": {
+                      "equals": "Committed"
+                    }
+                  }
+                }
+```
+You can execute an MCP request on http://localhost:9091 and you should be able to execute the tool.
