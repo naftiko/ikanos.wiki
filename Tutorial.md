@@ -223,3 +223,9 @@ In this case, if you execute the previous GET request on http://localhost:8081/n
   "type": "bot"
 }
 ```
+
+## 5. Multi steps
+You can define a specific capability that calls several endpoints to provide a consolidate result. For this example, you define a "GET my full user" capability which first call "users/me" (get me), then use the result userId to call "users/{{userId}}" (get user by id).
+```
+@todo
+```
