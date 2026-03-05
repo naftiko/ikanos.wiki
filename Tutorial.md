@@ -229,3 +229,4 @@ You can define a specific capability that calls several endpoints to provide a c
 ```
 @todo
 ```
+You can execute a GET request on http://localhost:8081/notion/my-full-user and you'll get your user infos.
