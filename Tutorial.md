@@ -8,19 +8,6 @@ Please read the [installation instructions](https://github.com/naftiko/framework
 Start with a very basic capability returning "Hello, World!", using only an API server adapter with constants.
 ```
 naftiko: "0.4"
-info:
-  label: "Tutorial - Step 1 - My first capability"
-  description: "This is a sample capability specification to demonstrate the features of Naftiko"
-  tags:
-    - Naftiko
-    - Tutorial
-  created: "2026-02-26"
-  modified: "2026-03-03"
-  stakeholders:
-    - role: "editor"
-      fullName: "Navi"
-      email: "navi@naftiko.io"
-
 capability:
   exposes:
     - type: "api"
@@ -52,16 +39,6 @@ Add a "consumes" section to forward an existing API (Notion API in our example) 
 naftiko: "0.4"
 info:
   label: "Tutorial - Step 2 - Forwarding API Resource"
-  description: "This is a sample capability specification to demonstrate the features of Naftiko"
-  tags:
-    - Naftiko
-    - Tutorial
-  created: "2026-02-26"
-  modified: "2026-03-03"
-  stakeholders:
-    - role: "editor"
-      fullName: "Navi"
-      email: "navi@naftiko.io"
 
 capability:
   exposes:
@@ -113,15 +90,6 @@ naftiko: "0.4"
 info:
   label: "Tutorial - Step 3 - Encapsulating Headers"
   description: "This is a sample capability specification to demonstrate the features of Naftiko"
-  tags:
-    - Naftiko
-    - Tutorial
-  created: "2026-02-26"
-  modified: "2026-03-03"
-  stakeholders:
-    - role: "editor"
-      fullName: "Navi"
-      email: "navi@naftiko.io"
 
 capability:
   exposes:
@@ -162,12 +130,6 @@ info:
   tags:
     - Naftiko
     - Tutorial
-  created: "2026-02-26"
-  modified: "2026-03-03"
-  stakeholders:
-    - role: "editor"
-      fullName: "Navi"
-      email: "navi@naftiko.io"
 
 capability:
   exposes:
@@ -237,10 +199,6 @@ info:
     - Tutorial
   created: "2026-02-26"
   modified: "2026-03-04"
-  stakeholders:
-    - role: "editor"
-      fullName: "Navi"
-      email: "navi@naftiko.io"
 
 capability:
   exposes:
