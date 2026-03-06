@@ -225,7 +225,7 @@ In this case, if you execute the previous GET request on http://localhost:8081/n
 ```
 
 ## 5. Multi steps
-***This feature is not fully implemented in v0.4***
+***This feature is not fully implemented in v0.4***\
 You can define a specific capability that calls several endpoints to provide a consolidate result. For this example, you define a "GET my full user" capability which first call "users/me" (get me), then use the result userId to call "users/{{userId}}" (get user by id).
 ```
 naftiko: "0.4"
