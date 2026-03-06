@@ -1,5 +1,3 @@
-# 🌊 Naftiko Framework FAQ
-
 Welcome to the Naftiko Framework FAQ! This guide answers common questions from developers who are learning, using, and contributing to Naftiko. For comprehensive technical details, see the [Specification](https://github.com/naftiko/framework/wiki/Specification).
 
 ---
