@@ -9,7 +9,7 @@ Start with a very basic capability returning "Hello, World!", using only an API 
 ```
 naftiko: "0.4"
 info:
-  label: "Tutorial - Step 1 - Hello, World!"
+  label: "Tutorial - Step 1 - My first capability"
   description: "This is a sample capability specification to demonstrate the features of Naftiko"
   tags:
     - Naftiko
@@ -111,7 +111,7 @@ Let's say you don't want to add headers when requesting the capability. For that
 ```
 naftiko: "0.4"
 info:
-  label: "Tutorial - Step 3b - Forwarding API Resource"
+  label: "Tutorial - Step 3 - Encapsulating Headers"
   description: "This is a sample capability specification to demonstrate the features of Naftiko"
   tags:
     - Naftiko
@@ -157,7 +157,7 @@ If you want to get a more concise response with only the fields you need. for ex
 ```
 naftiko: "0.4"
 info:
-  label: "Tutorial - Step 3b - Forwarding API Resource"
+  label: "Tutorial - Step 4 - Filter response"
   description: "This is a sample capability specification to demonstrate the features of Naftiko"
   tags:
     - Naftiko
@@ -231,7 +231,7 @@ You can define a specific capability that calls several endpoints to provide a c
 naftiko: "0.4"
 info:
   label: "Tutorial - Step 5 - Multi steps"
-  description: "This is a my-capability specification to demonstrate the features of Naftiko"
+  description: "This capability is based on two resources called one after the other. The second step takes an output value of the first one as argument (user_id)"
   tags:
     - Naftiko
     - Tutorial
