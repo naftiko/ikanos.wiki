@@ -225,9 +225,76 @@ In this case, if you execute the previous GET request on http://localhost:8081/n
 ```
 
 ## 5. Multi steps
+***This feature is not fully implemented in v0.4***
 You can define a specific capability that calls several endpoints to provide a consolidate result. For this example, you define a "GET my full user" capability which first call "users/me" (get me), then use the result userId to call "users/{{userId}}" (get user by id).
 ```
-@todo
+naftiko: "0.4"
+info:
+  label: "Tutorial - Step 5 - Multi steps"
+  description: "This is a my-capability specification to demonstrate the features of Naftiko"
+  tags:
+    - Naftiko
+    - Tutorial
+  created: "2026-02-26"
+  modified: "2026-03-04"
+  stakeholders:
+    - role: "editor"
+      fullName: "Navi"
+      email: "navi@naftiko.io"
+
+capability:
+  exposes:
+    - type: "api"
+      port: 8081
+      namespace: "my-capability"
+      resources:
+        - path: "/notion/my-full-user"
+          description: "This resource is for the specific path /notion/my-full-user and restricted to nested operations."
+          forward:
+            targetNamespace: notion
+          operations:
+            - method: "GET"
+              steps:
+                - name: "fetch-me-user"
+                  type: "call"
+                  call: "notion.get-me"
+                - name: "fetch-user-by-id"
+                  type: "call"
+                  call: "notion.get-user"
+                  with:
+                    user_id: "{{fetch-me-user.userid}}"
+
+  consumes:
+    - type: "http"
+      description: "Forwarded requests from the /notion/{path} resource, to be sent to the Notion API"
+      namespace: "notion"
+      baseUri: "https://api.notion.com/v1/"
+      authentication:
+        type: "bearer"
+        token: "{{notion_api_key}}"
+      inputParameters:
+        - name: "notion_api_key"
+          in: "environment"
+        - name: "Notion-Version"
+          in: "header"
+          const: "2025-09-03"
+        - name: "user_id"
+          in: "path"
+      resources:
+        - path: "users/me"
+          name: "users-me"
+          operations:
+            - method: "GET"
+              name: "get-me"
+              outputParameters:
+                - name: "userid"
+                  type: "string"
+                  value: "$.id"
+        - path: "users/{{user_id}}"
+          name: "users-by-id"
+          operations:
+            - method: "GET"
+              name: "get-user"
 ```
 You can execute a GET request on http://localhost:8081/notion/my-full-user and you'll get your user infos.
 
