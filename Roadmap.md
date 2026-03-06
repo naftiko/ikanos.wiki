@@ -20,6 +20,7 @@ The goal of this version is to deliver a MVP to enable common AI integration use
 - [ ] Publish Docker Image to [Docker Hub](https://hub.docker.com/)
 - [ ] Publish JSON Schema to [JSON Schema Store](https://www.schemastore.org/)
 - [ ] Publish Naftiko JSON Structure
+- [ ] Publish FAQ in the wiki
 
 ## Version 1.0 - Second Alpha - April 27th :deciduous_tree:
 
