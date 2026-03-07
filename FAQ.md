@@ -558,7 +558,7 @@ Key directories:
 - `src/main/resources/specs/`  Specification proposals and examples
 
 ### Q: What are the design guidelines for creating capabilities?
-**A:** Follow the [Capability Design Guidelines](claude.md):
+**A:**
 
 1. **Keep the Naftiko Specification as a first-class citizen** - refer to it often
 2. **Don't expose unused input parameters** - every parameter should be used in steps
