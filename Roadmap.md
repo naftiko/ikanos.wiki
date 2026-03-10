@@ -18,7 +18,6 @@ The goal of this version is to deliver a MVP to enable common AI integration use
 - [ ] Publish Maven Artifacts to [Maven Central](https://central.sonatype.com/)
 - [ ] Publish Javadocs to [Javadoc.io](https://javadoc.io)
 - [ ] Publish Docker Image to [Docker Hub](https://hub.docker.com/)
-- [ ] Publish JSON Schema to [JSON Schema Store](https://www.schemastore.org/)
 - [ ] Publish Naftiko JSON Structure
 
 ## Version 1.0 - Second Alpha - April 27th :deciduous_tree:
@@ -50,3 +49,4 @@ The goal of this version is to release our first version ready for production.
 - [ ] Incorporate community feedback
 - [ ] Solidify the existing beta version scope
 - [ ] Increase test coverage and overall quality
+- [ ] Publish JSON Schema to [JSON Schema Store](https://www.schemastore.org/)
