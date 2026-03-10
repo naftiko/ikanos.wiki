@@ -20,7 +20,7 @@ The goal of this version is to deliver a MVP to enable common AI integration use
 - [ ] Publish Docker Image to [Docker Hub](https://hub.docker.com/)
 - [ ] Publish Naftiko JSON Structure
 
-## Version 1.0 - Second Alpha - April 27th :deciduous_tree:
+## Version 1.0 - Second Alpha - May 11th :deciduous_tree:
 
 The goal of this version is to deliver a MVP to enable common AI integration use cases and grow our community.
 
