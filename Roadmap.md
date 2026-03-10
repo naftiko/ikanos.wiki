@@ -7,10 +7,10 @@ The goal of this version is to deliver a MVP to enable common AI integration use
 - [x] Declarative MCP exposing Resources and Prompts (Tools only so far)
 
 ### Enable API reuse
+- [x] Support for lookups as part of API call steps
+- [x] Authenticate API and MCP Server consumers and manage permissions
 - [ ] Reusable source HTTP adapter declaration across capabilities
   - [ ] Declarative applied capabilities with reused source capabilities
-- [ ] Support for lookups as part of API call steps
-- [ ] Authenticate API and MCP Server consumers and manage permissions
 
 ### Core developer experience
 - [ ] Provide GitHub Action template based on [Super Linter](https://github.com/super-linter/super-linter)
