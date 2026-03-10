@@ -1,11 +1,11 @@
 ## Version 1.0 - First Alpha - March 30th, 2026 :seedling:
 
 The goal of this version is to deliver a MVP to enable common AI integration use cases and grow our community.
-                
+
 ### Rightsize AI context
-- [ ] Declarative applied capability exposing Agent Skills
-- [ ] Declarative MCP exposing Resources and Prompts (Tools only so far)
-     
+- [x] Declarative applied capability exposing Agent Skills
+- [x] Declarative MCP exposing Resources and Prompts (Tools only so far)
+
 ### Enable API reuse
 - [ ] Reusable source HTTP adapter declaration across capabilities
   - [ ] Declarative applied capabilities with reused source capabilities
@@ -13,7 +13,6 @@ The goal of this version is to deliver a MVP to enable common AI integration use
 - [ ] Authenticate API and MCP Server consumers and manage permissions
 
 ### Core developer experience
-- [ ] Provide per-capability Control API and MCP adapters, aligned with CLI
 - [ ] Provide GitHub Action template based on [Super Linter](https://github.com/super-linter/super-linter)
 - [ ] Publish Maven Artifacts to [Maven Central](https://central.sonatype.com/)
 - [ ] Publish Javadocs to [Javadoc.io](https://javadoc.io)
@@ -31,6 +30,7 @@ The goal of this version is to deliver a MVP to enable common AI integration use
 - [ ] Provide enhanced security
   - [ ] Facilitate integration with various API/MCP/AI gateways
   - [ ] Facilitate integration with [Keycloak](https://www.keycloak.org/), [OpenFGA](https://openfga.dev/)
+- [ ] Provide per-capability Control API and MCP adapters, aligned with CLI
 - [ ] Provide Control webapp (per Capability)
 - [ ] Publish Docker Desktop Extension to Docker Hub
 - [ ] Fabric discovery of published capabilities for consumers
