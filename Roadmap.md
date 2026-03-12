@@ -9,8 +9,8 @@ The goal of this version is to deliver a MVP to enable common AI integration use
 ### Enable API reuse
 - [x] Support for lookups as part of API call steps
 - [x] Authenticate API and MCP Server consumers and manage permissions
-- [ ] Reusable source HTTP adapter declaration across capabilities
-  - [ ] Declarative applied capabilities with reused source capabilities
+- [x] Reusable source HTTP adapter declaration across capabilities
+  - [x] Declarative applied capabilities with reused source capabilities
 
 ### Core developer experience
 - [x] Publish FAQ in the wiki
