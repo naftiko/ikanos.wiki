@@ -24,7 +24,7 @@ The goal of this version is to deliver a MVP to enable common AI integration use
 
 The goal of this version is to deliver a MVP to enable common AI integration use cases and grow our community.
 
-- [ ] Enable agent orchestration use cases
+- [ ] Enable agent orchestration use case
   - [ ] Declarative applied capability exposing A2A
 - [ ] Provide enhanced security
   - [ ] Add support for authentication in the MCP server adapter
@@ -33,6 +33,7 @@ The goal of this version is to deliver a MVP to enable common AI integration use
 - [ ] Enhance API reusability
   - [ ] Factorize capability core with "aggregates" of functions initially, entities and events later
   - [ ] Add support for gRPC and tRPC as server adapters
+  - [ ] Add support for resiliency patterns (retry, circuit breaker, rate limiter, time limiter, bulkhead, cache, fallback)
 - [ ] Provide per-capability Control API and MCP adapters, aligned with CLI
 - [ ] Provide Control webapp (per Capability)
 - [ ] Publish Docker Desktop Extension to Docker Hub
@@ -42,6 +43,7 @@ The goal of this version is to deliver a MVP to enable common AI integration use
 
 The goal of this version is to deliver a stable MVP, including a stable Naftiko Specification
 
+- [ ] Enhance API reusability
 - [ ] Incorporate community feedback
 - [ ] Solidify the existing alpha version scope
 - [ ] Increase test coverage and overall quality
