@@ -13,11 +13,12 @@ The goal of this version is to deliver a MVP to enable common AI integration use
   - [x] Declarative applied capabilities with reused source capabilities
 
 ### Core developer experience
-- [x] Publish FAQ in the wiki
-- [ ] Provide GitHub Action template based on [Super Linter](https://github.com/super-linter/super-linter)
+- [x] FAQ in the wiki
+- [ ] Publish Naftiko Skill based on Naftiko CLI
 - [ ] Publish Maven Artifacts to [Maven Central](https://central.sonatype.com/)
 - [ ] Publish Javadocs to [Javadoc.io](https://javadoc.io)
 - [ ] Publish Docker Image to [Docker Hub](https://hub.docker.com/)
+- [ ] Provide GitHub Action template based on [Super Linter](https://github.com/super-linter/super-linter)
 - [ ] Publish Naftiko JSON Structure
 
 ## Version 1.0 - Second Alpha - May 11th :deciduous_tree:
