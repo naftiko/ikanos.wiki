@@ -1,4 +1,4 @@
-Spec-Driven Integration (SDI) is a methodology for designing, operating, and evolving integrations between systems — derived from the broader principles of [Spec-Driven Development](https://github.com/github/spec-kit/blob/main/spec-driven.md) (SDD) and applied specifically to the integration domain.
+Spec-Driven Integration (SDI) is a methodology for designing, operating, and governing integrations between systems — derived from the broader principles of [Spec-Driven Development](https://github.com/github/spec-kit/blob/main/spec-driven.md) (SDD) and applied specifically to the integration domain.
 
 Where SDD addresses the gap between intent and implementation in software, SDI addresses the equivalent gap in integration: the distance between *what a system should expose or consume* and *how that contract is actually implemented and maintained*. As organizations accumulate dozens or hundreds of API endpoints — internal services, third-party providers, AI model APIs, agent orchestration surfaces — that gap becomes the primary source of fragility, duplication, and operational cost.
 
