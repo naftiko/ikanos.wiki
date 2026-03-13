@@ -13,7 +13,7 @@ The goal of this version is to deliver a MVP to enable common AI integration use
   - [x] Declarative applied capabilities with reused source capabilities
 
 ### Core developer experience
-- [x] FAQ in the wiki
+- [x] Publish FAQ in the wiki
 - [ ] Publish Naftiko Skill based on Naftiko CLI
 - [ ] Publish Maven Artifacts to [Maven Central](https://central.sonatype.com/)
 - [ ] Publish Javadocs to [Javadoc.io](https://javadoc.io)
