@@ -33,6 +33,7 @@ The goal of this version is to deliver a MVP to enable common AI integration use
   - [ ] Facilitate integration with Keycloak, OpenFGA
 - [ ] Enhance API reusability
   - [ ] Factorize capability core with "aggregates" of functions initially, entities and events later
+  - [ ] Add conditional steps, for-each steps, parallel-join
   - [ ] Add support for gRPC and tRPC as server adapters
   - [ ] Add support for resiliency patterns (retry, circuit breaker, rate limiter, time limiter, bulkhead, cache, fallback)
 - [ ] Provide per-capability Control API and MCP adapters, aligned with CLI
