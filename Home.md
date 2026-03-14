@@ -4,7 +4,7 @@ Each capability is a coarse piece of domain that consumes existing HTTP-based AP
 
 <img src="https://naftiko.github.io/docs/images/technology/architecture_capability.png" width="600">
 
-Capabilities are declared using **YAML** files, configuring the Naftiko Engine provided as a **Docker** container. Clients can then consume the capability via the **MCP** or **API** servers exposed.
+Capabilities are declared using **YAML** files, configuring the Naftiko Engine provided as a **Docker** container. Clients can then consume the capability via the **MCP**, **SKILL** or **REST** servers exposed.
 
 While the framework itself is developed in Java and can be extended to support new protocols, developers just need to know YAML, JSONPath and Mustache templates to take full advantage of it. 
 
