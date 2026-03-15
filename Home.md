@@ -2,7 +2,7 @@ Welcome to Naftiko Framework, the fist Open Source project for [Spec-Driven Inte
 
 <img src="https://naftiko.github.io/docs/images/technology/architecture_capability.png" width="600">
 
-Each capability is a coarse piece of domain that consumes existing HTTP-based APIs, converts various data formats into JSON, enabling better Context Engineering and API reusability critical to AI integration.
+Each capability is a coarse piece of domain that consumes existing HTTP-based APIs then exposes them in several transport protocols to enable better context engineering, API reusability and agent orchestration, all essential for AI integration.
 
 | Feature | Description |
 |---|---|
