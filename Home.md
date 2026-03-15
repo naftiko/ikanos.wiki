@@ -5,7 +5,7 @@ Welcome to Naftiko Framework, the fist Open Source project for [Spec-Driven Inte
 Each capability is a coarse piece of domain that consumes existing HTTP-based APIs then exposes them in several protocols to enable AI integration and self-integrating agents. Naftiko Framework includes a specification, an engine and a CLI.
 
 | Feature | Description |
-|---|---|
+|-----|---|
 | Spec-Driven | Declare capabilities entirely in **YAML** — no Java required |
 | Multi-Protocol Servers | Expose capabilities via **MCP**, **SKILL**, or **REST** servers out of the box |
 | Data Format Conversion | Transform **Protobuf**, **XML**, **YAML**, **CSV**, and **Avro** payloads into JSON |
