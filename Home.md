@@ -1,8 +1,8 @@
-Welcome to Naftiko Framework, the fist Open Source project for [Spec-Driven Integration](https://github.com/naftiko/framework/wiki/Spec%E2%80%90Driven-Integration). It reinvents API integration for the AI era with governed and versatile capabilities that streamline API sprawl from massive SaaS and microservices growth.
+Welcome to Naftiko Framework, the fist Open Source project for [Spec-Driven Integration](https://github.com/naftiko/framework/wiki/Spec%E2%80%90Driven-Integration) reinventing API integration for the AI era with governed and versatile capabilities that streamline API sprawl from massive SaaS and microservices growth.
 
 <img src="https://naftiko.github.io/docs/images/technology/architecture_capability.png" width="600">
 
-Each capability is a coarse piece of domain that consumes existing HTTP-based APIs then exposes them in several transport protocols to enable better context engineering, API reusability and agent orchestration, all essential for AI integration.
+Each capability is a coarse piece of domain that consumes existing HTTP-based APIs then exposes them in several protocols to enable AI integration and self-integrating agents. Naftiko Framework includes a specification, an engine and a CLI.
 
 | Feature | Description |
 |---|---|
@@ -11,7 +11,7 @@ Each capability is a coarse piece of domain that consumes existing HTTP-based AP
 | Data Format Conversion | Transform **Protobuf**, **XML**, **YAML**, **CSV**, and **Avro** payloads into JSON |
 | HTTP API Consumption | Connect to any HTTP-based API with built-in authentication support |
 | Templating & Querying | Use **Mustache** templates and **JSONPath** expressions for flexible data mapping |
-| AI-Ready | Designed for Context Engineering, making capabilities directly consumable by AI agents |
+| AI Native | Designed for Context Engineering and Agent Orchestration, making capabilities directly consumable by AI agents |
 | Docker Native | Ships as a ready-to-run **Docker** container |
 | Extensible | Open-source core extensible with new protocols and adapters |
 
