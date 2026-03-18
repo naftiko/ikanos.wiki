@@ -33,12 +33,12 @@ You don't need to write Java or other code unless you want to extend the framewo
 
 1. **Docker (recommended)**  
    ```bash
-   docker pull ghcr.io/naftiko/framework:v0.4
-   docker run -p 8081:8081 -v /path/to/capability.yaml:/app/capability.yaml ghcr.io/naftiko/framework:v0.4 /app/capability.yaml
+   docker pull ghcr.io/naftiko/framework:v0.5
+   docker run -p 8081:8081 -v /path/to/capability.yaml:/app/capability.yaml ghcr.io/naftiko/framework:v0.5 /app/capability.yaml
    ```
 
 2. **CLI tool** (for configuration and validation)  
-   Download the binary for [macOS](https://github.com/naftiko/framework/releases/download/v0.4/naftiko-cli-macos-arm64), [Linux](https://github.com/naftiko/framework/releases/download/v0.4/naftiko-cli-linux-amd64), or [Windows](https://github.com/naftiko/framework/releases/download/v0.4/naftiko-cli-windows-amd64.exe)
+   Download the binary for [macOS](https://github.com/naftiko/framework/releases/download/v0.5/naftiko-cli-macos-arm64), [Linux](https://github.com/naftiko/framework/releases/download/v0.5/naftiko-cli-linux-amd64), or [Windows](https://github.com/naftiko/framework/releases/download/v0.5/naftiko-cli-windows-amd64.exe)
 
 See the [Installation guide](https://github.com/naftiko/framework/wiki/Installation) for detailed setup instructions.
 
@@ -46,17 +46,17 @@ See the [Installation guide](https://github.com/naftiko/framework/wiki/Installat
 **A:** Use the CLI validation command:
 ```bash
 naftiko validate path/to/capability.yaml
-naftiko validate path/to/capability.yaml 0.4  # Specify schema version
+naftiko validate path/to/capability.yaml 0.5  # Specify schema version
 ```
 
 This checks your YAML against the Naftiko schema and reports any errors.
 
 ### Q: Which version of the schema should I use?
-**A:** Use the latest stable version: **0.4** (as of March 2026).
+**A:** Use the latest stable version: **0.5** (as of March 2026).
 
 Set it in your YAML:
 ```yaml
-naftiko: "0.4"
+naftiko: "0.5"
 ```
 
 ---
@@ -461,7 +461,7 @@ MCP clients can then discover and use these resources dynamically.
 
 2. **Check the Docker logs:**
    ```bash
-   docker run ... ghcr.io/naftiko/framework:v0.4 /app/capability.yaml
+   docker run ... ghcr.io/naftiko/framework:v0.5 /app/capability.yaml
    # Look for error messages in the output
    ```
 
@@ -638,7 +638,7 @@ consumes:
 This way, Capability B can combine Capability A with other APIs.
 
 ### Q: How do I handle errors or retries?
-**A:** Naftiko currently doesn't have built-in retry logic in v0.4. Options:
+**A:** Naftiko currently doesn't have built-in retry logic in v0.5. Options:
 
 1. **At the HTTP client level** - use an API gateway with retry policies
 2. **In future versions** - this is on the roadmap
@@ -695,7 +695,7 @@ For production workloads:
        spec:
          containers:
          - name: naftiko
-           image: ghcr.io/naftiko/framework:v0.4
+           image: ghcr.io/naftiko/framework:v0.5
            volumeMounts:
            - name: capability
              mountPath: /app/capability.yaml
@@ -738,7 +738,7 @@ server {
 See the [Specification](https://github.com/naftiko/framework/wiki/Specification#13-related-specifications) for a detailed comparison.
 
 ### Q: Is the Naftiko Specification stable?
-**A:** Yes, v0.4 is stable as of March 2026. The specification follows semantic versioning:
+**A:** Yes, v0.5 is stable as of March 2026. The specification follows semantic versioning:
 - **Major versions** (0.x.0) - breaking changes
 - **Minor versions** (x.1.0) - new features, backward-compatible
 - **Patch versions** (x.x.1) - bug fixes
