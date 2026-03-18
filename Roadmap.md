@@ -26,26 +26,27 @@ The goal of this version is to deliver a MVP to enable common AI integration use
 The goal of this version is to deliver a MVP to enable common AI integration use cases and grow our community.
 
 - [ ] Enable agent orchestration use case
-  - [ ] Declarative applied capability exposing A2A
+  - [ ] Support Webhook server adapter for workflow automation
+  - [ ] Support A2A server adapter with tool discovery and execution
 - [ ] Provide enhanced security
   - [ ] Add support for authentication in the MCP server adapter
-  - [ ] Facilitate integration with various API/MCP/AI gateways
+  - [ ] Facilitate integration with various API / MCP / AI gateways
   - [ ] Facilitate integration with Keycloak, OpenFGA
 - [ ] Enhance API reusability
   - [ ] Factorize capability core with "aggregates" of functions initially, entities and events later
   - [ ] Add conditional steps, for-each steps, parallel-join
-  - [ ] Add support for gRPC and tRPC as server adapters
-  - [ ] Add support for resiliency patterns (retry, circuit breaker, rate limiter, time limiter, bulkhead, cache, fallback)
-- [ ] Provide per-capability Control API and MCP adapters, aligned with CLI
-- [ ] Provide Control webapp (per Capability)
+- [ ] Provide Control port via REST API, usable via Naftiko CLI, packaged as capability
 - [ ] Publish Docker Desktop Extension to Docker Hub
-- [ ] Fabric discovery of published capabilities for consumers
 
 ## Version 1.0 - First Beta - June :blossom:
 
 The goal of this version is to deliver a stable MVP, including a stable Naftiko Specification
 
+- [ ] Rightsize AI context
+  - [ ] Evolve MCP server adapter to support [server-side code mode like CloudFlare](https://www.reddit.com/r/mcp/comments/1o1wdfh/do_you_think_code_mode_will_supercede_mcp/)
 - [ ] Enhance API reusability
+  - [ ] Add support for resiliency patterns (retry, circuit breaker, rate limiter, time limiter, bulkhead, cache, fallback)
+  - [ ] Add support for gRPC and tRPC as server adapters
 - [ ] Incorporate community feedback
 - [ ] Solidify the existing alpha version scope
 - [ ] Increase test coverage and overall quality
