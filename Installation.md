@@ -12,8 +12,8 @@ To use Naftiko Framework, you must install and then run its engine.
 ### Pull Naftiko's Docker image
 * Naftiko provides a docker image hosted in GitHub packages platform. It is public, so you can easily pull it locally.
   ```bash
-  # v0.4
-  docker pull ghcr.io/naftiko/framework:sha-86377ea
+  # v0.5
+  docker pull ghcr.io/naftiko/framework:sha-a567562
 
   # If you want to play with the last snapshot
   docker pull ghcr.io/naftiko/framework:latest
