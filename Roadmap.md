@@ -15,6 +15,7 @@ The goal of this version is to deliver a MVP to enable common AI integration use
 ### Core developer experience
 - [x] Publish FAQ in the wiki
 - [ ] Publish Naftiko Skill based on Naftiko CLI
+- [ ] Publish Naftiko Ruleset based on Spectral
 - [ ] Publish Maven Artifacts to [Maven Central](https://central.sonatype.com/)
 - [ ] Publish Javadocs to [Javadoc.io](https://javadoc.io)
 - [ ] Publish Docker Image to [Docker Hub](https://hub.docker.com/)
