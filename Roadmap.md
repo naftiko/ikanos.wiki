@@ -36,6 +36,7 @@ The goal of this version is to deliver a MVP to enable common AI integration use
 - [ ] Enhance API reusability
   - [ ] Factorize capability core with "aggregates" of functions initially, entities and events later
   - [ ] Add conditional steps, for-each steps, parallel-join
+  - [ ] Allow reuse of "binds" blocks across capabilities
 - [ ] Provide Control port
   - [ ] Usable via REST API, usable via Naftiko CLI, packaged as capability
   - [ ] Usable via webapp as Docker Desktop Extension
