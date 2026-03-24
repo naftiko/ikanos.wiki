@@ -14,13 +14,13 @@ The goal of this version is to deliver a MVP to enable common AI integration use
 
 ### Core developer experience
 - [x] Publish FAQ in the wiki
+- [ ] Publish Naftiko JSON Structure
 - [ ] Publish Naftiko Skill based on Naftiko CLI
 - [ ] Publish Naftiko Ruleset based on Spectral
 - [ ] Publish Maven Artifacts to [Maven Central](https://central.sonatype.com/)
 - [ ] Publish Javadocs to [Javadoc.io](https://javadoc.io)
 - [ ] Publish Docker Image to [Docker Hub](https://hub.docker.com/)
 - [ ] Provide GitHub Action template based on [Super Linter](https://github.com/super-linter/super-linter)
-- [ ] Publish Naftiko JSON Structure
 
 ## Version 1.0 - Second Alpha - May 11th :deciduous_tree:
 
@@ -33,11 +33,14 @@ The goal of this version is to deliver a MVP to enable common AI integration use
   - [ ] Add support for authentication in the MCP server adapter
   - [ ] Facilitate integration with various API / MCP / AI gateways
   - [ ] Facilitate integration with Keycloak, OpenFGA
+- [ ] Rightsize AI context
+  - [ ] Add MCP authentication to exposed adapters
 - [ ] Enhance API reusability
   - [ ] Factorize capability core with "aggregates" of functions initially, entities and events later
   - [ ] Add conditional steps, for-each steps, parallel-join
-- [ ] Provide Control port via REST API, usable via Naftiko CLI, packaged as capability
-- [ ] Publish Docker Desktop Extension to Docker Hub
+- [ ] Provide Control port
+  - [ ] Usable via REST API, usable via Naftiko CLI, packaged as capability
+  - [ ] Usable via webapp as Docker Desktop Extension
 
 ## Version 1.0 - First Beta - June :blossom:
 
