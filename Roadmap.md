@@ -26,32 +26,42 @@ The goal of this version is to deliver a MVP to enable common AI integration use
 
 The goal of this version is to deliver a MVP to enable common AI integration use cases and grow our community.
 
-- [ ] Enable agent orchestration use case
-  - [ ] Support Webhook server adapter for workflow automation
-  - [ ] Support A2A server adapter with tool discovery and execution
-- [ ] Provide enhanced security
+### Rightsize AI context
   - [ ] Add support for authentication in the MCP server adapter
-  - [ ] Facilitate integration with various API / MCP / AI gateways
-  - [ ] Facilitate integration with Keycloak, OpenFGA
-- [ ] Enhance API reusability
+  - [ ] Facilitate integration with MCP and AI gateways
+  - [ ] Facilitate skills publication in skills marketplaces
+
+### Enable API reuse
+  - [ ] Support Webhook server adapter for workflow automation
   - [ ] Factorize capability core with "aggregates" of functions initially, entities and events later
   - [ ] Add conditional steps, for-each steps, parallel-join
   - [ ] Allow reuse of "binds" blocks across capabilities
+  - [ ] Enable API token refresh flows
+  - [ ] Facilitate integration with API gateways
+
+### Enable agent orchestration use case
+  - [ ] Support A2A server adapter with tool discovery and execution
+
+### Core developer experience
+
+- [ ] OpenAPI-to-Naftiko import tooling — generate a starter capability YAML from an existing OpenAPI file
+- [ ] Publish starter capability templates (golden path skeletons with all required fields pre-filled)
 - [ ] Provide Control port
   - [ ] Usable via REST API, usable via Naftiko CLI, packaged as capability
   - [ ] Usable via webapp as Docker Desktop Extension
 
 ## Version 1.0 - First Beta - June :blossom:
 
-The goal of this version is to deliver a stable MVP, including a stable Naftiko Specification
+The goal of this version is to deliver a stable MVP, including a stable Naftiko Specification.
 
 - [ ] Rightsize AI context
   - [ ] Evolve MCP server adapter to support [server-side code mode like CloudFlare](https://www.reddit.com/r/mcp/comments/1o1wdfh/do_you_think_code_mode_will_supercede_mcp/)
 - [ ] Enhance API reusability
   - [ ] Add support for resiliency patterns (retry, circuit breaker, rate limiter, time limiter, bulkhead, cache, fallback)
-  - [ ] Add support for gRPC and tRPC as server adapters
+  - [ ] Publish reference bridge capabilities (RSS/Atom XML feeds, XML/SOAP, CSV, etc.)
+- [ ] Provide enhanced security
+  - [ ] Facilitate authorization management
 - [ ] Incorporate community feedback
-- [ ] Solidify the existing alpha version scope
 - [ ] Increase test coverage and overall quality
 
 ## Version 1.0 - General Availability - September :apple:
@@ -62,3 +72,21 @@ The goal of this version is to release our first version ready for production.
 - [ ] Solidify the existing beta version scope
 - [ ] Increase test coverage and overall quality
 - [ ] Publish JSON Schema to [JSON Schema Store](https://www.schemastore.org/)
+
+## Version 1.1 - December :snowflake:
+
+The goal of this version is to broaden the platform surface area based on production learnings.
+
+### Extend protocol support
+- [ ] Add support for gRPC and tRPC as server adapters
+- [ ] Add full resiliency patterns (rate limiter, time limiter, bulkhead, cache)
+
+### Enterprise security
+- [ ] Facilitate integration with Keycloak, OpenFGA
+
+### Operator experience
+- [ ] Provide Control webapp (per Capability)
+- [ ] Publish Docker Desktop Extension to Docker Hub
+
+### Discovery and ecosystem
+- [ ] Fabric discovery of published capabilities for consumers
