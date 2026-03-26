@@ -1,5 +1,3 @@
-# Linting Capabilities
-
 ## Table of Contents
 
 - [Overview](#overview)
