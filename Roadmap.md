@@ -33,6 +33,7 @@ The goal of this version is to deliver a MVP to enable common AI integration use
   - [ ] Facilitate skills publication in skills marketplaces
 
 ### Enable API reuse
+  - [ ] Add HTML and Markdown data format support for HTTP consumption
   - [ ] Support Webhook server adapter for workflow automation
   - [ ] Factorize capability core with "aggregates" of functions initially, entities and events later
   - [ ] Add conditional steps, for-each steps, parallel-join
