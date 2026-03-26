@@ -81,6 +81,7 @@ The goal of this version is to broaden the platform surface area based on produc
 
 ### Extend protocol support
 - [ ] Add support for gRPC and tRPC as server adapters
+- [ ] Add support for SQL as client adapter
 - [ ] Add full resiliency patterns (rate limiter, time limiter, bulkhead, cache)
 
 ### Enterprise security
