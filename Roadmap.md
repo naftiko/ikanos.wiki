@@ -6,7 +6,7 @@ The goal of this version is to deliver a MVP to enable common AI integration use
 - [x] Declarative applied capability exposing Agent Skills
 - [x] Declarative MCP exposing Resources and Prompts (Tools only so far)
 
-### Enable API reuse
+### Enable API reusability
 - [x] Support for lookups as part of API call steps
 - [x] Authenticate API and MCP Server consumers and manage permissions
 - [x] Reusable source HTTP adapter declaration across capabilities
@@ -32,7 +32,7 @@ The goal of this version is to deliver a MVP to enable common AI integration use
   - [ ] Facilitate integration with MCP and AI gateways
   - [ ] Facilitate skills publication in skills marketplaces
 
-### Enable API reuse
+### Enable API reusability
   - [ ] Add HTML and Markdown data format support for HTTP consumption
   - [ ] Support Webhook server adapter for workflow automation
   - [ ] Factorize capability core with "aggregates" of functions initially, entities and events later
@@ -79,10 +79,13 @@ The goal of this version is to release our first version ready for production.
 
 The goal of this version is to broaden the platform surface area based on production learnings.
 
-### Extend protocol support
+### Enhance API reusability
 - [ ] Add support for gRPC and tRPC as server adapters
-- [ ] Add support for SQL as client adapter
 - [ ] Add full resiliency patterns (rate limiter, time limiter, bulkhead, cache)
+
+### Enable SQL Data Access
+- [ ] Add support for SQL as client adapter
+- [ ] Support templatized SQL request with proper security
 
 ### Enterprise security
 - [ ] Facilitate integration with Keycloak, OpenFGA
