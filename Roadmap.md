@@ -34,10 +34,10 @@ The goal of this version is to deliver a MVP to enable common AI integration use
 
 ### Enable API reusability
   - [ ] Add HTML and Markdown data format support for HTTP consumption
-  - [ ] Support Webhook server adapter for workflow automation
   - [ ] Factorize capability core with "aggregates" of functions initially, entities and events later
-  - [ ] Add conditional steps, for-each steps, parallel-join
   - [ ] Allow reuse of "binds" blocks across capabilities
+  - [ ] Add conditional steps, for-each steps, parallel-join
+  - [ ] Support Webhook server adapter for workflow automation
   - [ ] Enable API token refresh flows
   - [ ] Facilitate integration with API gateways
 
