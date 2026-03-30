@@ -39,6 +39,7 @@ The goal of this version is to deliver a MVP to enable common AI integration use
   - [ ] Add conditional steps, for-each steps, parallel-join
   - [ ] Support Webhook server adapter for workflow automation
   - [ ] Enable API token refresh flows
+  - [ ] Support HTTP cache control directives
   - [ ] Facilitate integration with API gateways
 
 ### Enable agent orchestration use case
