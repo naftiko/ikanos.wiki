@@ -27,8 +27,8 @@ The goal of this version is to deliver a MVP to enable common AI integration use
 The goal of this version is to deliver a MVP to enable common AI integration use cases and grow our community.
 
 ### Rightsize AI context
-  - [ ] Add support for authentication in the MCP server adapter
   - [ ] Add mocking feature to MCP server adapter similar to REST server adapter
+  - [ ] Add support for authentication in the MCP server adapter
   - [ ] Facilitate integration with MCP and AI gateways
   - [ ] Facilitate skills publication in skills marketplaces
 
