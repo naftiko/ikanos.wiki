@@ -52,6 +52,7 @@ The goal of this version is to deliver a MVP to enable common AI integration use
 - [ ] Provide Control port
   - [ ] Usable via REST API, usable via Naftiko CLI, packaged as capability
   - [ ] Usable via webapp as Docker Desktop Extension
+- [ ] Enhance support for tags and labels across capabilities
 
 ## Version 1.0 - First Beta - June :blossom:
 
