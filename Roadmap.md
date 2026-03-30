@@ -35,9 +35,6 @@ The goal of this version is to deliver a MVP to enable common AI integration use
 
 ### Enable API reusability
   - [ ] Add HTML and Markdown data format support for HTTP consumption
-  - [ ] Factorize capability core with functions initially, entities and events later
-  - [ ] Allow reuse of "binds" blocks across capabilities
-  - [ ] Add conditional steps, for-each steps, parallel-join
   - [ ] Support Webhook server adapter for workflow automation
   - [ ] Enable API token refresh flows
   - [ ] Support HTTP cache control directives
@@ -48,6 +45,10 @@ The goal of this version is to deliver a MVP to enable common AI integration use
 
 ### Core developer experience
 
+- [ ] Factorize capability core with functions initially, entities and events later
+- [ ] Allow reuse of "binds" blocks across capabilities
+- [ ] Add conditional steps, for-each steps, parallel-join
+- [ ] Externalize individual "exposes" objects into separate files, similar to "consumes" objects
 - [ ] OpenAPI-to-Naftiko import tooling — generate a starter capability YAML from an existing OpenAPI file
 - [ ] Publish starter capability templates (golden path skeletons with all required fields pre-filled)
 - [ ] Provide Control port
