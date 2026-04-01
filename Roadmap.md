@@ -24,7 +24,7 @@ The goal of this version is to deliver a MVP to enable common AI integration use
 
 ## Version 1.0 - Second Alpha - May 11th :deciduous_tree:
 
-The goal of this version is to deliver a MVP to enable common AI integration use cases and grow our community.
+The goal of this version is to solidify the MVP to enable common AI integration use cases and grow our community.
 
 ### Rightsize AI context
   - [ ] Add mocking feature to MCP server adapter similar to REST server adapter
