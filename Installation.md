@@ -47,9 +47,9 @@ To use Naftiko Framework, you must install and then run its engine.
   According to your configuration file, your capability will be exposed on a given port. Keep in mind that the framework engine runs in a container context, so this port won't be accessible from your local machine. You must use the port forwarding. This will be done using the '-p' option of the docker run command.
 
 * Run your capability with Naftiko Engine.\
-  Given a capability configuration file 'test.capability.yaml' and an exposition on port 8081, here is the command you have to execute to run the Framework Engine:
+  Given a capability configuration file 'test.naftiko.yaml' and an exposition on port 8081, here is the command you have to execute to run the Framework Engine:
   ```bash
-  docker run -p 8081:8081 -v full_path_to_your_capability_folder/test.capability.yaml:/app/test.capability.yaml ghcr.io/naftiko/framework:latest /app/test.capability.yaml
+  docker run -p 8081:8081 -v full_path_to_your_capability_folder/test.naftiko.yaml:/app/test.naftiko.yaml ghcr.io/naftiko/framework:latest /app/test.naftiko.yaml
   ```
   Then you should be able to request your capability at http://localhost:8081
 
