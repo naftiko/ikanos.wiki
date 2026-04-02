@@ -19,8 +19,8 @@ Here are additional documents to learn more:
 
 - :compass: [Spec-Driven Integration](https://github.com/naftiko/framework/wiki/Spec%E2%80%90Driven-Integration)
 - :rowboat: [Installation](https://github.com/naftiko/framework/wiki/Installation)
-- :sailboat: [Tutorial - Part 1](https://github.com/naftiko/framework/wiki/Tutorial-MCP-Part-1)
-- :speedboat: [Tutorial - Part 2](https://github.com/naftiko/framework/wiki/Tutorial-MCP-Part-2)
+- :sailboat: [Tutorial - Part 1](https://github.com/naftiko/framework/wiki/Tutorial-%E2%80%90-Part-1)
+- :speedboat: [Tutorial - Part 2](https://github.com/naftiko/framework/wiki/Tutorial-%E2%80%90-Part-2)
 - :ship: [Guide - Use Cases](https://github.com/naftiko/framework/wiki/Guide-Use-Cases)
 - :mag: [Guide - Linting](https://github.com/naftiko/framework/wiki/Guide-Linting)
 - :anchor: [Specification - Schema](https://github.com/naftiko/framework/wiki/Specification-Schema)
