@@ -12,20 +12,20 @@ To use Naftiko Framework, you must install and then run its engine.
 ### Pull Naftiko's Docker image
 * Naftiko provides a docker image hosted in GitHub packages platform. It is public, so you can easily pull it locally.
   ```bash
-  # v0.5
-  docker pull ghcr.io/naftiko/framework:sha-a567562
+  # v1.0.0-alpha1
+  docker pull ghcr.io/naftiko/framework:sha-770e515
 
   # If you want to play with the last snapshot
   docker pull ghcr.io/naftiko/framework:latest
   ```
-  Then, you should see the image 'ghcr.io/naftiko/framework' in your Docker Desktop with the tag 'latest'. You can also display local images with this command:
+  Then, you should see the image 'ghcr.io/naftiko/framework' in your Docker Desktop. You can also display local images with this command:
   ```bash
   docker image ls
   ```
 
 ### Configure your own capability
 * Create your capability configuration file.\
-  The Naftiko Engine runs capabilities. For that, it uses a capability configuration file. You first have to create this file locally. You can use [this "Hello, World!" example](https://github.com/naftiko/framework/blob/main/src/main/resources/schemas/tutorial/step1-hello-world.yml) to start with and then move to the [Tutorial](https://github.com/naftiko/framework/wiki/Tutorial) and later to the comprehensive [Naftiko Specification](https://github.com/naftiko/framework/wiki/Specification). This file must be a YAML file (yaml and yml extensions are supported).
+  The Naftiko Engine runs capabilities. For that, it uses a capability configuration file. You first have to create this file locally. You can use [this first Shipyard example](https://github.com/naftiko/framework/blob/main/src/main/resources/tutorial/step-1-shipyard-first-capability.yml) to start with, continue with [Tutorial - Part 1](https://github.com/naftiko/framework/wiki/Tutorial-MCP-Part-1) and [Tutorial - Part 2](https://github.com/naftiko/framework/wiki/Tutorial-MCP-Part-2), and then move to the comprehensive [Specification - Schema](https://github.com/naftiko/framework/wiki/Specification-Schema) and [Specification - Rules](https://github.com/naftiko/framework/wiki/Specification-Rules). This file must be a YAML file (yaml and yml extensions are supported).
 
 * Localhost in your capability configuration file.
   * If your capability reffers to some local hosts, be carefull to not use 'localhost', but 'host.docker.internal' instead. This is because your capability will run into an isolated docker container, so 'localhost' will reffer to the container and not your local machine.\
@@ -47,9 +47,9 @@ To use Naftiko Framework, you must install and then run its engine.
   According to your configuration file, your capability will be exposed on a given port. Keep in mind that the framework engine runs in a container context, so this port won't be accessible from your local machine. You must use the port forwarding. This will be done using the '-p' option of the docker run command.
 
 * Run your capability with Naftiko Engine.\
-  Given a capability configuration file 'test.naftiko.yaml' and an exposition on port 8081, here is the command you have to execute to run the Framework Engine:
+  Given a capability configuration file 'test.capability.yaml' and an exposition on port 8081, here is the command you have to execute to run the Framework Engine:
   ```bash
-  docker run -p 8081:8081 -v full_path_to_your_capability_folder/test.naftiko.yaml:/app/test.naftiko.yaml ghcr.io/naftiko/framework:latest /app/test.naftiko.yaml
+  docker run -p 8081:8081 -v full_path_to_your_capability_folder/test.capability.yaml:/app/test.capability.yaml ghcr.io/naftiko/framework:latest /app/test.capability.yaml
   ```
   Then you should be able to request your capability at http://localhost:8081
 
@@ -63,7 +63,7 @@ For the moment, CLI is only provided for Apple Silicon (with M chip).
 **Apple Silicon (M1/M2/M3/M4):**
 ```bash
 # Download the binary
-curl -L https://github.com/naftiko/framework/releases/download/v0.4/naftiko-cli-macos-arm64 -o naftiko
+curl -L https://github.com/naftiko/framework/releases/download/v1.0.0-alpha1/naftiko-cli-macos-arm64 -o naftiko
 
 # Set binary as executable
 chmod +x naftiko
@@ -77,7 +77,7 @@ sudo mv naftiko /usr/local/bin/
 ### Linux
 ```bash
 # Download the binary
-curl -L https://github.com/naftiko/framework/releases/download/v0.4/naftiko-cli-linux-amd64 -o naftiko
+curl -L https://github.com/naftiko/framework/releases/download/v1.0.0-alpha1/naftiko-cli-linux-amd64 -o naftiko
 
 # Set binary as executable
 chmod +x naftiko
@@ -94,7 +94,7 @@ PowerShell installation is recommended.
 New-Item -ItemType Directory -Force -Path "C:\Program Files\Naftiko"
 
 # Download the binary
-Invoke-WebRequest -Uri "https://github.com/naftiko/framework/releases/download/v0.4/naftiko-cli-windows-amd64.exe" -OutFile "C:\Program Files\Naftiko\naftiko.exe"
+Invoke-WebRequest -Uri "https://github.com/naftiko/framework/releases/download/v1.0.0-alpha1/naftiko-cli-windows-amd64.exe" -OutFile "C:\Program Files\Naftiko\naftiko.exe"
 
 # Add to the system PATH
 $oldPath = [Environment]::GetEnvironmentVariable('Path', 'Machine')
@@ -130,7 +130,7 @@ naftiko v path_to_your_capability_file
 ```
 By default, validation is performed on the latest schema version. If you want to test validation on a previous schema version, you can specify it as the second argument.
 ```bash
-# Validate the capability configuration file with the schema v0.3
-naftiko validate path_to_your_capability_file 0.3
+# Validate the capability configuration file with the schema v0.5
+naftiko validate path_to_your_capability_file 0.5
 ```
 The result will tell you if the file is valid or if there are any errors.
