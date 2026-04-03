@@ -17,9 +17,10 @@ How Naftiko achieves this technically:
 - [x] Declarative HTTP consumption with namespace-scoped adapters
   - [x] Bearer, API key, basic, and digest authentication
   - [x] Templated baseUri and path parameters
-- [x] Dual-channel exposure from one capability
-  - [x] REST resource exposure for conventional clients
+- [x] Polyglot exposure from one capability
+  - [x] Agent skills exposure for AI agents
   - [x] MCP tool exposure for AI agents
+  - [x] REST resource exposure for conventional clients
 - [x] Output shaping with typed parameters and JSONPath mapping
   - [x] Nested object and array output parameters
   - [x] Const values for computed fields
