@@ -446,7 +446,7 @@ exposes:
 MCP clients can then discover and use these resources dynamically.
 
 ### Q: Can I create MCP tools that return static mock data?
-**A:** Yes. Define `outputParameters` with `const` values and omit `call` and `steps`. The tool serves a fixed JSON response — no `consumes` block is needed:
+**A:** Yes, starting in version 1.0.0 Alpha 2. Define `outputParameters` with `const` values and omit `call` and `steps`. The tool serves a fixed JSON response — no `consumes` block is needed:
 
 ```yaml
 exposes:
