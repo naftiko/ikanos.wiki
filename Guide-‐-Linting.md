@@ -32,7 +32,7 @@ Both tools can be run standalone or orchestrated together via [MegaLinter](https
 
 > **JSON Schema** catches "is this valid YAML?", **Spectral** catches "is this *good* YAML?"
 
-For a full reference of all Spectral rules, see the [Ruleset](https://github.com/naftiko/framework/wiki/Ruleset) page.
+For a full reference of all Spectral rules, see the [Ruleset](https://github.com/naftiko/framework/wiki/Specification-%E2%80%90-Rules) page.
 
 ---
 
