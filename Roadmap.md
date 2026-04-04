@@ -27,14 +27,14 @@ The goal of this version is to deliver a MVP to enable common AI integration use
 The goal of this version is to deliver a MVP to enable common AI integration use cases and grow our community.
 
 ### Rightsize AI context
-  - [ ] Add mocking feature to MCP server adapter similar to REST server adapter
-  - [ ] Add tool annotations (readOnly, destructive, idempotent, openWorld)
+  - [x] Add mocking feature to MCP server adapter similar to REST server adapter
+  - [x] Add tool annotations (readOnly, destructive, idempotent, openWorld)
   - [ ] Add support for authentication in the MCP server adapter
   - [ ] Facilitate integration with MCP and AI gateways
   - [ ] Facilitate skills publication in skills marketplaces
 
 ### Enable API reusability
-  - [ ] Add HTML and Markdown data format support for HTTP consumption
+  - [x] Add HTML and Markdown data format support for HTTP consumption
   - [ ] Support Webhook server adapter for workflow automation
   - [ ] Enable API token refresh flows
   - [ ] Support HTTP cache control directives
@@ -45,7 +45,7 @@ The goal of this version is to deliver a MVP to enable common AI integration use
 
 ### Core developer experience
 
-- [ ] Factorize capability core with functions initially, entities and events later
+- [x] Factorize capability core with functions initially, entities and events later
 - [ ] Allow reuse of "binds" blocks across capabilities
 - [ ] Add conditional steps, for-each steps, parallel-join
 - [ ] Externalize individual "exposes" objects into separate files, similar to "consumes" objects
