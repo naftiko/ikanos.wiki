@@ -87,9 +87,10 @@ The goal of this version is to broaden the platform surface area based on produc
 - [ ] Add support for gRPC and tRPC as server adapters
 - [ ] Add full resiliency patterns (rate limiter, time limiter, bulkhead, cache)
 
-### Enable SQL Data Access
+### Enable Data Access
 - [ ] Add support for SQL as client adapter
 - [ ] Support templatized SQL request with proper security
+- [ ] Add support for FILE as client adapter
 
 ### Enterprise security
 - [ ] Facilitate integration with Keycloak, OpenFGA
