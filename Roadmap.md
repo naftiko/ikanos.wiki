@@ -35,6 +35,7 @@ The goal of this version is to deliver a MVP to enable common AI integration use
 
 ### Enable API reusability
   - [x] Add HTML and Markdown data format support for HTTP consumption
+  - [ ] Enable pagination at consumes and exposes level
   - [ ] Support Webhook server adapter for workflow automation
   - [ ] Enable API token refresh flows
   - [ ] Support HTTP cache control directives
