@@ -66,6 +66,8 @@ The goal of this version is to deliver a stable MVP, including a stable Naftiko 
 - [ ] Enhance API reusability
   - [ ] Add support for resiliency patterns (retry, circuit breaker, rate limiter, time limiter, bulkhead, cache, fallback)
   - [ ] Publish reference bridge capabilities (RSS/Atom XML feeds, XML/SOAP, CSV, etc.)
+- [ ] Enable capabilities governance
+  - [ ] Expand support for "tags" and "labels" in Naftiko Spec
 - [ ] Provide enhanced security
   - [ ] Facilitate authorization management
 - [ ] Incorporate community feedback
