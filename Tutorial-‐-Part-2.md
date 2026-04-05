@@ -6,7 +6,7 @@ Three topics are covered: exposing tools into **Agent Skills**, exposing the sam
 
 ---
 
-## Step 1 — Exposing tools as Agent Skills
+## Step 8 — Exposing tools as Agent Skills
 
 **`step-8-shipyard-skill-groups.yml`**
 
@@ -72,7 +72,7 @@ Because the API is plain HTTP/JSON, it works for any client — another Naftiko 
 
 ---
 
-## Step 2 — A REST front door
+## Step 9 — A REST front door
 
 **`step-9-shipyard-rest-adapter.yml`**
 
@@ -117,7 +117,7 @@ Same `call` + `with`, same consumes wiring — different protocol. The REST adap
 
 ---
 
-## Step 3 — Multi-step orchestration
+## Step 10 — Multi-step orchestration
 
 **`step-10-shipyard-fleet-manifest.yml`** — Consumes: `shared/step10-registry-consumes.yml`, `shared/legacy-consumes.yaml`
 
