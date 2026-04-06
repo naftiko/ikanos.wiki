@@ -27,8 +27,8 @@ Here are additional documents to learn more:
 - :triangular_ruler: [Specification - Rules](https://github.com/naftiko/framework/wiki/Specification-%E2%80%90-Rules)
 - :mega: [Releases](https://github.com/naftiko/framework/wiki/Releases)
 - :telescope: [Roadmap](https://github.com/naftiko/framework/wiki/Roadmap)
-- :nut_and_bolt: [Contribute](https://github.com/naftiko/framework/wiki/Contribute)
 - :ocean: [FAQ](https://github.com/naftiko/framework/wiki/FAQ)
+- :nut_and_bolt: [Contribute](https://github.com/naftiko/framework/blob/main/CONTRIBUTING.md)
 
 Please join the community of users and contributors in [this GitHub Discussion forum!](https://github.com/orgs/naftiko/discussions).
 
