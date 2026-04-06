@@ -91,9 +91,9 @@ The goal of this version is to broaden the platform surface area based on produc
 - [ ] Add full resiliency patterns (rate limiter, time limiter, bulkhead, cache)
 
 ### Enable Data Access
-- [ ] Add support for SQL as client adapter
+- [ ] Add support for Singer, Airbyte and SQL as server adapters
+- [ ] Add support for FILE and SQL as client adapters
 - [ ] Support templatized SQL request with proper security
-- [ ] Add support for FILE as client adapter
 
 ### Enterprise security
 - [ ] Facilitate integration with Keycloak, OpenFGA
