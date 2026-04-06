@@ -90,7 +90,7 @@ The goal of this version is to broaden the platform surface area based on produc
 - [ ] Add support for gRPC and tRPC as server adapters
 - [ ] Add full resiliency patterns (rate limiter, time limiter, bulkhead, cache)
 
-### Enable Data Access
+### Enable Data reusability
 - [ ] Add support for Singer, Airbyte and SQL as server adapters
 - [ ] Add support for FILE and SQL as client adapters
 - [ ] Support templatized SQL request with proper security
