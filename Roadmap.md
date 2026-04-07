@@ -64,7 +64,7 @@ The goal of this version is to solidify the MVP to enable common AI integration 
 - [ ] Publish starter capability templates (golden path skeletons with all required fields pre-filled)
 - [ ] Provide Control port usable via REST clients, Naftiko CLI
 
-## Version 1.0 - First Beta - June :blossom:
+## Version 1.0 - First Beta - End of June :blossom:
 
 The goal of this version is to deliver a stable MVP, including a stable Naftiko Specification.
 
