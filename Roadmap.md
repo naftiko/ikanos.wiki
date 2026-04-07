@@ -58,6 +58,7 @@ The goal of this version is to solidify the MVP to enable common AI integration 
   - [ ] Support A2A server adapter with tool discovery and execution
 
 ### Core developer experience
+- [ ] Enhance traceability and debuggability of engine
 - [ ] Add conditional steps, for-each steps, parallel-join
 - [ ] OpenAPI-to-Naftiko import tooling — generate a starter capability YAML from an existing OpenAPI file
 - [ ] Publish starter capability templates (golden path skeletons with all required fields pre-filled)
@@ -78,7 +79,6 @@ The goal of this version is to deliver a stable MVP, including a stable Naftiko 
   - [ ] Facilitate authorization management
 - [ ] Incorporate community feedback
 - [ ] Complete test coverage and overall quality
-- [ ] Enhance traceability and debuggability of engine
 
 ## Version 1.0 - General Availability - September :apple:
 
