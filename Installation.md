@@ -13,7 +13,7 @@ To use Naftiko Framework, you must install and then run its engine.
 * Naftiko provides a docker image hosted in GitHub packages platform. It is public, so you can easily pull it locally.
   ```bash
   # v1.0.0-alpha1
-  docker pull ghcr.io/naftiko/framework:sha-2e20ad2
+  docker pull ghcr.io/naftiko/framework:latest
 
   # If you want to play with the last snapshot
   docker pull ghcr.io/naftiko/framework:latest
@@ -31,7 +31,7 @@ To use Naftiko Framework, you must install and then run its engine.
   * If your capability refers to some local hosts, be careful to not use 'localhost', but 'host.docker.internal' instead. This is because your capability will run into an isolated docker container, so 'localhost' will refer to the container and not your local machine.\
     For example:
     ```bash
-    baseUri: "http://host.docker.internal:8080/api"
+    baseUri: "http://host.docker.internal:8080/api/"
     ```
   * In the same way, if your capability expose a local host, be careful to not use 'localhost', but '0.0.0.0' instead. Else requests to localhost coming from outside of the container won't succeed.\
     For example:
