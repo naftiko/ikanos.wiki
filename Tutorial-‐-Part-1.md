@@ -51,7 +51,7 @@ capability:
                 type: object
 ```
 
-Run the engine and connect an MCP client to `localhost:3001`. You can use the [MCP Inspector](https://github.com/modelcontextprotocol/inspector) to browse tools and call them interactively — it's the fastest way to test during development. Call `list-ships`. You get:
+Run the engine and connect an MCP client to `localhost:3001`. You can then use the [MCP Inspector](https://github.com/modelcontextprotocol/inspector) to browse tools and call them interactively — it's the fastest way to test during development. Call `list-ships`. You get:
 
 ```json
 [
