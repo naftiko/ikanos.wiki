@@ -21,7 +21,7 @@ The Maritime Registry at `registry.shipyard.dev` has a REST endpoint: `GET /ship
 A capability needs two things: something to **consume** (the API) and something to **expose** (the tool).
 
 ```yaml
-naftiko: "1.0.0-alpha1"
+naftiko: "v1.0.0-alpha1"
 
 capability:
   consumes:
@@ -51,7 +51,7 @@ capability:
                 type: object
 ```
 
-Run the engine and connect an MCP client to `localhost:3001`. You can then use the [MCP Inspector](https://github.com/modelcontextprotocol/inspector) to browse tools and call them interactively — it's the fastest way to test during development. Call `list-ships`. You get:
+Run the engine and connect an MCP client to `localhost:3001`. You can use the [MCP Inspector](https://github.com/modelcontextprotocol/inspector) to browse tools and call them interactively — it's the fastest way to test during development. Call `list-ships`. You get:
 
 ```json
 [
@@ -316,6 +316,22 @@ The response gets shaped too — flat fields like `departurePort`/`arrivalPort` 
 > **Note:** All scalar fields in the response (`voyageId`, `shipImo`, `route`, `dates`, `status`) are dynamically echoed from your request by the mock server. Array fields (`crewIds`, `cargoIds`) are an exception — mock servers don't support dynamic array templating, so they return fixed example values instead.
 
 The agent went from observer to operator.
+
+> **💡 Tip: Tool hints.** Now that you have both read-only tools (`list-ships`, `get-ship`) and write tools (`create-voyage`), you can declare behavioral hints that help clients distinguish them:
+> ```yaml
+> - name: list-ships
+>   hints:
+>     readOnly: true
+>   # ...
+> - name: create-voyage
+>   hints:
+>     readOnly: false
+>     destructive: false
+>     idempotent: false
+>     openWorld: true
+>   # ...
+> ```
+> Hints map to MCP `ToolAnnotations` and are advisory — clients use them to decide which tools need confirmation, can be retried safely, etc. See [McpToolHints](https://github.com/naftiko/framework/wiki/Specification-Schema#3551-mctoolhints-object) in the spec.
 
 **What you learned:** `POST` operations, `body` template, array-type inputs, write tools.
 
