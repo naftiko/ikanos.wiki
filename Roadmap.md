@@ -1,27 +1,3 @@
-## Version 1.0 - First Alpha - April 2nd, 2026 :seedling:
-
-The goal of this version is to deliver a MVP to enable common AI integration use cases and grow our community.
-
-### Rightsize AI context
-- [x] Declarative applied capability exposing Agent Skills
-- [x] Declarative MCP exposing Resources and Prompts (Tools only so far)
-
-### Enable API reusability
-- [x] Support for lookups as part of API call steps
-- [x] Authenticate API and MCP Server consumers and manage permissions
-- [x] Reusable source HTTP adapter declaration across capabilities
-  - [x] Declarative applied capabilities with reused source capabilities
-
-### Core developer experience
-- [x] Publish FAQ in the wiki
-- [x] Provide GitHub Action template based on Mega Linter
-- [ ] Publish Naftiko JSON Structure
-- [ ] Publish Naftiko Skill based on Naftiko CLI
-- [ ] Publish Naftiko Ruleset based on Spectral
-- [ ] Publish Maven Artifacts to [Maven Central](https://central.sonatype.com/)
-- [ ] Publish Javadocs to [Javadoc.io](https://javadoc.io)
-- [ ] Publish Docker Image to [Docker Hub](https://hub.docker.com/)
-
 ## Version 1.0 - Second Alpha - End of April :deciduous_tree:
 
 The goal of this version is to solidify the MVP to enable common AI integration use cases and grow our community.
@@ -39,9 +15,16 @@ The goal of this version is to solidify the MVP to enable common AI integration 
 ### Core developer experience
 
 - [x] Factorize capability core with functions initially, entities and events later
+- [ ] Publish Naftiko JSON Structure
+- [ ] Publish Naftiko Skill based on Naftiko CLI
+- [ ] Publish Naftiko Ruleset based on Spectral
+- [ ] Publish Maven Artifacts to [Maven Central](https://central.sonatype.com/)
+- [ ] Publish Javadocs to [Javadoc.io](https://javadoc.io)
+- [ ] Publish Docker Image to [Docker Hub](https://hub.docker.com/)
 - [ ] Allow reuse of "binds" blocks across capabilities
 - [ ] Externalize individual "exposes" objects into separate files, similar to "consumes" objects
 - [ ] Use named objects for input and output parameters, like for properties, matching the JSON Structure syntax
+- [ ] Allow inline scripts for functions, operations and tools (JavaScript, Python, Ruby and Groovy)
 
 ## Version 1.0 - Third Alpha - End of May :deciduous_tree:
 
