@@ -41,6 +41,7 @@ The goal of this version is to solidify the MVP to enable common AI integration 
 - [x] Factorize capability core with functions initially, entities and events later
 - [ ] Allow reuse of "binds" blocks across capabilities
 - [ ] Externalize individual "exposes" objects into separate files, similar to "consumes" objects
+- [ ] Use named objects for input and output parameters, like for properties, matching the JSON Structure syntax
 
 ## Version 1.0 - Third Alpha - End of May :deciduous_tree:
 
