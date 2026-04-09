@@ -47,6 +47,7 @@ The goal of this version is to solidify the MVP to enable common AI integration 
 - [ ] OpenAPI-to-Naftiko import tooling — generate a starter capability YAML from an existing OpenAPI file
 - [ ] Publish starter capability templates (golden path skeletons with all required fields pre-filled)
 - [ ] Provide Control port usable via REST clients, Naftiko CLI
+- [ ] Native integration with [Langchain4j](https://docs.langchain4j.dev/). See [issue #293](https://github.com/naftiko/framework/issues/293)
 
 ## Version 1.0 - First Beta - End of June :blossom:
 
