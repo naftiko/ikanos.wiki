@@ -51,7 +51,7 @@ The goal of this version is to solidify the MVP to enable common AI integration 
 - [ ] Publish starter capability templates (golden path skeletons with all required fields pre-filled)
 - [ ] Expand inline scripting steps (Ruby and Groovy)
 - [ ] Provide Control port usable via REST clients, Naftiko CLI
-- [ ] Native integration with [Langchain4j](https://docs.langchain4j.dev/). See [issue #293](https://github.com/naftiko/framework/issues/293)
+- [ ] Native integration with [Langchain4j](https://docs.langchain4j.dev/), see [issue #293](https://github.com/naftiko/framework/issues/293)
 
 ## Version 1.0 - First Beta - End of June :blossom:
 
