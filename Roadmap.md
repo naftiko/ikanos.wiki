@@ -36,6 +36,7 @@ The goal of this version is to solidify the MVP to enable common AI integration 
 ### Enable API reusability
   - [ ] Externalize individual "exposes" objects into separate files, similar to "consumes" objects
   - [ ] Enhance support for tags and labels across capabilities
+  - [ ] Advanced error handling and recovery strategies
   - [ ] Support HTTP cache control directives
   - [ ] Enable API token refresh flows
   - [ ] Enable pagination at consumes and exposes level
