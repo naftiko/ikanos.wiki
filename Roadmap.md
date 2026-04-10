@@ -15,10 +15,9 @@ The goal of this version is to solidify the MVP to enable common AI integration 
 
 ### Core developer experience
 - [x] Factorize capability core with functions initially, entities and events later
+- [ ] Use named objects for input and output parameters, like for properties, matching the JSON Structure syntax
 - [ ] Enhance traceability and debuggability of engine (support Open Telemetry)
 - [ ] Support inline scripting steps (JavaScript and Python initially)
-- [ ] Use named objects for input and output parameters, like for properties, matching the JSON Structure syntax
-- [ ] Allow inline scripts for functions, operations and tools (JavaScript, Python, Ruby and Groovy)
 
 ### Packaging
 - [ ] Publish Naftiko JSON Structure
