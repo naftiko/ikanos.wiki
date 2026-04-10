@@ -9,7 +9,9 @@ The goal of this version is to solidify the MVP to enable common AI integration 
 
 ### Enable API reusability
   - [x] Add HTML and Markdown data format support for HTTP consumption
-  - [ ] Add inteporability with OpenAPI (HTTP "consumes" and REST "exposes" adapters)
+  - [ ] Add interoperability with OpenAPI Specification
+    - [ ] Import OAS into an HTTP "consumes" adapter
+    - [ ] Export OAS from a REST "exposes" adapter
 
 ### Core developer experience
 
