@@ -9,8 +9,7 @@ The goal of this version is to solidify the MVP to enable common AI integration 
 
 ### Enable API reusability
   - [x] Add HTML and Markdown data format support for HTTP consumption
-  - [ ] Enable pagination at consumes and exposes level
-  - [ ] Enhance support for tags and labels across capabilities
+  - [ ] Add inteporability with OpenAPI (HTTP "consumes" and REST "exposes" adapters)
 
 ### Core developer experience
 
@@ -33,8 +32,10 @@ The goal of this version is to solidify the MVP to enable common AI integration 
   - [ ] Facilitate skills publication in skills marketplaces
 
 ### Enable API reusability
+  - [ ] Enhance support for tags and labels across capabilities
   - [ ] Support HTTP cache control directives
   - [ ] Enable API token refresh flows
+  - [ ] Enable pagination at consumes and exposes level
   - [ ] Support Webhook server adapter for workflow automation
   - [ ] Facilitate integration with API gateways
 
@@ -44,7 +45,6 @@ The goal of this version is to solidify the MVP to enable common AI integration 
 ### Core developer experience
 - [ ] Enhance traceability and debuggability of engine
 - [ ] Add conditional steps, for-each steps, parallel-join
-- [ ] OpenAPI-to-Naftiko import tooling — generate a starter capability YAML from an existing OpenAPI file
 - [ ] Publish starter capability templates (golden path skeletons with all required fields pre-filled)
 - [ ] Provide Control port usable via REST clients, Naftiko CLI
 - [ ] Native integration with [Langchain4j](https://docs.langchain4j.dev/). See [issue #293](https://github.com/naftiko/framework/issues/293)
