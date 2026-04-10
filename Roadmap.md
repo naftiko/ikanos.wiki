@@ -14,16 +14,16 @@ The goal of this version is to solidify the MVP to enable common AI integration 
     - [ ] Export OAS from a REST "exposes" adapter
 
 ### Core developer experience
-
-- [x] Factorize capability core with functions initially, entities and events later
 - [ ] Publish Naftiko JSON Structure
 - [ ] Publish Naftiko Skill based on Naftiko CLI
 - [ ] Publish Naftiko Ruleset based on Spectral
 - [ ] Publish Maven Artifacts to [Maven Central](https://central.sonatype.com/)
 - [ ] Publish Javadocs to [Javadoc.io](https://javadoc.io)
 - [ ] Publish Docker Image to [Docker Hub](https://hub.docker.com/)
-- [ ] Allow reuse of "binds" blocks across capabilities
-- [ ] Externalize individual "exposes" objects into separate files, similar to "consumes" objects
+
+- [x] Factorize capability core with functions initially, entities and events later
+- [ ] Enhance traceability and debuggability of engine (support Open Telemetry)
+- [ ] Support inline scripting steps (JavaScript and Python initially)
 - [ ] Use named objects for input and output parameters, like for properties, matching the JSON Structure syntax
 - [ ] Allow inline scripts for functions, operations and tools (JavaScript, Python, Ruby and Groovy)
 
@@ -34,6 +34,7 @@ The goal of this version is to solidify the MVP to enable common AI integration 
   - [ ] Facilitate skills publication in skills marketplaces
 
 ### Enable API reusability
+  - [ ] Externalize individual "exposes" objects into separate files, similar to "consumes" objects
   - [ ] Enhance support for tags and labels across capabilities
   - [ ] Support HTTP cache control directives
   - [ ] Enable API token refresh flows
@@ -45,9 +46,10 @@ The goal of this version is to solidify the MVP to enable common AI integration 
   - [ ] Support A2A server adapter with tool discovery and execution
 
 ### Core developer experience
-- [ ] Enhance traceability and debuggability of engine
+- [ ] Allow reuse of "binds" blocks across capabilities
 - [ ] Add conditional steps, for-each steps, parallel-join
 - [ ] Publish starter capability templates (golden path skeletons with all required fields pre-filled)
+- [ ] Expand inline scripting steps (Ruby and Groovy)
 - [ ] Provide Control port usable via REST clients, Naftiko CLI
 - [ ] Native integration with [Langchain4j](https://docs.langchain4j.dev/). See [issue #293](https://github.com/naftiko/framework/issues/293)
 
