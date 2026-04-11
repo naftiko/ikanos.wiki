@@ -6,6 +6,7 @@ The goal of this version is to solidify the MVP to enable common AI integration 
   - [x] Add mocking feature to MCP server adapter similar to REST server adapter
   - [x] Add tool annotations (readOnly, destructive, idempotent, openWorld)
   - [ ] Add support for authentication in the MCP server adapter
+    - [x] Refactoring MCP server to use Restlet rather than Jetty directly
 
 ### Enable API reusability
   - [x] Add HTML and Markdown data format support for HTTP consumption
