@@ -37,7 +37,6 @@ The goal of this version is to solidify the MVP to enable common AI integration 
 - [ ] Facilitate integration with API gateways
   - [ ] CORS configuration for API developer portals
   - [ ] Enable token refresh flows for consumed APIs
-- [ ] Enhance support for tags and labels across capabilities
 - [ ] Advanced HTTP client error handling and recovery strategies
 - [ ] Support HTTP cache control directives
 - [ ] Enable pagination at consumes and exposes level
