@@ -38,10 +38,10 @@ The goal of this version is to solidify the MVP to enable common AI integration 
   - [ ] CORS configuration for API developer portals
   - [ ] Enable token refresh flows for consumed APIs
   - [ ] OpenAPI export of security schemes
+  - [ ] Gateway context propagation via Open Telemetry
 - [ ] Advanced HTTP client error handling and recovery strategies
 - [ ] Support HTTP cache control directives
 - [ ] Enable pagination at consumes and exposes level
-- [ ] Support Webhook server adapter for workflow automation
 
 ### Enable agent orchestration use case
 - [ ] Support A2A server adapter with tool discovery and execution
@@ -85,6 +85,7 @@ The goal of this version is to release our first version ready for production.
 The goal of this version is to broaden the platform surface area based on production learnings.
 
 ### Enhance API reusability
+- [ ] Support Webhook server adapter for workflow automation
 - [ ] Add support for gRPC and tRPC as server adapters
 - [ ] Add full resiliency patterns (rate limiter, time limiter, bulkhead, cache)
 
