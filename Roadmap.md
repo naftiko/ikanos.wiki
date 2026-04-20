@@ -3,21 +3,21 @@
 The goal of this version is to solidify the MVP to enable common AI integration use cases and grow our community.
 
 ### Rightsize AI context
-  - [x] Add mocking feature to MCP server adapter similar to REST server adapter
-  - [x] Add tool annotations (readOnly, destructive, idempotent, openWorld)
-  - [x] Add support for authentication in the MCP server adapter
+- [x] Add mocking feature to MCP server adapter similar to REST server adapter
+- [x] Add tool annotations (readOnly, destructive, idempotent, openWorld)
+- [x] Add support for authentication in the MCP server adapter
 
 ### Enable API reusability
-  - [x] Add HTML and Markdown data format support for HTTP consumption
-  - [x] Add interoperability with OpenAPI Specification
-    - [x] Import OAS into an HTTP "consumes" adapter
-    - [x] Export OAS from a REST "exposes" adapter
+- [x] Add HTML and Markdown data format support for HTTP consumption
+- [x] Add interoperability with OpenAPI Specification
+  - [x] Import OAS into an HTTP "consumes" adapter
+  - [x] Export OAS from a REST "exposes" adapter
 
 ### Core developer experience
 - [x] Factorize capability core with functions initially, entities and events later
 - [x] Enhance traceability and debuggability of engine (support Open Telemetry)
 - [ ] Use named objects for input and output parameters, like for properties, matching the JSON Structure syntax
-- [ ] Support inline scripting steps (JavaScript and Python initially)
+- [ ] Support inline scripting steps (Python, JavaScript, Groovy initially)
 
 ### Packaging
 - [ ] Publish Naftiko JSON Structure
@@ -30,27 +30,27 @@ The goal of this version is to solidify the MVP to enable common AI integration 
 ## Version 1.0 - Third Alpha - End of May :deciduous_tree:
 
 ### Rightsize AI context
-  - [ ] Facilitate integration with MCP and AI gateways
-  - [ ] Facilitate skills publication in skills marketplaces
+- [ ] Facilitate integration with MCP and AI gateways
+- [ ] Facilitate skills publication in skills marketplaces
 
 ### Enable API reusability
-  - [ ] Externalize individual "exposes" objects into separate files, similar to "consumes" objects
-  - [ ] Enhance support for tags and labels across capabilities
-  - [ ] Advanced error handling and recovery strategies
-  - [ ] Support HTTP cache control directives
-  - [ ] Enable API token refresh flows
-  - [ ] Enable pagination at consumes and exposes level
-  - [ ] Support Webhook server adapter for workflow automation
-  - [ ] Facilitate integration with API gateways
+- [ ] Facilitate integration with API gateways
+  - [ ] CORS configuration for API developer portals
+  - [ ] Enable token refresh flows for consumed APIs
+- [ ] Enhance support for tags and labels across capabilities
+- [ ] Advanced HTTP client error handling and recovery strategies
+- [ ] Support HTTP cache control directives
+- [ ] Enable pagination at consumes and exposes level
+- [ ] Support Webhook server adapter for workflow automation
 
 ### Enable agent orchestration use case
-  - [ ] Support A2A server adapter with tool discovery and execution
+- [ ] Support A2A server adapter with tool discovery and execution
 
 ### Core developer experience
+- [ ] Externalize individual "exposes" objects into separate files, similar to "consumes" objects
 - [ ] Allow reuse of "binds" blocks across capabilities
 - [ ] Add conditional steps, for-each steps, parallel-join
 - [ ] Publish starter capability templates (golden path skeletons with all required fields pre-filled)
-- [ ] Expand inline scripting steps (Ruby and Groovy)
 - [ ] Provide Control port usable via REST clients, Naftiko CLI
 - [ ] Native integration with [Langchain4j](https://docs.langchain4j.dev/), see [issue #293](https://github.com/naftiko/framework/issues/293)
 
