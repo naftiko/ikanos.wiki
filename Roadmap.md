@@ -99,9 +99,7 @@ The goal of this version is to broaden the platform surface area based on produc
 - [ ] Add support for FILE and SQL as client adapters
 - [ ] Support templatized SQL request with proper security
 
-### Enterprise security
+### Core developer experience
 - [ ] Facilitate integration with Keycloak, OpenFGA
-
-### Operator experience
 - [ ] Provide Control webapp (per Capability)
 - [ ] Publish Docker Desktop Extension to Docker Hub
