@@ -100,6 +100,3 @@ The goal of this version is to broaden the platform surface area based on produc
 ### Operator experience
 - [ ] Provide Control webapp (per Capability)
 - [ ] Publish Docker Desktop Extension to Docker Hub
-
-### Discovery and ecosystem
-- [ ] Fabric discovery of published capabilities for consumers
