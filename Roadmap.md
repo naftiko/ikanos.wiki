@@ -61,7 +61,7 @@ The goal of this version is to deliver a stable MVP, including a stable Naftiko 
   - [ ] Facilitate skills publication in skills marketplaces
 - [ ] Enhance API reusability
   - [ ] Increase HTTP client resiliency (retry, circuit breaker, rate limiter, time limiter, bulkhead, cache, fallback)
-  - [ ] Publish reference bridge capabilities (RSS/Atom XML feeds, XML/SOAP, CSV, etc.)
+  - [ ] Add client SDKs generation to Naftiko CLI for top languages (TypeScript, Python, Java, Go)
 - [ ] Enable capabilities governance
   - [ ] Expand support for "tags" and "labels" in Naftiko Spec
 - [ ] Provide enhanced security
@@ -75,6 +75,7 @@ The goal of this version is to deliver a stable MVP, including a stable Naftiko 
 The goal of this version is to release our first version ready for production.
 
 - [ ] Incorporate community feedback
+- [ ] Publish reference bridge capabilities (RSS/Atom XML feeds, XML/SOAP, CSV, etc.)
 - [ ] Solidify the existing beta version scope
 - [ ] Increase test coverage and overall quality
 - [ ] Publish JSON Schema to [JSON Schema Store](https://www.schemastore.org/)
@@ -87,7 +88,6 @@ The goal of this version is to broaden the platform surface area based on produc
 ### Enhance API reusability
 - [ ] Support Webhook server adapter for workflow automation
 - [ ] Add support for gRPC (incl. proto generation) and oRPC as server adapters
-- [ ] Add client SDKs generation to Naftiko CLI for top languages (TypeScript, Python, Java, Go)
 - [ ] Add AI framework wrappers (Langchain4j, LangChain, LlamaIndex)
 - [ ] Add full resiliency patterns (rate limiter, time limiter, bulkhead, cache)
 
