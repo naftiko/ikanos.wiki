@@ -16,6 +16,7 @@ The goal of this version is to solidify the MVP to enable common AI integration 
 ### Core developer experience
 - [x] Factorize capability core with functions initially, entities and events later
 - [x] Enhance traceability and debuggability of engine (support Open Telemetry)
+- [x] Provide Control port usable via REST clients, Naftiko CLI
 - [ ] Use named objects for input and output parameters, like for properties, matching the JSON Structure syntax
 - [ ] Support inline scripting steps (Python, JavaScript, Groovy initially)
 
@@ -31,7 +32,7 @@ The goal of this version is to solidify the MVP to enable common AI integration 
 
 ### Rightsize AI context
 - [ ] Facilitate integration with MCP and AI gateways
-- [ ] Facilitate skills publication in skills marketplaces
+  - [ ] MCP trust propagation
 
 ### Enable API reusability
 - [ ] Facilitate integration with API gateways
@@ -39,7 +40,6 @@ The goal of this version is to solidify the MVP to enable common AI integration 
   - [ ] Enable token refresh flows for consumed APIs
   - [ ] Gateway context propagation via Open Telemetry
   - [ ] mTLS client certificates on consumes
-- [ ] Advanced HTTP client error handling and recovery strategies
 - [ ] Support HTTP cache control directives
 - [ ] Enable pagination at consumes and exposes level
 
@@ -50,8 +50,6 @@ The goal of this version is to solidify the MVP to enable common AI integration 
 - [ ] Externalize individual "exposes" objects into separate files, similar to "consumes" objects
 - [ ] Allow reuse of "binds" blocks across capabilities
 - [ ] Add conditional steps, for-each steps, parallel-join
-- [ ] Publish starter capability templates (golden path skeletons with all required fields pre-filled)
-- [ ] Provide Control port usable via REST clients, Naftiko CLI
 - [ ] Native integration with [Langchain4j](https://docs.langchain4j.dev/), see [issue #293](https://github.com/naftiko/framework/issues/293)
 
 ## Version 1.0 - First Beta - End of June :blossom:
@@ -60,13 +58,15 @@ The goal of this version is to deliver a stable MVP, including a stable Naftiko 
 
 - [ ] Rightsize AI context
   - [ ] Evolve MCP server adapter to support [server-side code mode like CloudFlare](https://www.reddit.com/r/mcp/comments/1o1wdfh/do_you_think_code_mode_will_supercede_mcp/)
+  - [ ] Facilitate skills publication in skills marketplaces
 - [ ] Enhance API reusability
-  - [ ] Add support for resiliency patterns (retry, circuit breaker, rate limiter, time limiter, bulkhead, cache, fallback)
+  - [ ] Increase HTTP client resiliency (retry, circuit breaker, rate limiter, time limiter, bulkhead, cache, fallback)
   - [ ] Publish reference bridge capabilities (RSS/Atom XML feeds, XML/SOAP, CSV, etc.)
 - [ ] Enable capabilities governance
   - [ ] Expand support for "tags" and "labels" in Naftiko Spec
 - [ ] Provide enhanced security
   - [ ] Facilitate authorization management
+- [ ] Publish starter capability templates (golden path skeletons with all required fields pre-filled)
 - [ ] Incorporate community feedback
 - [ ] Complete test coverage and overall quality
 
