@@ -85,10 +85,13 @@ The goal of this version is to release our first version ready for production.
 
 The goal of this version is to broaden the platform surface area based on production learnings.
 
+### Rightsize AI context
+- [ ] Add AI framework wrappers (Langchain4j, LangChain, LlamaIndex)
+- [ ] Support AI Catalog spec (join MCP, A2A initiative)
+
 ### Enhance API reusability
 - [ ] Support Webhook server adapter for workflow automation
 - [ ] Add support for gRPC (incl. proto generation) and oRPC as server adapters
-- [ ] Add AI framework wrappers (Langchain4j, LangChain, LlamaIndex)
 - [ ] Add full resiliency patterns (rate limiter, time limiter, bulkhead, cache)
 
 ### Enable Data reusability
