@@ -86,7 +86,9 @@ The goal of this version is to broaden the platform surface area based on produc
 
 ### Enhance API reusability
 - [ ] Support Webhook server adapter for workflow automation
-- [ ] Add support for gRPC and tRPC as server adapters
+- [ ] Add support for gRPC (incl. proto generation) and oRPC as server adapters
+- [ ] Add client SDKs generation to Naftiko CLI for top languages (TypeScript, Python, Java, Go)
+- [ ] Add AI framework wrappers (Langchain4j, LangChain, LlamaIndex)
 - [ ] Add full resiliency patterns (rate limiter, time limiter, bulkhead, cache)
 
 ### Enable Data reusability
