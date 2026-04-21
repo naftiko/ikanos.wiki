@@ -43,7 +43,7 @@ The goal of this version is to solidify the MVP to enable common AI integration 
 - [ ] Support HTTP cache control directives
 - [ ] Enable pagination at consumes and exposes level
 
-### Enable agent orchestration use case
+### Enable agent orchestration
 - [ ] Support A2A server adapter with tool discovery and execution
 
 ### Core developer experience
@@ -56,16 +56,17 @@ The goal of this version is to solidify the MVP to enable common AI integration 
 
 The goal of this version is to deliver a stable MVP, including a stable Naftiko Specification.
 
-- [ ] Rightsize AI context
-  - [ ] Evolve MCP server adapter to support [server-side code mode like CloudFlare](https://www.reddit.com/r/mcp/comments/1o1wdfh/do_you_think_code_mode_will_supercede_mcp/)
+### Rightsize AI context
+- [ ] Evolve MCP server adapter to support [server-side code mode like CloudFlare](https://www.reddit.com/r/mcp/comments/1o1wdfh/do_you_think_code_mode_will_supercede_mcp/)
   - [ ] Facilitate skills publication in skills marketplaces
-- [ ] Enhance API reusability
-  - [ ] Increase HTTP client resiliency (retry, circuit breaker, rate limiter, time limiter, bulkhead, cache, fallback)
-  - [ ] Add client SDKs generation to Naftiko CLI for top languages (TypeScript, Python, Java, Go)
-- [ ] Enable capabilities governance
-  - [ ] Expand support for "tags" and "labels" in Naftiko Spec
-- [ ] Provide enhanced security
-  - [ ] Facilitate authorization management
+
+### Enable API reusability
+- [ ] Increase HTTP client resiliency (retry, circuit breaker, rate limiter, time limiter, bulkhead, cache, fallback)
+- [ ] Add client SDKs generation to Naftiko CLI for top languages (TypeScript, Python, Java, Go)
+
+### Core developer experience
+- [ ] Expand support for "tags" and "labels" in Naftiko Spec
+- [ ] Facilitate authorization management (scope declarations and enforcement)
 - [ ] Publish starter capability templates (golden path skeletons with all required fields pre-filled)
 - [ ] Incorporate community feedback
 - [ ] Complete test coverage and overall quality
