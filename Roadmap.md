@@ -59,7 +59,8 @@ The goal of this version is to deliver a stable MVP, including a stable Naftiko 
 
 ### Rightsize AI context
 - [ ] Evolve MCP server adapter to support [server-side code mode like CloudFlare](https://www.reddit.com/r/mcp/comments/1o1wdfh/do_you_think_code_mode_will_supercede_mcp/)
-  - [ ] Facilitate skills publication in skills marketplaces
+- [ ] Support dynamic MCP tools search
+- [ ] Facilitate skills publication in skills marketplaces
 
 ### Enable API reusability
 - [ ] Increase HTTP client resiliency (retry, circuit breaker, rate limiter, time limiter, bulkhead, cache, fallback)
