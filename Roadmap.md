@@ -51,6 +51,7 @@ The goal of this version is to solidify the MVP to enable common AI integration 
 - [ ] Allow reuse of "binds" blocks across capabilities
 - [ ] Add conditional steps, for-each steps, parallel-join
 - [ ] Native integration with [Langchain4j](https://docs.langchain4j.dev/), see [issue #293](https://github.com/naftiko/framework/issues/293)
+- [ ] Complete test coverage and overall quality
 
 ## Version 1.0 - First Beta - End of June :blossom:
 
@@ -66,10 +67,9 @@ The goal of this version is to deliver a stable MVP, including a stable Naftiko 
 
 ### Core developer experience
 - [ ] Expand support for "tags" and "labels" in Naftiko Spec
+- [ ] Provide additional governance rules to our initial set (error, warning, info, hint)
 - [ ] Facilitate authorization management (scope declarations and enforcement)
 - [ ] Publish starter capability templates (golden path skeletons with all required fields pre-filled)
-- [ ] Incorporate community feedback
-- [ ] Complete test coverage and overall quality
 
 ## Version 1.0 - General Availability - September :apple:
 
