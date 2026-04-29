@@ -67,6 +67,7 @@ The goal of this version is to deliver a stable MVP, including a stable Naftiko 
 ### Enable API reusability
 - [ ] Increase HTTP client resiliency (circuit breaker, rate limiter, bulkhead, cache, fallback)
 - [ ] Add client SDKs generation to Naftiko CLI for top languages (TypeScript, Python, Java, Go)
+  - [ ] Ensure it is extensible to bring your own client SDK generator (Apimatic, Fern, Stainless, Speakeasy, etc.)
 
 ### Core developer experience
 - [ ] Expand support for "tags" and "labels" in Naftiko Spec
