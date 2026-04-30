@@ -53,6 +53,7 @@ The goal of this version is to solidify the MVP to enable common AI integration 
 - [ ] Run capabilities simply from Naftiko's CLI (aka Docker-less mode)
 - [ ] Use named objects for input and output parameters, like for properties, matching the JSON Structure syntax
 - [ ] Externalize individual "exposes" objects into separate files, similar to "consumes" objects
+- [ ] Expand support for "tags" and "labels" in Naftiko Spec
 - [ ] Allow reuse of "binds" blocks across capabilities
 - [ ] Complete test coverage and overall quality
 
@@ -71,7 +72,6 @@ The goal of this version is to deliver a stable MVP, including a stable Naftiko 
   - [ ] Ensure it is extensible to bring your own client SDK generator (Apimatic, Fern, Stainless, Speakeasy, etc.)
 
 ### Core developer experience
-- [ ] Expand support for "tags" and "labels" in Naftiko Spec
 - [ ] Provide additional governance rules to our initial set (error, warning, info, hint)
 - [ ] Facilitate authorization management (scope declarations and enforcement)
 - [ ] Publish starter capability templates (golden path skeletons with all required fields pre-filled)
