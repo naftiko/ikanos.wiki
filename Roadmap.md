@@ -62,6 +62,7 @@ The goal of this version is to solidify the MVP to enable common AI integration 
 The goal of this version is to deliver a stable MVP, including a stable Naftiko Specification.
 
 ### Rightsize AI context
+- [ ] Enable interactive [MCP Apps](https://apps.extensions.modelcontextprotocol.io/)
 - [ ] Evolve MCP server adapter to support [server-side code mode like CloudFlare](https://www.reddit.com/r/mcp/comments/1o1wdfh/do_you_think_code_mode_will_supercede_mcp/)
 - [ ] Support dynamic [MCP tools search](https://code.claude.com/docs/en/agent-sdk/tool-search)
 - [ ] Facilitate skills publication in skills marketplaces
