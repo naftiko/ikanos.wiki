@@ -17,7 +17,7 @@ The goal of this version is to solidify the MVP to enable common AI integration 
 - [x] Factorize capability core with functions initially, entities and events later
 - [x] Enhance traceability and debuggability of engine (support Open Telemetry)
 - [x] Provide Control port usable via REST clients, Naftiko CLI
-- [ ] Support inline scripting steps (Python, JavaScript, Groovy initially)
+- [x] Support inline scripting steps (Python, JavaScript, Groovy initially)
 
 ### Packaging
 - [ ] Publish Naftiko JSON Structure
@@ -50,6 +50,7 @@ The goal of this version is to solidify the MVP to enable common AI integration 
   - [ ] Native integration with [Langchain4j](https://docs.langchain4j.dev/), see [issue #293](https://github.com/naftiko/framework/issues/293)
 
 ### Core developer experience
+- [ ] Run capabilities simply from Naftiko's CLI (aka Docker-less mode)
 - [ ] Use named objects for input and output parameters, like for properties, matching the JSON Structure syntax
 - [ ] Externalize individual "exposes" objects into separate files, similar to "consumes" objects
 - [ ] Allow reuse of "binds" blocks across capabilities
