@@ -1,32 +1,3 @@
-## Version 1.0 - Second Alpha - End of April :deciduous_tree:
-
-The goal of this version is to solidify the MVP to enable common AI integration use cases and grow our community.
-
-### Rightsize AI context
-- [x] Add mocking feature to MCP server adapter similar to REST server adapter
-- [x] Add tool annotations (readOnly, destructive, idempotent, openWorld)
-- [x] Add support for authentication in the MCP server adapter
-
-### Enable API reusability
-- [x] Add HTML and Markdown data format support for HTTP consumption
-- [x] Add interoperability with OpenAPI Specification
-  - [x] Import OAS into an HTTP "consumes" adapter
-  - [x] Export OAS from a REST "exposes" adapter
-
-### Core developer experience
-- [x] Factorize capability core with functions initially, entities and events later
-- [x] Enhance traceability and debuggability of engine (support Open Telemetry)
-- [x] Provide Control port usable via REST clients, Naftiko CLI
-- [x] Support inline scripting steps (Python, JavaScript, Groovy initially)
-
-### Packaging
-- [ ] Publish Naftiko JSON Structure
-- [ ] Publish Naftiko Skill based on Naftiko CLI
-- [ ] Publish Naftiko Ruleset based on Spectral
-- [ ] Publish Maven Artifacts to [Maven Central](https://central.sonatype.com/)
-- [ ] Publish Javadocs to [Javadoc.io](https://javadoc.io)
-- [ ] Publish Docker Image to [Docker Hub](https://hub.docker.com/)
-
 ## Version 1.0 - Third Alpha - End of May :deciduous_tree:
 
 ### Rightsize AI context
@@ -56,6 +27,11 @@ The goal of this version is to solidify the MVP to enable common AI integration 
 - [ ] Expand support for "tags" and "labels" in Naftiko Spec
 - [ ] Allow reuse of "binds" blocks across capabilities
 - [ ] Complete test coverage and overall quality
+
+### Packaging
+- [ ] Publish Naftiko JSON Structure
+- [ ] Publish Naftiko Skill based on Naftiko CLI
+- [ ] Publish Naftiko Ruleset based on Spectral
 
 ## Version 1.0 - First Beta - End of June :blossom:
 
