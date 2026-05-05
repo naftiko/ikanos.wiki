@@ -1,6 +1,6 @@
-To use Naftiko Framework, you must install and then run its engine.
+To use Naftiko Framework, you need to install and then run the Naftiko Engine, passing a Naftiko YAML file to it. A command-line interface is also provided.
 
-## Docker usage
+## Naftiko Engine
 ### Prerequisites
 * You need Docker or, if you are on macOS or Windows their Docker Desktop version. To do so, follow the official documentation:
   * [For Mac](https://docs.docker.com/desktop/setup/install/mac-install/)
@@ -12,13 +12,13 @@ To use Naftiko Framework, you must install and then run its engine.
 ### Pull Naftiko's Docker image
 * Naftiko provides a docker image hosted in GitHub packages platform. It is public, so you can easily pull it locally.
   ```bash
-  # v1.0.0-alpha1
-  docker pull ghcr.io/naftiko/framework:sha-770e515
+  # v1.0.0-alpha2
+  docker pull ghcr.io/naftiko/naftiko-framework:sha-770e515
 
   # If you want to play with the last snapshot
-  docker pull ghcr.io/naftiko/framework:latest
+  docker pull ghcr.io/naftiko/naftiko-framework:latest
   ```
-  Then, you should see the image 'ghcr.io/naftiko/framework' in your Docker Desktop. You can also display local images with this command:
+  Then, you should see the image 'ghcr.io/naftiko/naftiko-framework' in your Docker Desktop. You can also display local images with this command:
   ```bash
   docker image ls
   ```
@@ -31,7 +31,7 @@ To use Naftiko Framework, you must install and then run its engine.
   * If your capability refers to some local hosts, be careful to not use 'localhost', but 'host.docker.internal' instead. This is because your capability will run into an isolated docker container, so 'localhost' will refer to the container and not your local machine.\
     For example:
     ```bash
-    baseUri: "http://host.docker.internal:8080/api/"
+    baseUri: "http://host.docker.internal:8080/api"
     ```
   * In the same way, if your capability expose a local host, be careful to not use 'localhost', but '0.0.0.0' instead. Else requests to localhost coming from outside of the container won't succeed.\
     For example:
@@ -53,8 +53,8 @@ To use Naftiko Framework, you must install and then run its engine.
   ```
   Then you should be able to request your capability at http://localhost:8081
 
-## CLI tool
-The Naftiko framework provides a CLI tool.\
+## Naftiko CLI
+The Naftiko Framework also includes a CLI tool.\
 The goal of this CLI is to simplify configuration and validation. While everything can be done manually, the CLI provides helper commands.
 
 ## Installation
@@ -63,7 +63,7 @@ For the moment, CLI is only provided for Apple Silicon (with M chip).
 **Apple Silicon (M1/M2/M3/M4):**
 ```bash
 # Download the binary
-curl -L https://github.com/naftiko/framework/releases/download/v1.0.0-alpha1/naftiko-cli-macos-arm64 -o naftiko
+curl -L https://github.com/naftiko/framework/releases/download/v1.0.0-alpha2/naftiko-cli-macos-arm64 -o naftiko
 
 # Set binary as executable
 chmod +x naftiko
@@ -77,7 +77,7 @@ sudo mv naftiko /usr/local/bin/
 ### Linux
 ```bash
 # Download the binary
-curl -L https://github.com/naftiko/framework/releases/download/v1.0.0-alpha1/naftiko-cli-linux-amd64 -o naftiko
+curl -L https://github.com/naftiko/framework/releases/download/v1.0.0-alpha2/naftiko-cli-linux-amd64 -o naftiko
 
 # Set binary as executable
 chmod +x naftiko
@@ -94,7 +94,7 @@ PowerShell installation is recommended.
 New-Item -ItemType Directory -Force -Path "C:\Program Files\Naftiko"
 
 # Download the binary
-Invoke-WebRequest -Uri "https://github.com/naftiko/framework/releases/download/v1.0.0-alpha1/naftiko-cli-windows-amd64.exe" -OutFile "C:\Program Files\Naftiko\naftiko.exe"
+Invoke-WebRequest -Uri "https://github.com/naftiko/framework/releases/download/v1.0.0-alpha2/naftiko-cli-windows-amd64.exe" -OutFile "C:\Program Files\Naftiko\naftiko.exe"
 
 # Add to the system PATH
 $oldPath = [Environment]::GetEnvironmentVariable('Path', 'Machine')
@@ -134,3 +134,61 @@ By default, validation is performed on the latest schema version. If you want to
 naftiko validate path_to_your_capability_file 0.5
 ```
 The result will tell you if the file is valid or if there are any errors.
+
+> **💡 Tip:** For inline validation as you type, install the free [Naftiko Extension for VS Code](https://github.com/naftiko/fleet/wiki/Naftiko-Extension-for-VS-Code). It validates both JSON Schema structure and Spectral rules directly in your editor.
+
+### Import an OpenAPI specification
+Bootstrap a Naftiko `consumes` adapter from an existing OpenAPI 3.0 or 3.1 document:
+```bash
+naftiko import openapi path_to_openapi_file
+# You can also use aliases like:
+naftiko im oas path_to_openapi_file
+naftiko i oas path_to_openapi_file
+```
+By default, the generated capability is written to `./<namespace>-consumes.yml`. Use `-o` to choose a different output path:
+```bash
+# Import with custom output path
+naftiko import openapi petstore.yaml -o my-petstore-capability.yaml
+```
+The importer maps OAS authentication schemes (bearer, basic, API key, digest) to Naftiko `authentication` blocks, derives a namespace from the API title, and converts operations into `consumes` resources.
+
+### Export a REST adapter as an OpenAPI specification
+Generate an OpenAPI document from an existing Naftiko capability's REST adapter:
+```bash
+naftiko export openapi path_to_capability_file
+# You can also use aliases like:
+naftiko ex oas path_to_capability_file
+naftiko e oas path_to_capability_file
+```
+By default, the OpenAPI document is written to `./openapi.yaml` in OAS 3.0 format. Use `--spec-version` to produce OAS 3.1, `-o` for a custom output path, and `-f` for JSON output:
+```bash
+# Export as OAS 3.1 YAML
+naftiko export openapi capability.yaml --spec-version 3.1
+
+# Export as OAS 3.0 JSON
+naftiko export openapi capability.yaml -f json -o api-spec.json
+```
+If the capability has multiple REST adapters, use `--adapter` (or `-a`) to select a specific namespace:
+```bash
+# Export only the "public-api" REST adapter
+naftiko export openapi capability.yaml -a public-api
+```
+When `--adapter` is omitted, the first REST adapter found is exported.
+
+### Manage scripting governance
+Query and update the scripting governance configuration on a running capability's Control Port:
+```bash
+# Display current scripting config and execution stats
+naftiko scripting
+
+# Update a scripting setting at runtime
+naftiko scripting --set timeout=60000
+
+# Disable scripting
+naftiko scripting --set enabled=false
+
+# Restrict allowed languages
+naftiko scripting --set allowedLanguages=javascript,python
+```
+
+> **Note:** Requires a running Control Port with `management.scripting` configured in the capability. The CLI connects to the control port address and port defined in the capability.

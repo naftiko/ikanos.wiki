@@ -1,6 +1,6 @@
 # Naftiko Specification - Schema
 
-**Version:** v1.0.0-alpha1
+**Version:** v1.0.0-alpha2
 
 **Publication Date:** March 2026
 
@@ -39,6 +39,10 @@ The JSON Schema for the Naftiko Specification is available in two forms:
 **MCP Server**: An exposition adapter that exposes capability operations as MCP tools, enabling AI agent integration via Streamable HTTP or stdio transport.
 
 **Skill Server**: An exposition adapter that groups MCP tools into named skills, enabling structured discovery and invocation of capability operations by skill name.
+
+**Control Port**: A built-in management plane adapter (`type: "control"`) that exposes engine-provided endpoints for health checks, Prometheus metrics, distributed traces, and runtime diagnostics.
+
+**Observability**: Spec-driven OpenTelemetry configuration for distributed tracing and RED metrics (Rate, Errors, Duration). Declared on the Control adapter via the `observability` field.
 
 **Bind**: A declaration of an external binding providing variables to the capability via a `keys` map. An optional `location` URI identifies the value provider (file, vault, runtime, etc.).
 
@@ -136,7 +140,7 @@ info:
   stakeholders:
     - role: owner
       fullName: "Jane Doe"
-      email: "jane.doe@example.
+      email: "jane.doe@example."
 ```
 
 ---
@@ -176,9 +180,11 @@ Defines the technical configuration of the capability.
 
 | Field Name | Type | Description |
 | --- | --- | --- |
-| **exposes** | `Exposes[]` | List of exposed server adapters. Each entry is a REST Expose (`type: "rest"`), an MCP Expose (`type: "mcp"`), or a Skill Expose (`type: "skill"`). |
+| **exposes** | `Exposes[]` | List of exposed server adapters. Each entry is a REST Expose (`type: "rest"`), an MCP Expose (`type: "mcp"`), a Skill Expose (`type: "skill"`), or a Control Expose (`type: "control"`). |
 | **consumes** | `Consumes[]`  | List of consumed client adapters. |
 | **binds** | `Bind[]` | List of external bindings for variable injection. Each entry declares injected variables via a `keys` map. |
+| **aggregates** | `Aggregate[]` | Domain aggregates defining reusable functions. Adapter units (tools, operations) reference them via `ref`. See [3.4.5 Aggregate Object](#345-aggregate-object). |
+
 
 #### 3.4.2 Rules
 
@@ -188,6 +194,7 @@ Defines the technical configuration of the capability.
 - Each `consumes` entry MUST include both `baseUri` and `namespace` fields.
 - There are several types of exposed adapters and consumed sources objects, all will be described in following objects.
 - The `binds` field is OPTIONAL. When present, it MUST contain at least one entry.
+- The `aggregates` field is OPTIONAL. When present, it MUST contain at least one entry. Aggregate namespaces MUST be unique.
 - No additional properties are allowed.
 
 #### 3.4.3 Namespace Uniqueness Rule
@@ -239,18 +246,177 @@ capability:
 
 ---
 
+### 3.4.5 Aggregate Object
+
+A domain aggregate in the sense of [Domain-Driven Design (DDD)](https://en.wikipedia.org/wiki/Domain-driven_design#Building_blocks). Each aggregate groups reusable **functions** — transport-neutral invocable units that adapters reference via `ref`. This factorizes domain behavior so it is defined once and reused across REST, MCP, Skill, and future adapters without duplication.
+
+> New in schema v1.0.0-alpha1.
+
+**Fixed Fields:**
+
+| Field Name | Type | Description |
+| --- | --- | --- |
+| **label** | `string` | **REQUIRED**. Human-readable name for this aggregate (e.g. `"Forecast"`). |
+| **namespace** | `string` | **REQUIRED**. Machine-readable qualifier (`IdentifierKebab`). Used as the first segment in `ref` values (`{aggregate-namespace}.{function-name}`). |
+| **functions** | `AggregateFunction[]` | **REQUIRED**. Reusable invocable units within this aggregate (minimum 1). |
+
+**Rules:**
+
+- All three fields are mandatory.
+- The `namespace` MUST be unique across all aggregates.
+- No additional properties are allowed.
+
+#### 3.4.5.1 AggregateFunction Object
+
+A reusable invocable unit within an aggregate. Adapter units (MCP tools, REST operations) reference it via `ref: {aggregate-namespace}.{function-name}`. Referenced fields are merged into the adapter unit; adapter-local explicit fields override inherited ones.
+
+**Fixed Fields:**
+
+| Field Name | Type | Description |
+| --- | --- | --- |
+| **name** | `string` | **REQUIRED**. Function name (`IdentifierKebab`). Combined with aggregate namespace to form the ref target. |
+| **description** | `string` | **REQUIRED**. A meaningful description of the function. Inherited by adapter units that omit their own. |
+| **semantics** | `Semantics` | Transport-neutral behavioral metadata. Automatically derived into adapter-specific metadata (e.g. MCP hints). See [3.4.5.2 Semantics Object](#3452-semantics-object). |
+| **inputParameters** | `McpToolInputParameter[]` | Input parameters for this function. |
+| **call** | `string` | **Simple mode**. Reference to consumed operation (`{namespace}.{operationId}`). |
+| **with** | `WithInjector` | **Simple mode**. Parameter injection for the called operation. |
+| **steps** | `OperationStep[]` | **Orchestrated mode**. Sequence of calls to consumed operations (minimum 1). |
+| **mappings** | `StepOutputMapping[]` | **Orchestrated mode**. Maps step outputs to function output parameters. |
+| **outputParameters** (simple) | `MappedOutputParameter[]` | **Simple mode**. Output params mapped from consumed operation response. |
+| **outputParameters** (orchestrated) | `OrchestratedOutputParameter[]` | **Orchestrated mode**. Named, typed output parameters. |
+
+**Modes:**
+
+Same two modes as McpTool and ExposedOperation:
+
+- **Simple mode** — `call` is REQUIRED, `with` optional, `steps` MUST NOT be present.
+- **Orchestrated mode** — `steps` is REQUIRED, `mappings` optional, `call` and `with` MUST NOT be present.
+
+**Rules:**
+
+- `name` and `description` are mandatory.
+- Exactly one mode MUST be used.
+- Function names MUST be unique within an aggregate.
+- No chained refs — a function cannot itself use `ref`.
+- No additional properties are allowed.
+
+#### 3.4.5.2 Semantics Object
+
+Transport-neutral behavioral metadata for an invocable unit. These properties describe the function's intent independent of any transport protocol. The framework automatically derives adapter-specific metadata from semantics — for example, MCP tool `hints` are derived from `semantics` at capability load time (see [Semantics-to-Hints derivation](#3453-semantics-to-hints-derivation)).
+
+**Fixed Fields:**
+
+| Field Name | Type | Description |
+| --- | --- | --- |
+| **safe** | `boolean` | If `true`, the function does not modify state. Default: `false`. |
+| **idempotent** | `boolean` | If `true`, repeating the call has no additional effect. Default: `false`. |
+| **cacheable** | `boolean` | If `true`, the result can be cached. Default: `false`. |
+
+**Rules:**
+
+- All fields are optional. Omitted fields fall back to their defaults.
+- No additional properties are allowed.
+
+#### 3.4.5.3 Semantics-to-Hints Derivation
+
+When an MCP tool references an aggregate function via `ref`, the function's `semantics` are automatically derived into MCP `hints` (`McpToolHints`). Explicit `hints` on the MCP tool override derived values field by field.
+
+**Mapping table:**
+
+| Aggregate `semantics` | Derived MCP `hints` | Rationale |
+| --- | --- | --- |
+| `safe: true` | `readOnly: true`, `destructive: false` | A safe function doesn't change state |
+| `safe: false` (or absent) | `readOnly: false` | Default — may have side effects |
+| `idempotent: true` | `idempotent: true` | Direct 1:1 mapping |
+| `cacheable` | *(not mapped)* | No MCP equivalent; informational for future adapters |
+| *(no semantic)* | `openWorld` not derived | `openWorld` is MCP-specific context; set explicitly at tool level |
+
+**Override rule:** Each non-null field in the tool-level `hints` wins over the derived value. Absent fields in the tool-level `hints` still inherit from semantics.
+
+#### 3.4.5.4 Aggregate Object Example
+
+```yaml
+capability:
+  aggregates:
+    - label: "Forecast"
+      namespace: "forecast"
+      functions:
+        - name: "get-forecast"
+          description: "Fetch current weather forecast for a location."
+          semantics:
+            safe: true
+            idempotent: true
+          inputParameters:
+            - name: "location"
+              type: "string"
+              description: "City name or coordinates"
+          call: "weather-api.get-forecast"
+          with:
+            location: "location"
+          outputParameters:
+            - type: "string"
+              mapping: "$.forecast"
+
+  exposes:
+    - type: "mcp"
+      namespace: "forecast-mcp"
+      tools:
+        # Minimal ref — name, description, call, params, outputs all inherited
+        - ref: "forecast.get-forecast"
+
+        # Override only the name; everything else inherited
+        - ref: "forecast.get-forecast"
+          name: "weather"
+
+        # Add MCP-specific openWorld hint; readOnly/destructive/idempotent derived
+        - ref: "forecast.get-forecast"
+          name: "weather-open"
+          hints:
+            openWorld: true
+
+    - type: "rest"
+      namespace: "forecast-rest"
+      resources:
+        - path: "/forecast/{location}"
+          name: "forecast"
+          description: "Forecast resource"
+          operations:
+            - ref: "forecast.get-forecast"
+              method: "GET"
+              inputParameters:
+                - name: "location"
+                  in: "path"
+                  type: "string"
+                  description: "City name or coordinates"
+
+  consumes:
+    - type: "http"
+      namespace: "weather-api"
+      baseUri: "https://api.weather.example.com/v1"
+      resources:
+        - path: "forecast"
+          name: "forecast"
+          operations:
+            - method: "GET"
+              name: "get-forecast"
+```
+
+---
+
 ### 3.5 Exposes Object
 
 Describes a server adapter that exposes functionality.
 
 > Update (schema v0.5): Two exposition adapter types are now supported — **REST** (`type: "rest"`) and **MCP** (`type: "mcp"`). Legacy `httpProxy` and `api` exposition types are not part of the JSON Schema anymore.
 > 
+> Update (schema v1.0.0-alpha1): **Skill** (`type: "skill"`) and **Control** (`type: "control"`) adapter types were added.
+> 
 
 #### 3.5.1 REST Expose
 
 REST exposition configuration.
 
-> Update (schema v0.5): The Exposes object is now a discriminated union (`oneOf`) between **REST** (`type: "rest"`, this section), **MCP** (`type: "mcp"`, see §3.5.4), and **Skill** (`type: "skill"`, see §3.5.9). The `type` field acts as discriminator.
+> Update (schema v0.5): The Exposes object is now a discriminated union (`oneOf`) between **REST** (`type: "rest"`, this section), **MCP** (`type: "mcp"`, see §3.5.4), **Skill** (`type: "skill"`, see §3.5.9), and **Control** (`type: "control"`, see §3.5.11). The `type` field acts as discriminator.
 > 
 
 **Fixed Fields:**
@@ -304,6 +470,7 @@ MCP Server exposition configuration. Exposes capability operations as MCP tools,
 | **port** | `integer` | **REQUIRED when transport is `"http"`**. Port number (1–65535). MUST NOT be present when transport is `"stdio"`. |
 | **namespace** | `string` | **REQUIRED**. Unique identifier for this exposed MCP server. |
 | **description** | `string` | *Recommended*. A meaningful description of the MCP server's purpose. Sent as server instructions during MCP initialization. |
+| **authentication** | `Authentication` | Authentication required on incoming MCP requests. Applied at the transport level; all tools, resources, and prompts under this adapter are protected. Supports all schemes described in [3.16 Authentication Object](#316-authentication-object). |
 | **tools** | `McpTool[]` | **REQUIRED**. List of MCP tools exposed by this server (minimum 1). |
 | **resources** | `McpResource[]` | List of MCP resources exposed by this server. Resources provide data that agents can read. Optional (minimum 1 entry when present). |
 | **prompts** | `McpPrompt[]` | List of MCP prompt templates exposed by this server. Prompts provide reusable, parameterized message templates for AI agents. Optional (minimum 1 entry when present). |
@@ -317,6 +484,7 @@ MCP Server exposition configuration. Exposes capability operations as MCP tools,
 - When `transport` is `"stdio"`, the `port` field MUST NOT be present.
 - When present, the `resources` array MUST contain at least one entry.
 - When present, the `prompts` array MUST contain at least one entry.
+- When `authentication` is present, all MCP endpoints (tools, resources, and prompts) are protected at the transport level. Supports `basic`, `apikey`, `bearer`, `digest`, and `oauth2` schemes. Use `oauth2` for standards-compliant MCP authorization servers.
 - No additional properties are allowed.
 
 **MCP Initialize Capabilities:**
@@ -333,17 +501,18 @@ Capability groups not declared in the configuration are omitted from the `initia
 
 An MCP tool definition. Each tool maps to one or more consumed HTTP operations, similar to ExposedOperation but adapted for the MCP protocol (no HTTP method, tool-oriented input schema).
 
-> The McpTool supports the same two modes as ExposedOperation: **simple** (direct `call` + `with`) and **orchestrated** (multi-step with `steps` + `mappings`).
+> The McpTool supports the same two modes as ExposedOperation: **simple** (direct `call` + `with`) and **orchestrated** (multi-step with `steps` + `mappings`). Additionally, a tool can use **`ref`** to reference an aggregate function, inheriting its fields.
 > 
 
 **Fixed Fields:**
 
 | Field Name | Type | Description |
 | --- | --- | --- |
-| **name** | `string` | **REQUIRED**. Technical name for the tool. Used as the MCP tool name. MUST match pattern `^[a-zA-Z0-9-]+$`. |
+| **name** | `string` | Technical name for the tool. Used as the MCP tool name. MUST match pattern `^[a-zA-Z0-9-]+$`. **REQUIRED** unless `ref` is used (inherited from function). |
 | **label** | `string` | Human-readable display name for the tool. Mapped to MCP `title` in protocol responses. |
-| **description** | `string` | **REQUIRED**. A meaningful description of the tool. Essential for agent discovery. |
-| **hints** | `McpToolHints` | Optional behavioral hints for MCP clients. Mapped to `ToolAnnotations` in the MCP protocol. See [3.5.5.1 McpToolHints Object](#3551-mctoolhints-object). |
+| **description** | `string` | A meaningful description of the tool. Essential for agent discovery. **REQUIRED** unless `ref` is used (inherited from function). |
+| **ref** | `string` | Reference to an aggregate function. Format: `{aggregate-namespace}.{function-name}`. Inherited fields are merged; explicit fields override. See [3.4.5 Aggregate Object](#345-aggregate-object). |
+| **hints** | `McpToolHints` | Optional behavioral hints for MCP clients. Mapped to `ToolAnnotations` in the MCP protocol. When `ref` is used, hints are automatically derived from the function's `semantics`; explicit values override derived ones. See [3.5.5.1 McpToolHints Object](#3551-mctoolhints-object). |
 | **inputParameters** | `McpToolInputParameter[]` | Tool input parameters. These become the MCP tool's input schema (JSON Schema). |
 | **call** | `string` | **Simple mode only**. Reference to a consumed operation. Format: `{namespace}.{operationId}`. MUST match pattern `^[a-zA-Z0-9-]+\.[a-zA-Z0-9-]+$`. |
 | **with** | `WithInjector` | **Simple mode only**. Parameter injection for the called operation. |
@@ -368,10 +537,18 @@ An MCP tool definition. Each tool maps to one or more consumed HTTP operations, 
 - `outputParameters` are `OrchestratedOutputParameter[]`
 - `call` and `with` MUST NOT be present
 
+**Ref mode** — reference to an aggregate function:
+
+- `ref` is **REQUIRED**
+- All other fields are optional — inherited from the referenced function
+- Explicit fields override inherited ones (field-level merge)
+- `hints` are automatically derived from the function's `semantics` (see [3.4.5.3](#3453-semantics-to-hints-derivation))
+
 **Rules:**
 
-- Both `name` and `description` are mandatory.
-- Exactly one of the two modes MUST be used (simple or orchestrated).
+- Exactly one mode MUST be used: simple (`call`), orchestrated (`steps`), or ref (`ref`).
+- In simple and orchestrated modes, `name` and `description` are mandatory.
+- In ref mode, `name` and `description` are optional (inherited from the function).
 - In simple mode, `call` MUST follow the format `{namespace}.{operationId}` and reference a valid consumed operation.
 - In orchestrated mode, the `steps` array MUST contain at least one entry.
 - Input parameters are accessed via namespace-qualified references of the form `{mcpNamespace}.{paramName}`.
@@ -722,13 +899,183 @@ skills:
 
 ---
 
-#### 3.5.10 Address Validation Patterns
+#### 3.5.10 Control Expose
+
+Control adapter — a built-in management plane for health checks, metrics, traces, and runtime diagnostics. Unlike business adapters, the control port does not expose user-defined resources or operations. All endpoints are engine-provided.
+
+> New in schema v1.0.0-alpha1.
+
+**Fixed Fields:**
+
+| Field Name | Type | Description |
+| --- | --- | --- |
+| **type** | `string` | **REQUIRED**. MUST be `"control"`. |
+| **address** | `string` | Bind address for the control port. Defaults to `localhost` for security. |
+| **port** | `integer` | **REQUIRED**. TCP port for the control adapter (1–65535). |
+| **authentication** | `Authentication` | Optional authentication for the control port. Reuses the same Authentication model as business adapters. |
+| **management** | `ControlManagementSpec` | Toggle individual management endpoint groups. |
+| **observability** | `ObservabilitySpec` | Spec-driven observability configuration. Controls distributed tracing, metrics collection, and their local exposure on the control port. See [3.5.11 Observability Objects](#3511-observability-objects). |
+
+**Rules:**
+
+- The `type` field MUST be `"control"`.
+- The `port` field is mandatory.
+- At most **one** `type: "control"` adapter is allowed per capability.
+- The control port MUST NOT share a port number with any business adapter (`rest`, `mcp`, `skill`).
+- The `address` field defaults to `localhost`. Binding to a non-localhost address exposes management endpoints to the network — use authentication when doing so.
+- No additional properties are allowed.
+
+#### ControlManagementSpec Object
+
+Toggles individual control port management endpoint groups. Does not include OTel-dependent endpoints (metrics, traces) — those are configured under observability.
+
+**Fixed Fields:**
+
+| Field Name | Type | Description |
+| --- | --- | --- |
+| **health** | `boolean` | Enable `/health/live` and `/health/ready` endpoints. Default: `true`. |
+| **info** | `boolean` | Enable `/status` and `/config` endpoints. Default: `false`. |
+| **reload** | `boolean` | Enable `POST /config/reload`. Default: `false`. |
+| **validate** | `boolean` | Enable `POST /config/validate` (dry-run validation). Default: `false`. |
+| **logs** | `boolean` or `ControlLogsEndpointSpec` | Configure `/logs` endpoints. Accepts `true` (enable all with defaults), `false`/omitted (disable all), or an object for advanced configuration. Default: `false`. |
+| **scripting** | `ScriptingManagementSpec` | Configure scripting governance: defaults, timeouts, statement limits, and allowed languages for inline script steps. Enables the `/scripting` endpoint. |
+
+**Rules:**
+
+- No additional properties are allowed.
+
+#### ScriptingManagementSpec Object
+
+Governs inline script step execution. When present on the control adapter, the `/scripting` GET/PUT endpoint is activated for runtime management.
+
+**Fixed Fields:**
+
+| Field Name | Type | Description |
+| --- | --- | --- |
+| **enabled** | `boolean` | Enable or disable all script step execution. Default: `true`. |
+| **defaultLocation** | `string` | Default `file:///` URI for script files. Used when a script step omits `location`. MUST match pattern `^file:///`. |
+| **defaultLanguage** | `string` | Default language identifier. One of: `"javascript"`, `"python"`, `"groovy"`. Used when a script step omits `language`. |
+| **timeout** | `integer` | Maximum script execution time in milliseconds. Default: `60000`. |
+| **statementLimit** | `integer` | Maximum number of statements per script execution (JavaScript and Python only; Groovy scripts are not subject to this limit). Default: `100000`. |
+| **allowedLanguages** | `string[]` | Restrict which languages script steps may use. Each entry must be one of `"javascript"`, `"python"`, `"groovy"`. If omitted, all three languages are allowed. |
+
+**Rules:**
+
+- All fields are optional.
+- `defaultLocation` MUST be a `file:///` URI when present.
+- `allowedLanguages` entries MUST be valid language identifiers.
+- No additional properties are allowed.
+
+#### ControlLogsEndpointSpec Object
+
+Advanced configuration for `/logs` endpoints (log level control and SSE streaming). Used when `logs` is an object.
+
+| Field Name | Type | Description |
+| --- | --- | --- |
+| **level-control** | `boolean` | Enable `/logs` and `/logs/{logger}` endpoints for live log level control. Default: `true` (enabled when the object form is used). |
+| **stream** | `boolean` | Enable `/logs/stream` SSE endpoint. Default: `false`. |
+| **max-subscribers** | `integer` | Maximum concurrent SSE subscribers for log streaming (1–20). Default: `5`. |
+
+**Shorthand expansion:**
+
+- `logs: true` is equivalent to `logs: { level-control: true, stream: true, max-subscribers: 5 }`
+- `logs: false` (or omitted) is equivalent to `logs: { level-control: false, stream: false }`
+
+**Control Expose Example:**
+
+```yaml
+- type: control
+  port: 9090
+  management:
+    info: true
+    logs: true
+  observability:
+    traces:
+      local:
+        buffer-size: 200
+```
+
+---
+
+#### 3.5.11 Observability Objects
+
+Spec-driven observability configuration. Controls distributed tracing, metrics collection, and their local exposure on the control port via OpenTelemetry. All fields are optional — defaults to OTel environment variables when not specified.
+
+> New in schema v1.0.0-alpha2.
+
+##### ObservabilitySpec
+
+| Field Name | Type | Description |
+| --- | --- | --- |
+| **enabled** | `boolean` | Enable or disable observability. Default: `true`. |
+| **metrics** | `ObservabilityMetricsSpec` | Metrics collection and local exposure configuration. |
+| **traces** | `ObservabilityTracesSpec` | Trace sampling, propagation, and local exposure configuration. |
+| **exporters** | `ObservabilityExportersSpec` | Exporter configuration container. |
+
+##### ObservabilityMetricsSpec
+
+| Field Name | Type | Description |
+| --- | --- | --- |
+| **local** | `ObservabilityLocalEndpointSpec` | Controls the `/metrics` Prometheus scrape endpoint on the control port. Default: enabled. |
+
+##### ObservabilityTracesSpec
+
+| Field Name | Type | Description |
+| --- | --- | --- |
+| **sampling** | `number` | Trace sampling rate. `1.0` = sample all, `0.1` = sample 10%. Range: 0–1. Default: `1.0`. |
+| **propagation** | `string` | Context propagation format for outgoing HTTP calls. One of: `"w3c"`, `"b3"`. Default: `"w3c"`. |
+| **local** | `ObservabilityTracesLocalSpec` | Controls the `/traces` endpoint on the control port. |
+
+##### ObservabilityLocalEndpointSpec
+
+| Field Name | Type | Description |
+| --- | --- | --- |
+| **enabled** | `boolean` | Enable or disable the local endpoint. Default: `true`. |
+
+##### ObservabilityTracesLocalSpec
+
+| Field Name | Type | Description |
+| --- | --- | --- |
+| **enabled** | `boolean` | Enable the `/traces` endpoint. Default: `true`. |
+| **buffer-size** | `integer` | Maximum number of completed trace summaries to retain in the ring buffer (10–10000). Default: `100`. |
+
+##### ObservabilityExportersSpec
+
+| Field Name | Type | Description |
+| --- | --- | --- |
+| **otlp** | `ObservabilityOtlpExporterSpec` | OTLP exporter endpoint configuration. |
+
+##### ObservabilityOtlpExporterSpec
+
+| Field Name | Type | Description |
+| --- | --- | --- |
+| **endpoint** | `string` | **REQUIRED**. OTLP exporter endpoint. Supports Mustache expressions for binds (e.g. `{{otel_endpoint}}`). |
+
+**Observability Example:**
+
+```yaml
+capability:
+  exposes:
+    - type: control
+      port: 9090
+      observability:
+        traces:
+          sampling: 1.0
+          propagation: w3c
+        exporters:
+          otlp:
+            endpoint: "{{otel_endpoint}}"
+```
+
+---
+
+#### 3.5.12 Address Validation Patterns
 
 - **Hostname**: `^([a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)(\\.[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$`
 - **IPv4**: `^((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$`
 - **IPv6**: `^([0-9a-fA-F]{0,4}:){2,7}[0-9a-fA-F]{0,4}$`
 
-#### 3.5.11 Exposes Object Examples
+#### 3.5.13 Exposes Object Examples
 
 **REST Expose with operations:**
 
@@ -976,23 +1323,26 @@ outputParameters:
 
 ---
 
-### 3.9 ExposedOperation Object
+### 3.9 Exposes Object
 
 Describes an operation exposed on an exposed resource.
 
-> Update (schema v0.5): ExposedOperation now supports two modes via `oneOf` — **simple** (direct call with mapped output) and **orchestrated** (multi-step with named operation). The `call` and `with` fields are new. The `name` and `steps` fields are only required in orchestrated mode.
+> Update (schema v0.5): ExposesObject now supports two modes via `oneOf` — **simple** (direct call with mapped output) and **orchestrated** (multi-step with named operation). The `call` and `with` fields are new. The `name` and `steps` fields are only required in orchestrated mode.
+>
+> Update (schema v1.0.0-alpha1): A third **ref mode** allows referencing an aggregate function, inheriting its fields. See [3.4.5 Aggregate Object](#345-aggregate-object).
 > 
 
 #### 3.9.1 Fixed Fields
 
-All fields available on ExposedOperation:
+All fields available on ExposesObject:
 
 | Field Name | Type | Description |
 | --- | --- | --- |
 | **method** | `string` | **REQUIRED**. HTTP method. One of: `GET`, `POST`, `PUT`, `PATCH`, `DELETE`. |
-| **name** | `string` | Technical name for the operation (pattern `^[a-zA-Z0-9-]+$`). **REQUIRED in orchestrated mode only.** |
+| **name** | `string` | Technical name for the operation (pattern `^[a-zA-Z0-9-]+$`). **REQUIRED in orchestrated mode.** Optional when `ref` is used (inherited from function). |
 | **label** | `string` | Display name for the operation (likely used in UIs). |
-| **description** | `string` | A longer description of the operation. Useful for agent discovery and documentation. |
+| **description** | `string` | A longer description of the operation. Useful for agent discovery and documentation. Optional when `ref` is used (inherited from function). |
+| **ref** | `string` | Reference to an aggregate function. Format: `{aggregate-namespace}.{function-name}`. Inherited fields are merged; explicit fields override. See [3.4.5 Aggregate Object](#345-aggregate-object). |
 | **inputParameters** | `ExposedInputParameter[]` | Input parameters attached to the operation. |
 | **call** | `string` | **Simple mode only**. Direct reference to a consumed operation. Format: `{namespace}.{operationId}`. MUST match pattern `^[a-zA-Z0-9-]+\.[a-zA-Z0-9-]+$`. |
 | **with** | `WithInjector` | **Simple mode only**. Parameter injection for the called operation. |
@@ -1019,14 +1369,23 @@ All fields available on ExposedOperation:
 - `outputParameters` are `OrchestratedOutputParameter[]` (name + type)
 - `call` and `with` MUST NOT be present
 
+**Ref mode** — reference to an aggregate function:
+
+- `ref` is **REQUIRED**
+- `method` is still **REQUIRED** (transport-specific)
+- All other fields are optional — inherited from the referenced function
+- Explicit fields override inherited ones (field-level merge)
+- REST-specific fields like `inputParameters` with `in` location can be added to specialize the function for HTTP
+
 #### 3.9.3 Rules
 
-- Exactly one of the two modes MUST be used (simple or orchestrated).
+- Exactly one of the three modes MUST be used (simple, orchestrated, or ref).
 - In simple mode, `call` MUST follow the format `{namespace}.{operationId}` and reference a valid consumed operation.
 - In orchestrated mode, the `steps` array MUST contain at least one entry. Each step references a consumed operation using `{namespace}.{operationName}`.
+- In ref mode, `ref` MUST resolve to an existing aggregate function at capability load time.
 - The `method` field is always required regardless of mode.
 
-#### 3.9.4 ExposedOperation Object Examples
+#### 3.9.4 ExposesObject Examples
 
 **Simple mode (direct call):**
 
@@ -1295,24 +1654,25 @@ outputParameters:
 
 #### 3.12.2 MappedOutputParameter Object
 
-Used in **simple mode** exposed operations. Maps a value from the consumed response using `type` and `mapping`.
+Used in **simple mode** exposed operations. Maps a value from the consumed response using `type` and `mapping`, or provides a static value using `type` and `value`.
 
 **Fixed Fields:**
 
 | Field Name | Type | Description |
 | --- | --- | --- |
 | **type** | `string` | **REQUIRED**. Data type. One of: `string`, `number`, `boolean`, `object`, `array`. |
-| **mapping** | `string` | `object` | **REQUIRED**. For scalar types (`string`, `number`, `boolean`): a JsonPath string. For `object`: an object with `properties` (recursive MappedOutputParameter map). For `array`: an object with `items` (recursive MappedOutputParameter). |
+| **mapping** | `string` \| `object` | **Conditionally required**. JsonPath expression (scalar types) or recursive structure (`object`/`array`). Required unless `value` is provided. |
+| **value** | `string` | **Conditionally required**. Static value or Mustache template injected at runtime. Required unless `mapping` is provided. Supports `{{paramName}}` placeholders resolved against input parameters. Used for mock responses and prototyping without a `consumes` block. |
 
 **Subtypes by type:**
 
-- **`string`**, **`number`**, **`boolean`**: `mapping` is a JSONPath string (e.g. `$.login`)
+- **`string`**, **`number`**, **`boolean`**: `mapping` is a JSONPath string (e.g. `$.login`), or `value` is a static string or Mustache template (e.g. `"Hello, {{name}}!"`)
 - **`object`**: `mapping` is `{ properties: { key: MappedOutputParameter, ... } }` — recursive
 - **`array`**: `mapping` is `{ items: MappedOutputParameter }` — recursive
 
 **Rules:**
 
-- Both `type` and `mapping` are mandatory.
+- `type` is mandatory. Either `mapping` or `value` must be provided, but not both.
 - No additional properties are allowed.
 
 **MappedOutputParameter Examples:**
@@ -1324,6 +1684,16 @@ outputParameters:
     mapping: $.login
   - type: number
     mapping: $.id
+
+# Static value (mock / prototyping)
+outputParameters:
+  - type: string
+    value: "Hello, World!"
+
+# Dynamic value using Mustache template
+outputParameters:
+  - type: string
+    value: "Hello, {{name}}!"
 
 # Object mapping (recursive)
 outputParameters:
@@ -1426,9 +1796,9 @@ Example, if you consider the following JSON response :
 
 ### 3.13 OperationStep Object
 
-Describes a single step in an orchestrated operation. `OperationStep` is a `oneOf` between two subtypes: **OperationStepCall** and **OperationStepLookup**, both sharing a common **OperationStepBase**.
+Describes a single step in an orchestrated operation. `OperationStep` is a `oneOf` between three subtypes: **OperationStepCall**, **OperationStepLookup**, and **OperationStepScript**, all sharing a common **OperationStepBase**.
 
-> Update (schema v0.5): OperationStep is now a discriminated union (`oneOf`) with a required `type` field (`"call"` or `"lookup"`) and a required `name` field. `OperationStepCall` uses `with` (WithInjector) instead of `inputParameters`. `OperationStepLookup` is entirely new.
+> Update (schema v0.5): OperationStep is now a discriminated union (`oneOf`) with a required `type` field (`"call"`, `"lookup"`, or `"script"`) and a required `name` field. `OperationStepCall` uses `with` (WithInjector) instead of `inputParameters`. `OperationStepLookup` is entirely new.
 > 
 
 #### 3.13.1 OperationStepBase (shared fields)
@@ -1437,7 +1807,7 @@ All operation steps share these base fields:
 
 | Field Name | Type | Description |
 | --- | --- | --- |
-| **type** | `string` | **REQUIRED**. Step type discriminator. One of: `"call"`, `"lookup"`. |
+| **type** | `string` | **REQUIRED**. Step type discriminator. One of: `"call"`, `"lookup"`, `"script"`. |
 | **name** | `string` | **REQUIRED**. Technical name for the step (pattern `^[a-zA-Z0-9-]+$`). Used as namespace for referencing step outputs in mappings and expressions. |
 
 #### 3.13.2 OperationStepCall
@@ -1484,7 +1854,33 @@ Performs a lookup against the output of a previous call step, matching values an
 - The `index` value MUST reference the `name` of a previous `call` step in the same orchestration.
 - No additional properties are allowed.
 
-#### 3.13.4 Call Reference Resolution
+#### 3.13.4 OperationStepScript
+
+Executes a sandboxed script file to transform, filter, or aggregate data between API calls. Supports JavaScript, Python, and Groovy.
+
+**Fixed Fields** (in addition to base):
+
+| Field Name | Type | Description |
+| --- | --- | --- |
+| **type** | `string` | **REQUIRED**. MUST be `"script"`. |
+| **name** | `string` | **REQUIRED**. Step name (from base). |
+| **language** | `string` | GraalVM language identifier. One of: `"javascript"`, `"python"`, `"groovy"`. Optional when `management.scripting.defaultLanguage` is set on the Control Port. |
+| **location** | `string` | `file:///` URI pointing to the scripts directory. Optional when `management.scripting.defaultLocation` is set on the Control Port. MUST match pattern `^file:///`. |
+| **file** | `string` | **REQUIRED**. Relative path to the main script file within the `location` directory. The script must assign to the `result` variable to produce output. Path segments must match `[a-zA-Z0-9._-]+`. |
+| **dependencies** | `string[]` | Relative paths to dependent script files within the `location` directory, pre-evaluated in order before the main script. Each can define helper functions, constants, or shared logic. Minimum 1 entry if present. |
+| **with** | `WithInjector` | Parameter injection — keys are bound as script variables alongside previous step results. |
+
+**Rules:**
+
+- `type`, `name`, and `file` are mandatory.
+- `language` is optional only when `management.scripting.defaultLanguage` is configured on the Control Port; otherwise it is effectively required at runtime.
+- `location` is optional only when `management.scripting.defaultLocation` is configured on the Control Port; otherwise it is effectively required at runtime.
+- The Spectral rule `naftiko-script-defaults-required` validates that omitted `language`/`location` fields have corresponding Control Port defaults.
+- Previous step results are bound as variables using the step name (camelCased).
+- The script MUST assign to the `result` variable to produce output.
+- No additional properties are allowed.
+
+#### 3.13.5 Call Reference Resolution
 
 The `call` value on an `OperationStepCall` is resolved as follows:
 
@@ -1493,7 +1889,7 @@ The `call` value on an `OperationStepCall` is resolved as follows:
 3. Within that consumes entry's resources, find the operation with matching `name` field
 4. Execute that operation as part of the orchestration sequence
 
-#### 3.13.5 OperationStep Object Examples
+#### 3.13.6 OperationStep Object Examples
 
 **Call step with parameter injection:**
 
@@ -1543,6 +1939,39 @@ steps:
     call: slack.post-message
     with:
       text: sample.title
+```
+
+**Script step (transform data with JavaScript):**
+
+```yaml
+steps:
+  - type: call
+    name: fetch-readings
+    call: sensors.get-readings
+    with:
+      device-id: "{{device-id}}"
+  - type: script
+    name: analyze
+    language: javascript
+    location: "file:///app/capabilities/scripts"
+    file: "analyze-readings.js"
+    dependencies:
+      - "lib/math-utils.js"
+```
+
+**Script step with Control Port defaults (language and location omitted):**
+
+```yaml
+# Requires management.scripting.defaultLanguage and defaultLocation on the Control Port
+steps:
+  - type: call
+    name: list-members
+    call: github.list-org-members
+    with:
+      org: "{{org}}"
+  - type: script
+    name: filter-active
+    file: "filter-active.js"
 ```
 
 ---
@@ -2266,7 +2695,7 @@ capability:
                 - type: "lookup"
                   name: "find-member"
                   index: "list-members"
-                  match: "email"
+                  match: "login"
                   lookupValue: "team.email"
                   outputParameters:
                     - "fullName"

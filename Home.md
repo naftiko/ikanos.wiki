@@ -37,6 +37,16 @@ Here are additional documents to learn more:
 - :telescope: [Roadmap](https://github.com/naftiko/framework/wiki/Roadmap)
 - :nut_and_bolt: [Contribute](https://github.com/naftiko/framework/blob/main/CONTRIBUTING.md)
 
+***
+
+Naftiko Framework is part of [Naftiko Fleet (Community Edition)](https://github.com/naftiko/fleet), which adds free complementary tools:
+
+| Tool | What it does |
+|---|---|
+| [Naftiko Extension for VS Code](https://github.com/naftiko/fleet/wiki/Naftiko-Extension-for-VS-Code) | Inline structure and rules validation while editing `.naftiko.yaml` files |
+| [Naftiko Templates for Backstage](https://github.com/naftiko/fleet/wiki/Naftiko-Templates-for-Backstage) | Scaffold and catalog capabilities from CNCF Backstage |
+| Naftiko Operator for Kubernetes | Deploy and operate capabilities on Kubernetes *(coming soon)* |
+
 Please join the community of users and contributors in [this GitHub Discussion forum!](https://github.com/orgs/naftiko/discussions).
 
 <img src="https://naftiko.github.io/docs/images/navi/navi_hello.svg" width="50">

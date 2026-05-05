@@ -1,6 +1,6 @@
 # Naftiko Specification - Rules
 
-Version: v1.0.0-alpha1
+Version: v1.0.0-alpha2
 Category: Tooling  
 Last updated: March 2026
 
@@ -17,6 +17,7 @@ Last updated: March 2026
   - [1. Structure & Consistency](#1-structure--consistency)
   - [2. Quality & Discoverability](#2-quality--discoverability)
   - [3. Security](#3-security)
+  - [4. Control Port](#4-control-port)
 - [Rule Lineage Table](#rule-lineage-table)
 
 ---
@@ -30,7 +31,7 @@ It is intentionally **complementary** to the JSON Schema, not a duplicate of it:
 - JSON Schema enforces structural validity and required fields.
 - Spectral enforces cross-object consistency, style hygiene, and security hygiene.
 
-The current ruleset supports both document shapes allowed by Naftiko v1.0.0-alpha1:
+The current ruleset supports both document shapes allowed by Naftiko v1.0.0-alpha2:
 
 1. Full capability documents (`naftiko` + `capability`, optionally root `consumes`)
 2. Shared consumes documents (`naftiko` + root `consumes`, without `capability`)
@@ -200,6 +201,36 @@ These rules reduce injection risk in rendered documentation/UIs.
 
 ---
 
+### 4. Control Port
+
+These rules validate the control adapter configuration for safety and consistency.
+
+#### `naftiko-control-port-singleton-and-unique`
+
+- Severity: `error`
+- Scope: `capability.exposes`
+- Purpose: at most one `type: control` adapter is allowed per capability, and its port MUST NOT collide with any business adapter port (`rest`, `mcp`, `skill`).
+
+#### `naftiko-control-address-localhost-warning`
+
+- Severity: `warn`
+- Scope: `capability.exposes[?(@.type == 'control')].address`
+- Purpose: the control adapter `address` should be `localhost` or `127.0.0.1` for security. Binding to a non-localhost address exposes management endpoints to the network.
+
+---
+
+### 5. Scripting
+
+These rules validate inline script step configuration for completeness.
+
+#### `naftiko-script-defaults-required`
+
+- Severity: `error`
+- Scope: `capability.exposes` (cross-object: script steps + control adapter)
+- Purpose: script steps that omit `language` or `location` MUST have corresponding defaults (`management.scripting.defaultLanguage`, `management.scripting.defaultLocation`) configured on the Control Port. Without defaults, the engine cannot determine the script language or file location at runtime. This rule uses a custom function (`script-defaults-required.js`) that inspects all script steps across all adapters and validates against the control adapter's scripting configuration.
+
+---
+
 ## Rule Lineage Table
 
 | Naftiko Rule | Severity | Inspired By |
@@ -218,6 +249,9 @@ These rules reduce injection risk in rendered documentation/UIs.
 | `naftiko-no-script-tags-in-markdown` | error | `no-script-tags-in-markdown`, `arazzo-no-script-tags-in-markdown` |
 | `naftiko-no-eval-in-markdown` | error | `no-eval-in-markdown` |
 | `naftiko-baseuri-not-example` | warn | `oas2-host-not-example`, `oas3-server-not-example.com` |
+| `naftiko-control-port-singleton-and-unique` | error | — (Naftiko-specific) |
+| `naftiko-control-address-localhost-warning` | warn | — (Naftiko-specific) |
+| `naftiko-script-defaults-required` | error | — (Naftiko-specific) |
 
 ---
 

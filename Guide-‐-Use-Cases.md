@@ -23,7 +23,7 @@ How Naftiko achieves this technically:
   - [x] REST resource exposure for conventional clients
 - [x] Output shaping with typed parameters and JSONPath mapping
   - [x] Nested object and array output parameters
-  - [x] Const values for computed fields
+  - [x] Static values for computed fields
 - [x] Externalized secrets via `binds` (file, vault, environment)
 
 ## 2. Rightsize AI context
@@ -45,7 +45,7 @@ How Naftiko achieves this technically:
   - [x] MCP for Standard IO (for local MCP clients)
 - [x] Output shaping with typed parameters and JSONPath mapping
   - [x] Fine-grained field selection and nested object mapping
-  - [x] Const values to inject static context
+  - [x] Static values to inject context
 - [x] Typed MCP tool input parameters with descriptions
   - [x] Required/optional parameter declarations for agent discovery
 
@@ -56,6 +56,7 @@ Wrap a current API as a capability to make it easier to discover, reuse, and con
 How Naftiko achieves this technically:
 - Model the legacy/existing API once in `consumes.resources.operations` with explicit methods, paths, parameters, and body formats.
 - Add a stable capability namespace and expose curated resource paths/tools that are easier to consume than vendor-native endpoints.
+- Reshape not just data but also operation semantics: declare `semantics` (safe, idempotent, cacheable) on aggregate functions so the engine derives correct HTTP methods for REST adapters and `hints` for MCP tools automatically.
 - Enforce schema-based validation (`capability-schema.json`) so the elevated contract remains consistent and machine-checkable.
 
 ![Elevate existing APIs](https://naftiko.github.io/docs/images/technology/use_case_api_reusability_elevate_existing_apis.png)
@@ -68,6 +69,9 @@ How Naftiko achieves this technically:
   - [x] Focus on source APIs with JSON payloads
   - [x] Change HTTP methods to expose proper semantics
     - E.g. Adapt read-only POST queries into cacheable GET queries
+  - [x] Reshape operation semantics via `aggregates`
+    - Declare safe, idempotent, cacheable on domain functions
+    - Engine derives REST methods and MCP tool `hints` automatically
   - [x] Convert XML, Avro, CSV, TSV, PSV, HTML, Markdown payloads to JSON
 - [x] Schema-based validation with Spectral rules
   - [x] Namespace uniqueness, path conventions, and security checks
@@ -183,7 +187,8 @@ How Naftiko achieves this technically:
   - [x] MCP for Streaming HTTP (for remote MCP clients)
   - [x] MCP for Standard IO (for local MCP clients)
 - [x] Mock mode for MCP tools
-  - [x] Static const-valued outputs without consuming an API
+  - [x] Static value outputs without consuming an API
+  - [x] Dynamic mock values using Mustache templates from input parameters
 - [x] Multi-step orchestration wired to consumed operations
   - [x] Call and lookup steps with cross-step output bridging
 
@@ -210,3 +215,81 @@ How Naftiko achieves this technically:
   - [x] JSON, XML, form URL encoded, multipart form
 - [x] Incremental adapter addition (REST, MCP, or Skill)
   - [x] Skill server exposure with agent-compatible metadata
+
+## 10. Interoperate with OpenAPI
+
+Bridge existing OpenAPI ecosystems with Naftiko capabilities: import OAS documents to bootstrap consumption adapters, and export REST adapters as standard OpenAPI specifications.
+
+How Naftiko achieves this technically:
+- Import an OpenAPI 3.0 or 3.1 document (or a Swagger 2.0 document, which is auto-converted) with `naftiko import openapi`, generating a ready-to-use `consumes` HTTP adapter with authentication, operations, input parameters, and output parameters pre-filled.
+- Export a REST `exposes` adapter with `naftiko export openapi`, producing a standards-compliant OAS document that can be shared with API gateways, developer portals, and documentation tools.
+- Use `--adapter <namespace>` to target a specific REST adapter when the capability exposes more than one.
+
+#### Key features
+- [x] OpenAPI import into Naftiko `consumes` adapter
+  - [x] Swagger 2.0 support (auto-converted to OAS 3.0)
+  - [x] OAS 3.0 and 3.1 support
+  - [x] Authentication mapping (bearer, basic, API key, digest)
+  - [x] Automatic namespace derivation from API title
+  - [x] Operation grouping by tag into separate resources
+  - [x] Input parameter conversion (query, header, path, cookie, body)
+  - [x] Output parameter conversion (object, array, scalar, allOf, oneOf)
+- [x] OpenAPI export from Naftiko REST `exposes` adapter
+  - [x] OAS 3.0 and 3.1 output via `--spec-version`
+  - [x] YAML and JSON output formats
+  - [x] Multi-adapter selection with `--adapter`
+  - [x] Security scheme generation from consumed authentication
+- [x] Round-trip fidelity
+  - [x] Import → export preserves structure and semantics
+
+## 11. Monitor and debug capabilities
+
+Observe capability behavior in real time with built-in metrics, distributed traces, and health checks — configured entirely from the spec.
+
+How Naftiko achieves this technically:
+- Add a `type: control` adapter in `capability.exposes` to expose a management plane with health, metrics, traces, and diagnostic endpoints on a dedicated port.
+- Configure `capability.observability` to enable OpenTelemetry-based distributed tracing and RED metrics (Rate, Errors, Duration) with configurable sampling and OTLP export.
+- Scrape Prometheus-format metrics from the control port's `/metrics` endpoint and inspect recent traces via `/traces` — no additional infrastructure code required.
+
+#### Key features
+- [x] Built-in control port with configurable endpoints
+  - [x] Liveness and readiness health probes
+  - [x] Prometheus metrics scrape endpoint
+  - [x] Local trace inspection endpoint with ring buffer
+  - [x] Runtime status and configuration endpoints
+  - [x] Hot-reload and dry-run validation endpoints
+  - [x] Log level control and SSE log streaming
+- [x] OpenTelemetry observability from the spec
+  - [x] Distributed tracing with W3C and B3 propagation
+  - [x] Configurable sampling rate
+  - [x] OTLP exporter with Mustache-templated endpoint
+  - [x] RED metrics: request duration, step duration, HTTP client duration, error count
+- [x] Spec-driven configuration — no code required
+  - [x] Control port address, port, and authentication
+  - [x] Per-endpoint enable/disable toggles
+
+## 12. Transform data between API calls
+
+Reshape, filter, or aggregate data between consumed API calls using inline script steps — without building a separate microservice or writing Java code.
+
+How Naftiko achieves this technically:
+- Add `type: script` steps in orchestrated operations to transform data between `call` steps using JavaScript, Python, or Groovy.
+- Scripts run in sandboxed environments (GraalVM for JS/Python, SecureASTCustomizer for Groovy) with no filesystem or network access.
+- Previous step results are bound as variables; scripts assign to `result` to produce output for subsequent steps or mappings.
+- Govern execution centrally via the Control Port's `management.scripting` block — set defaults, timeouts, statement limits, and allowed languages.
+
+#### Key features
+- [x] Inline script steps in orchestrated operations
+  - [x] JavaScript execution via GraalVM Truffle
+  - [x] Python execution via GraalVM Truffle
+  - [x] Groovy execution via GroovyShell
+  - [x] Script dependencies (shared helpers, libraries)
+  - [x] `with` injection for input parameter binding
+- [x] Security and governance
+  - [x] Sandboxed execution — no I/O, no network, no system access
+  - [x] Configurable statement limits and timeouts
+  - [x] Allowed languages restriction
+  - [x] Control Port `/scripting` endpoint for runtime management
+  - [x] CLI `naftiko scripting` command for governance
+- [x] Linting support
+  - [x] Spectral rule `naftiko-script-defaults-required` validates Control Port defaults

@@ -24,6 +24,13 @@ You don't need to write Java or other code unless you want to extend the framewo
 ### Q: Is Naftiko a code generator or a runtime engine?
 **A:** It's a **runtime engine**. The Naftiko Engine, provided as a Docker container, reads your YAML capability file at startup and immediately exposes HTTP or MCP interfaces. There's no compilation step - declare your capability, start the engine, and it works.
 
+### Q: Are there other tools that complement Naftiko Framework?
+**A:** Yes. Naftiko Framework is part of [Naftiko Fleet (Community Edition)](https://github.com/naftiko/fleet), which includes free complementary tools:
+
+- **[Naftiko Extension for VS Code](https://github.com/naftiko/fleet/wiki/Naftiko-Extension-for-VS-Code)** — Inline structure and rules validation while editing capability files (`.naftiko.yaml`)
+- **[Naftiko Templates for Backstage](https://github.com/naftiko/fleet/wiki/Naftiko-Templates-for-Backstage)** — Scaffold new capabilities and catalog them from CNCF Backstage
+- **Naftiko Operator for Kubernetes** — Deploy and operate capabilities on Kubernetes *(coming soon)*
+
 ---
 
 ## :rowboat: Installation & Setup
@@ -151,6 +158,76 @@ steps:
 
 ---
 
+## 🧱 Aggregates & Reuse (DDD-inspired)
+
+### Q: What are aggregates and why should I use them?
+**A:** Aggregates are **domain-centric building blocks** inspired by [Domain-Driven Design (DDD)](https://en.wikipedia.org/wiki/Domain-driven_design#Building_blocks). An aggregate groups reusable **functions** under a namespace that represents a coherent domain concept — similar to how a DDD Aggregate Root encapsulates a cluster of related entities.
+
+Use aggregates when:
+- The **same domain operation** (e.g., "get forecast") is exposed through multiple adapters (REST *and* MCP).
+- You want to maintain a **single source of truth** for function definitions (name, description, call chain, parameters).
+- You want **transport-neutral behavioral metadata** (semantics) that auto-maps to adapter-specific features.
+
+```yaml
+capability:
+  aggregates:
+    - label: Weather Forecast
+      namespace: forecast
+      functions:
+        - name: get-forecast
+          description: Retrieve weather forecast for a city
+          semantics:
+            safe: true
+            idempotent: true
+          call: weather-api.get-forecast
+          inputParameters:
+            - name: city
+              type: string
+              description: City name
+          outputParameters:
+            - type: object
+              mapping: $.forecast
+```
+
+### Q: How does `ref` work to reference an aggregate function?
+**A:** MCP tools and REST operations can reference an aggregate function using `ref: {namespace}.{function-name}`. The engine merges inherited fields from the function — you only specify what's different at the adapter level.
+
+```yaml
+exposes:
+  - type: mcp
+    tools:
+      - ref: forecast.get-forecast      # Inherits name, description, call, params
+      - ref: forecast.get-forecast       # Override description for MCP context
+        name: weather-lookup
+        description: Look up weather for a city (MCP-optimized)
+  - type: rest
+    resources:
+      - path: /forecast
+        operations:
+          - method: GET
+            ref: forecast.get-forecast   # Same function, REST adapter
+```
+
+**Merge rules:**
+- Explicit fields on the tool/operation **override** inherited fields from the function.
+- Fields not set on the tool/operation are **inherited** from the function.
+- `name` and `description` are optional when using `ref` — they default to the function's values.
+
+### Q: How do semantics map to MCP tool hints?
+**A:** Aggregate functions can declare transport-neutral **semantics** (`safe`, `idempotent`, `cacheable`). When exposed as MCP tools, the engine automatically derives [MCP tool hints](https://modelcontextprotocol.io/specification/2025-06-18/server/tools#tool-annotations):
+
+| Semantics | MCP Hint | Rule |
+|-----------|----------|------|
+| `safe: true` | `readOnly: true`, `destructive: false` | Safe operations don't modify state |
+| `safe: false` | `readOnly: false`, `destructive: true` | Unsafe operations may modify state |
+| `idempotent` | `idempotent` | Passed through directly |
+| `cacheable` | *(not mapped)* | No MCP equivalent |
+| *(not derived)* | `openWorld` | Must be set explicitly on the MCP tool |
+
+Explicit hints on the MCP tool **override** derived values, so you can fine-tune behavior per-tool.
+
+---
+
 ## 🔩 Configuration & Parameters
 
 ### Q: How do I inject input parameters into a consumed operation?
@@ -231,6 +308,36 @@ outputParameters:
 ```
 
 Mappings tell Naftiko how to wire step outputs to your final response.
+
+---
+
+## 🔄 OpenAPI Interoperability
+
+### Q: Can I bootstrap a capability from an existing OpenAPI specification?
+**A:** Yes. Use the CLI import command:
+```bash
+naftiko import openapi petstore.yaml
+naftiko import openapi petstore.yaml -o my-capability.yaml
+```
+This parses an OAS 3.0 or 3.1 document and generates a Naftiko capability YAML with a pre-filled `consumes` HTTP adapter — including authentication, resources, operations, input parameters, and output parameters.
+
+### Q: Can I export my REST adapter as an OpenAPI document?
+**A:** Yes. Use the CLI export command:
+```bash
+naftiko export openapi capability.yaml
+naftiko export openapi capability.yaml --spec-version 3.1 -f json
+```
+This reads a Naftiko capability and generates an OpenAPI document from its REST `exposes` adapter.
+
+### Q: Which OpenAPI versions are supported?
+**A:** OAS **3.0** and **3.1** are fully supported for both import and export. OAS 3.2 support is deferred until the upstream Java libraries (`swagger-parser`, `swagger-core`) add it.
+
+### Q: What if my capability has multiple REST adapters?
+**A:** Use the `--adapter` option to target a specific namespace:
+```bash
+naftiko export openapi capability.yaml --adapter public-api
+```
+When omitted, the first REST adapter found is exported.
 
 ---
 
@@ -446,7 +553,7 @@ exposes:
 MCP clients can then discover and use these resources dynamically.
 
 ### Q: Can I create MCP tools that return static mock data?
-**A:** Yes, starting in version 1.0.0 Alpha 2. Define `outputParameters` with `const` values and omit `call` and `steps`. The tool serves a fixed JSON response — no `consumes` block is needed:
+**A:** Yes, starting in version 1.0.0 Alpha 2. Define `outputParameters` with `value` fields and omit `call` and `steps`. The tool serves a fixed JSON response — no `consumes` block is needed. Values can be static strings or Mustache templates resolved against input parameters:
 
 ```yaml
 exposes:
@@ -465,10 +572,91 @@ exposes:
         outputParameters:
           - name: message
             type: string
-            const: "Hello, World!"
+            value: "Hello, {{name}}!"
 ```
 
 This mirrors the REST mock pattern (`no-adapter.yml`) and is useful for prototyping, demos, and contract-first development.
+
+---
+
+## ⚙️ Control Port & Observability
+
+### Q: What is the control port?
+**A:** The control port is a built-in management plane (`type: "control"` in `capability.exposes`). It provides engine-provided endpoints for health checks, Prometheus metrics, distributed traces, runtime status, configuration reload, log level control, and log streaming — without writing any code.
+
+### Q: How do I enable the control port?
+**A:** Add a control adapter to your capability's `exposes` array:
+
+```yaml
+capability:
+  exposes:
+    - type: control
+      port: 9090
+      management:
+        health: true
+      observability:
+        traces:
+          local:
+            buffer-size: 200
+```
+
+At most one control adapter is allowed per capability, and its port must not collide with any business adapter port.
+
+### Q: What endpoints does the control port provide?
+**A:**
+
+| Endpoint | Default | Description |
+|---|---|---|
+| `/health/live`, `/health/ready` | Enabled | Liveness and readiness probes |
+| `/metrics` | Enabled | Prometheus scrape endpoint (requires observability) |
+| `/traces` | Enabled | Recent trace summaries (requires observability) |
+| `/status`, `/config` | Disabled | Runtime status and loaded configuration |
+| `POST /config/reload` | Disabled | Hot-reload the capability |
+| `POST /config/validate` | Disabled | Dry-run validation |
+| `/logs` | Disabled | Log level control |
+| `/logs/stream` | Disabled | SSE log streaming |
+
+### Q: How do I enable OpenTelemetry observability?
+**A:** Add an `observability` block on the control adapter. Observability is enabled by default — you only need to set the fields you want to customize:
+
+```yaml
+capability:
+  exposes:
+    - type: control
+      port: 9090
+      observability:
+        traces:
+          sampling: 1.0
+          propagation: w3c
+        exporters:
+          otlp:
+            endpoint: "{{otel_endpoint}}"
+```
+
+This enables distributed tracing and RED metrics (Rate, Errors, Duration) for all capability operations. Metrics are exposed in Prometheus format on the control port's `/metrics` endpoint.
+
+### Q: What metrics does Naftiko expose?
+**A:** The engine emits three histogram metrics following the RED method:
+
+- `naftiko.request.duration.seconds` — end-to-end request duration by tool/operation name and status
+- `naftiko.step.duration.seconds` — individual orchestration step duration
+- `naftiko.http.client.duration.seconds` — outbound HTTP call duration by namespace, method, and status code
+
+A counter `naftiko.request.errors` tracks failed requests. All metrics are available in Prometheus text format on the control port's `/metrics` endpoint.
+
+### Q: How do I connect Prometheus and Grafana?
+**A:** Point Prometheus at the control port's `/metrics` endpoint:
+
+```yaml
+# prometheus.yml
+scrape_configs:
+  - job_name: naftiko
+    metrics_path: /metrics
+    static_configs:
+      - targets: ['localhost:9090']
+```
+
+A sample Grafana dashboard is provided in `demo/shared/observability/grafana-naftiko.json`.
 
 ---
 
