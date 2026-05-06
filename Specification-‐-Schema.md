@@ -2,7 +2,7 @@
 
 **Version:** v1.0.0-alpha2
 
-**Publication Date:** March 2026
+**Publication Date:** May 2026
 
 ## 1. Introduction
 
