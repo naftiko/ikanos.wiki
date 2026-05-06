@@ -50,10 +50,10 @@ You can use more complex capability files from [Tutorial - Part 1](https://githu
 Let's assume you downloaded [step-1-shipyard-first-capability.yml](https://raw.githubusercontent.com/naftiko/framework/refs/tags/v1.0.0-alpha1/src/main/resources/tutorial/step-1-shipyard-first-capability.yml) in your downloads folder. Then you should run:
 ```bash
 # For Linux and Mac
-docker run -p 8081:3001 -v ~/Downloads/step-1-shipyard-first-capability.yml:/app/test.capability.yaml ghcr.io/naftiko/naftiko-framework:v1.0.0-alpha2/app/test.capability.yaml
+docker run -p 8081:3001 -v ~/Downloads/step-1-shipyard-first-capability.yml:/app/test.capability.yaml ghcr.io/naftiko/naftiko-framework:v1.0.0-alpha2 /app/test.capability.yaml
 
 # For windows
-docker run -p 8081:3001 -v %USERPROFILE%/Downloads/step-1-shipyard-first-capability.yml:/app/test.capability.yaml ghcr.io/naftiko/naftiko-framework:v1.0.0-alpha2/app/test.capability.yaml
+docker run -p 8081:3001 -v %USERPROFILE%/Downloads/step-1-shipyard-first-capability.yml:/app/test.capability.yaml ghcr.io/naftiko/naftiko-framework:v1.0.0-alpha2 /app/test.capability.yaml
 ```
 Then you should be able to request your capability at http://localhost:8081 (the step-1-shipyard-first-capability.yml exposes an MCP tool adapter).
 
