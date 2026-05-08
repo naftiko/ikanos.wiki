@@ -27,7 +27,7 @@
 - [ ] Expand support for "tags" and "labels" in Naftiko Spec
 - [ ] Allow reuse of "binds" blocks across capabilities
 - [ ] Complete test coverage and overall quality
-- [ ] Complete the Javadoc descriptions, at package level in particular
+- [x] Complete the Javadoc descriptions, at package level in particular
 
 ### Packaging
 - [ ] Publish Naftiko JSON Structure
