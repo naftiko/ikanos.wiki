@@ -62,6 +62,18 @@ The goal of this version is to deliver a stable MVP, including a stable Naftiko 
 - [ ] Facilitate authorization management (scope declarations and enforcement, via [Open Policy Agent](https://www.openpolicyagent.org/))
 - [ ] Publish starter capability templates (golden path skeletons with all required fields pre-filled)
 
+## Version 1.0 - Second Beta - July :blossom:
+
+The goal of this version is to deliver a stable MVP, including a stable Naftiko Specification.
+
+- [ ] ...
+
+## Version 1.0 - Third Beta - August :blossom:
+
+The goal of this version is to deliver a stable MVP, including a stable Naftiko Specification.
+
+- [ ] ...
+
 ## Version 1.0 - General Availability - September :apple:
 
 The goal of this version is to release our first version ready for production.
