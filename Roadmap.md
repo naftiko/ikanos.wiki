@@ -47,13 +47,12 @@
 The goal of this version is to deliver a stable MVP, including a stable Naftiko Specification.
 
 ### Rightsize AI context
-- [ ] Enable interactive [MCP Apps](https://apps.extensions.modelcontextprotocol.io/)
-- [ ] Evolve MCP server adapter to support [server-side code mode like CloudFlare](https://www.reddit.com/r/mcp/comments/1o1wdfh/do_you_think_code_mode_will_supercede_mcp/)
 - [ ] Support dynamic [MCP tools search](https://code.claude.com/docs/en/agent-sdk/tool-search)
 - [ ] Facilitate skills publication in skills marketplaces
 
 ### Enable API reusability
 - [ ] Increase HTTP client resiliency (circuit breaker, rate limiter, bulkhead, cache, fallback)
+- [ ] Reverse Secure Tunnel for Private Network APIs
 - [ ] Add client SDKs generation to Naftiko CLI for top languages (TypeScript, Python, Java, Go)
   - [ ] Ensure it is extensible to bring your own client SDK generator (Apimatic, Fern, Stainless, Speakeasy, etc.)
 
@@ -66,6 +65,9 @@ The goal of this version is to deliver a stable MVP, including a stable Naftiko 
 
 The goal of this version is to deliver a stable MVP, including a stable Naftiko Specification.
 
+- [ ] Add live and generated capability UI similar to Swagger UI, Redocly and others
+- [ ] Enable interactive [MCP Apps](https://apps.extensions.modelcontextprotocol.io/)
+- [ ] Evolve MCP server adapter to support [server-side code mode like CloudFlare](https://www.reddit.com/r/mcp/comments/1o1wdfh/do_you_think_code_mode_will_supercede_mcp/)
 - [ ] ...
 
 ## Version 1.0 - Third Beta - August :blossom:
