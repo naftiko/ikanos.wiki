@@ -1,12 +1,10 @@
 ## Version 1.0 - Third Alpha - End of May :deciduous_tree:
 
 ### Enable API reusability
-- [ ] Increase HTTP client resiliency (retry, time limiter)
 - [ ] Enable token refresh flows for consumed APIs
 
 ### Enable agent orchestration
-- [ ] Deterministic orchestration
-  - [ ] Add conditional steps, for-each steps, parallel-join
+- [ ] Deterministic orchestration (conditional steps, for-each steps, parallel-join)
 
 ### Core developer experience
 - [x] Complete test coverage and overall quality
@@ -26,6 +24,7 @@
   - [ ] MCP trust propagation
 
 ### Enable API reusability
+- [ ] Increase HTTP client resiliency (retry, time limiter, circuit breaker, rate limiter, bulkhead, cache, fallback)
 - [ ] Enable pagination at consumes and exposes level
 - [ ] Facilitate integration with API gateways
   - [ ] CORS configuration for API developer portals
@@ -51,7 +50,6 @@ The goal of this version is to deliver a stable MVP, including a stable Naftiko 
 - [ ] Facilitate skills publication in skills marketplaces
 
 ### Enable API reusability
-- [ ] Increase HTTP client resiliency (circuit breaker, rate limiter, bulkhead, cache, fallback)
 - [ ] Reverse Secure Tunnel for Private Network APIs
 - [ ] Add client SDKs generation to Naftiko CLI for top languages (TypeScript, Python, Java, Go)
   - [ ] Ensure it is extensible to bring your own client SDK generator (Apimatic, Fern, Stainless, Speakeasy, etc.)
