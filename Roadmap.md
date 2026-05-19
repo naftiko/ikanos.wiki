@@ -1,11 +1,5 @@
 ## Version 1.0 - Third Alpha - End of May :deciduous_tree:
 
-### Enable API reusability
-- [ ] Enable token refresh flows for consumed APIs
-
-### Enable agent orchestration
-- [ ] Deterministic orchestration (conditional steps, for-each steps, parallel-join)
-
 ### Core developer experience
 - [x] Complete test coverage and overall quality
 - [x] Complete the Javadoc descriptions, at package level in particular
@@ -27,12 +21,14 @@
 - [ ] Increase HTTP client resiliency (retry, time limiter, circuit breaker, rate limiter, bulkhead, cache, fallback)
 - [ ] Enable pagination at consumes and exposes level
 - [ ] Facilitate integration with API gateways
+  - [ ] Enable token refresh flows for consumed APIs
   - [ ] CORS configuration for API developer portals
   - [ ] Gateway context propagation via Open Telemetry
   - [ ] mTLS client certificates on consumes
   - [ ] Support HTTP cache control directives
 
 ### Enable agent orchestration
+- [ ] Deterministic orchestration (conditional steps, for-each steps, parallel-join)
 - [ ] Agentic with A2A server adapter with tool discovery and execution
   - [ ] Native integration with [Langchain4j](https://docs.langchain4j.dev/), see [issue #293](https://github.com/naftiko/framework/issues/293)
 
