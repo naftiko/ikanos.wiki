@@ -5,11 +5,13 @@
 - [x] Complete the Javadoc descriptions, at package level in particular
 - [x] Run capabilities simply from Naftiko's CLI (aka Docker-less mode)
 - [ ] Use named objects for input and output parameters, like for properties, matching the JSON Structure syntax
+- [ ] Externalize individual `exposes` , `binds` and `aggregates` objects into separate files, similar to `consumes` objects
+- [ ] Expand support for `tags` and `display` in Ikanos Spec
+- [ ] New agent skill to streamline the PR process
 
 ### Packaging
-- [ ] Publish Naftiko JSON Structure
-- [ ] Publish Naftiko Skill based on Naftiko CLI
-- [ ] Publish Naftiko Ruleset based on Polychro (Spectral-compatible)
+- [ ] Publish Ikanos Skill based on Ikanos CLI
+- [ ] Publish Ikanos Ruleset based on Polychro (Spectral-compatible)
 
 ## Version 1.0 - Fourth Alpha - Mid-June :deciduous_tree:
 
@@ -30,12 +32,11 @@
 ### Enable agent orchestration
 - [ ] Deterministic orchestration (conditional steps, for-each steps, parallel-join)
 - [ ] Agentic with A2A server adapter with tool discovery and execution
-  - [ ] Native integration with [Langchain4j](https://docs.langchain4j.dev/), see [issue #293](https://github.com/naftiko/framework/issues/293)
+
 
 ### Core developer experience
-- [ ] Externalize individual "exposes" objects into separate files, similar to "consumes" objects
-- [ ] Expand support for "tags" and "labels" in Naftiko Spec
-- [ ] Allow reuse of "binds" blocks across capabilities
+- [ ] Publish Naftiko JSON Structure
+- [ ] Add Ruleset validation based on Polychro for Ikanos CLI
 
 ## Version 1.0 - First Beta - End of June :blossom:
 
@@ -46,9 +47,8 @@ The goal of this version is to deliver a stable MVP, including a stable Naftiko 
 - [ ] Facilitate skills publication in skills marketplaces
 
 ### Enable API reusability
-- [ ] Reverse Secure Tunnel for Private Network APIs
 - [ ] Enhance mocking feature for APIs either exposed or consumed
-- [ ] Add client SDKs generation to Naftiko CLI for top languages (TypeScript, Python, Java, Go)
+- [ ] Add client SDKs generation to Ikanos CLI for top languages (TypeScript, Python, Java, Go)
   - [ ] Ensure it is extensible to bring your own client SDK generator (Apimatic, Fern, Stainless, Speakeasy, etc.)
 
 ### Core developer experience
@@ -69,6 +69,8 @@ The goal of this version is to deliver a stable MVP, including a stable Naftiko 
 
 The goal of this version is to deliver a stable MVP, including a stable Naftiko Specification.
 
+- [ ] Reverse Secure Tunnel for Private Network APIs
+- [ ] Native integration with [Langchain4j](https://docs.langchain4j.dev/), see [issue #293](https://github.com/naftiko/framework/issues/293)
 - [ ] ...
 
 ## Version 1.0 - General Availability - September :apple:
