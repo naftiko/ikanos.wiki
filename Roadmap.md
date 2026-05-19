@@ -51,6 +51,7 @@ The goal of this version is to deliver a stable MVP, including a stable Naftiko 
 
 ### Enable API reusability
 - [ ] Reverse Secure Tunnel for Private Network APIs
+- [ ] Enhance mocking feature for APIs either exposed or consumed
 - [ ] Add client SDKs generation to Naftiko CLI for top languages (TypeScript, Python, Java, Go)
   - [ ] Ensure it is extensible to bring your own client SDK generator (Apimatic, Fern, Stainless, Speakeasy, etc.)
 
