@@ -15,28 +15,34 @@
 
 ## Version 1.0 - Fourth Alpha - Mid-June :deciduous_tree:
 
-### Rightsize AI context
-- [ ] Facilitate integration with MCP and AI gateways
-  - [ ] MCP trust propagation
-
 ### Enable API reusability
-- [ ] Increase HTTP client resiliency (retry, time limiter, circuit breaker, rate limiter, bulkhead, cache, fallback)
-- [ ] Enable pagination at consumes and exposes level
+- [ ] Increase HTTP client resiliency
+  - [ ] Retry on error or timeout
+  - [ ] Time limiter
+  - [ ] Circuit breaker
+  - [ ] Rate limiter
+  - [ ] Bulkhead
+  - [ ] Cache
+  - [ ] Fallback
 - [ ] Facilitate integration with API gateways
   - [ ] Enable token refresh flows for consumed APIs
   - [ ] CORS configuration for API developer portals
   - [ ] Gateway context propagation via Open Telemetry
   - [ ] mTLS client certificates on consumes
   - [ ] Support HTTP cache control directives
+- [ ] Enable pagination at consumes and exposes level
+
+### Rightsize AI context
+- [ ] Facilitate integration with MCP and AI gateways
+  - [ ] MCP trust propagation
 
 ### Enable agent orchestration
 - [ ] Deterministic orchestration (conditional steps, for-each steps, parallel-join)
 - [ ] Agentic with A2A server adapter with tool discovery and execution
 
-
 ### Core developer experience
 - [ ] Publish Naftiko JSON Structure
-- [ ] Add Ruleset validation based on Polychro for Ikanos CLI
+- [ ] Add Ruleset validation based on Polychro in Ikanos CLI
 
 ## Version 1.0 - First Beta - End of June :blossom:
 
