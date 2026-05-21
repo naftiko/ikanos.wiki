@@ -4,10 +4,10 @@
 - [x] Complete test coverage and overall quality
 - [x] Complete the Javadoc descriptions, at package level in particular
 - [x] Run capabilities simply from Naftiko's CLI (aka Docker-less mode)
-- [ ] Use named objects for input and output parameters, like for properties, matching the JSON Structure syntax
-- [ ] Externalize individual `exposes` , `binds` and `aggregates` objects into separate files, similar to `consumes` objects
-- [ ] Expand support for `tags` and `display` in Ikanos Spec
-- [ ] New agent skill to streamline the PR process
+- [x] Use named objects for input and output parameters, like for properties, matching the JSON Structure syntax
+- [x] Externalize individual `exposes` , `binds` and `aggregates` objects into separate files, similar to `consumes` objects
+- [x] Expand support for `tags` and `display` in Ikanos Spec
+- [x] New agent skill to streamline the PR process
 
 ### Packaging
 - [ ] Publish Ikanos Skill based on Ikanos CLI
